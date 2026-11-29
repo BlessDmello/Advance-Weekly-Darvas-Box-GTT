@@ -1,7 +1,7 @@
 # Advanced Darvas Box — Project Status
 
 - **Last updated:** 29 November 2026 (Asia/Kolkata)
-- **Current milestone:** Phase 9E-2 read-only published diagnostics complete and locally verified. Earlier Phase 8F/9A/9C/9D work preserved on dev. Actionable screening, real-data acceptance, Atlas operations, indicator persistence and public integration require separate approval
+- **Current milestone:** Phase 9E-2 read-only published diagnostics complete and locally verified. Accumulated Phase 8F/9A/9C/9D/9E-2 work committed and pushed to dev. Actionable screening, real-data acceptance, Atlas operations, indicator persistence and public integration require separate approval
 - **Overall state:** Frontend foundation complete; business features and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
@@ -9,7 +9,7 @@ approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md)
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
 
-## Git delivery preflight — 29 November 2026
+## Git delivery — 29 November 2026
 
 - User authorized committing/pushing the accumulated reference governance/tooling,
   NSE parser adapter, exact arithmetic/DMA/CAR/eligibility and read-only published
@@ -22,7 +22,12 @@ and verification accurately rather than treating planned features as implemented
   **78/78 compiled Playwright**, plus passing typecheck/lint/build/format/diff.
   No application code changed for this delivery step; application suites were not
   rerun. Documentation formatting and staged diff checks are run for the delivery.
-- Commit and push are pending; confirmed delivery will be recorded afterward.
+- Implementation commit `71d20c07a5180d17a0c269c247e18efb7c3240ec` contains the 69
+  reviewed files and was pushed normally to origin/dev. `git ls-remote` confirmed
+  that exact remote hash. Main was not changed; no force push, deployment, Atlas
+  operation or real email occurred. This documentation-only follow-up records the
+  observed delivery. Direct dev pushes do not trigger the current CI workflow;
+  no remote CI success is claimed.
 
 ## Phase 9E-2 published diagnostics — 29 November 2026
 
@@ -1789,3 +1794,5 @@ or claim approval, test success, commits, pushes, or deployments without evidenc
 | 29 November 2026 | Phase 9D combined eligibility completed: 97 new cases; 1088/1088 Vitest across 73 files and 78/78 compiled Playwright passed without failures/skips. Typecheck/lint/build/format/diff passed. ADR 0008 defines independent readiness, lineage fences and four library statuses; no persisted READY state or legacy API status change. Existing work preserved; no Atlas, real signals, runtime integration or Git delivery. |
 
 | 29 November 2026 | Phase 9E-2 completed: owned read-only published snapshot loader and pure non-actionable diagnostics. 54 new tests; 1142/1142 Vitest across 77 files and 78/78 compiled Playwright passed with typecheck/lint/build/format/diff checks. Source attestation remains absent, CAR unavailable and processing DEFERRED. Two workspace links only; no external packages, Atlas, public endpoints, screening enablement or Git delivery. |
+
+| 29 November 2026 | Authorized accumulated Phase 8F?9E-2 delivery: 69 reviewed files committed as 71d20c0 and pushed to origin/dev; exact remote hash verified. Environment files, generated artifacts and original market-source files excluded; no credential patterns detected. Documentation formatting/diff checks passed; existing 1142/1142 Vitest and 78/78 compiled Playwright evidence retained without rerunning application suites. Main unchanged; no deployment or remote CI claim. |

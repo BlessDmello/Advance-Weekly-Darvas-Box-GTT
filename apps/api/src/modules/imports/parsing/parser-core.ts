@@ -1,4 +1,8 @@
-import { importParseOptionsSchema, importParseResultSchema } from '@darvas/contracts';
+import {
+  importParseOptionsSchema,
+  importParseResultSchema,
+  NSE_SECURITY_ARCHIVES_CSV_PROFILE,
+} from '@darvas/contracts';
 import type { ImportParseOptions, ImportParseResult } from '@darvas/contracts';
 import { assessSessions, validateCalendar } from './calendar.js';
 import type { VerifiedCalendarSnapshot } from './calendar.js';
@@ -50,6 +54,9 @@ export function validateFile(file: ImportFile): 'CSV' | 'XLSX' {
 export function emptyResult(options: ImportParseOptions): ImportParseResult {
   return {
     parserVersion: 'market-parser-v1',
+    ...(options.sourceProfile === NSE_SECURITY_ARCHIVES_CSV_PROFILE
+      ? { sourceProfile: options.sourceProfile }
+      : {}),
     stock: options.stock,
     source: options.source,
     format: null,
@@ -108,6 +115,11 @@ export async function parseInProcess(
   try {
     budget.check();
     result.format = validateFile(file);
+    if (options.sourceProfile === NSE_SECURITY_ARCHIVES_CSV_PROFILE && result.format !== 'CSV')
+      throw new ParseFailure(
+        'SOURCE_PROFILE_FORMAT',
+        'The NSE archives profile supports CSV only.',
+      );
     const calendar = calendarInput === null ? null : validateCalendar(calendarInput, budget);
     const table =
       result.format === 'CSV' ? readCsv(file.bytes, budget) : await readXlsx(file.bytes, budget);

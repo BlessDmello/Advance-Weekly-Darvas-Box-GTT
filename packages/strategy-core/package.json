@@ -9,6 +9,9 @@
       "import": "./dist/index.js"
     }
   },
+  "dependencies": {
+    "@darvas/contracts": "workspace:*"
+  },
   "files": [
     "dist"
   ],

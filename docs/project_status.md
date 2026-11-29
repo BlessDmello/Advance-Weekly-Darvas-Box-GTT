@@ -1,13 +1,446 @@
 # Advanced Darvas Box — Project Status
 
-- **Last updated:** 28 November 2026 (Asia/Kolkata)
-- **Current milestone:** Phase 8E Admin Market Data Import UI implemented, locally verified and delivered to origin/dev in 63571fa, including a complete 78/78 compiled Playwright pass. Phase 8F discovery is complete; implementation awaits approval. Execution and startup recovery remain separately opt-in
+- **Last updated:** 29 November 2026 (Asia/Kolkata)
+- **Current milestone:** Phase 9E-2 read-only published diagnostics complete and locally verified. Earlier Phase 8F/9A/9C/9D work preserved on dev. Actionable screening, real-data acceptance, Atlas operations, indicator persistence and public integration require separate approval
 - **Overall state:** Frontend foundation complete; business features and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
 approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md).
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
+
+## Git delivery preflight — 29 November 2026
+
+- User authorized committing/pushing the accumulated reference governance/tooling,
+  NSE parser adapter, exact arithmetic/DMA/CAR/eligibility and read-only published
+  diagnostic work to `dev`. Fetch confirmed local HEAD and origin/dev matched before
+  delivery. The 69 candidate files contain no detected credential patterns, actual
+  environment files, generated artifacts or original market-source files. Local
+  API/web environment files and test reports remain ignored. The four approved
+  specifications are unchanged.
+- Existing 29 November application evidence remains **1,142/1,142 Vitest** and
+  **78/78 compiled Playwright**, plus passing typecheck/lint/build/format/diff.
+  No application code changed for this delivery step; application suites were not
+  rerun. Documentation formatting and staged diff checks are run for the delivery.
+- Commit and push are pending; confirmed delivery will be recorded afterward.
+
+## Phase 9E-2 published diagnostics — 29 November 2026
+
+- Added frozen-bundle/load-result/diagnostic contracts, a backend-owned primary
+  snapshot loader, pure `analysis.analyzePublishedSnapshot` orchestration and an
+  internal service. Reuses the lazy connection owner, publication reader, existing
+  storage/reference checks and DMA/CAR/eligibility engines. No public route, startup
+  analysis, DDL/repair or alternative connection owner is introduced.
+- Loader checks full generation identity/hash/capacity and unique ordered rows before
+  mapping, reads stock/reference/control/source receipts in the same snapshot, and
+  verifies storage read-only before/after. Receipts exclude private import
+  administration. Time/EOD/reference context is explicitly server-supplied; missing
+  evidence is not invented. Freshness is reassessed; stale prices do not cause a
+  silent fallback and future publications are unavailable.
+- Provenance stays literally UNATTESTED and processing DEFERRED. Stored VERIFIED text
+  or source-policy matching cannot set CAR's verification flag. Mathematical DMA
+  diagnostics may run; CAR preserves its missing-attestation failure. Eligibility
+  is always UNAVAILABLE and results actionable=false. Direct-engine CAR positive/
+  negative/tie test fixtures cannot promote production readiness. ADR 0009 records
+  these boundaries and the unconfigured real evidence providers.
+- API/root integration tests add strategy-core workspace links only. Offline
+  lockfile/link updates added no external package/version. Initial focused attempts
+  exposed test import resolution and required native fixture timestamps; corrected
+  fixtures/links without weakening validation. A source-array typing annotation was
+  fixed. Focused checks passed **54/54 tests across four files**. Final TypeScript
+  and zero-warning ESLint passed. Full Vitest passed **1,142/1,142 tests across 77
+  files**, with **0 failures, skips or TODOs**, in **382.70 seconds** on 29 November 2026. This includes **54 new tests**: 30 pure analysis, 10 contracts, 4 service and
+  10 disposable database integration cases. Report: ignored
+  `.tools/phase9e2-vitest-results.json`. Production build passed. Complete compiled
+  Playwright passed **78/78 tests** (39 desktop, 39 mobile) with **0 failures,
+  skips, flaky tests, retries or global errors**, in **336,263.027 ms**. Report:
+  ignored `.tools/phase9e2-playwright-results.json`. Existing 360/390/768/1440px
+  light/dark, keyboard, auth, invitation, import and shell regressions passed.
+  No additional manual visual review is claimed. Root/ADR formatting, diff and
+  scoped credential-pattern checks passed (ten new files, zero pattern matches).
+  Managed test servers stopped; generated Next declaration noise restored to its
+  clean discovery state. Earlier work and approved specifications are preserved.
+- Phase 9E-2 creates ten files: `packages/contracts/src/published-analysis.ts`,
+  `packages/contracts/src/published-analysis.test.ts`,
+  `packages/database/src/published-analysis.ts`,
+  `packages/strategy-core/src/analysis/index.ts`,
+  `packages/strategy-core/src/analysis/index.test.ts`,
+  `packages/strategy-core/tests/published-analysis-fixtures.ts`,
+  `apps/api/src/modules/analysis/service.ts`,
+  `apps/api/src/modules/analysis/service.test.ts`,
+  `tests/integration/published-analysis.test.ts` and
+  `docs/adr/0009-published-analysis-diagnostics.md`.
+  It modifies twelve existing files: `packages/contracts/src/index.ts`,
+  `packages/database/src/index.ts`, `packages/strategy-core/src/index.ts`,
+  `packages/strategy-core/src/index.test.ts`, `packages/strategy-core/README.md`,
+  `apps/api/src/modules/auth/runtime.ts`, `apps/api/package.json`, `package.json`,
+  `pnpm-lock.yaml`, `README.md`, `AGENTS.md` and `docs/project_status.md`.
+- No original sources, four approved specifications, real reference/price records,
+  publication flags, UI, trading or notification behavior changed. No Atlas access,
+  real email, commit, push, deployment or actionable real-market screening.
+
+## Phase 9D combined eligibility — 29 November 2026
+
+- Added browser-safe eligibility input/result/readiness contracts and pure
+  `eligibility.calculateEligibility` composition under `eligibility-adjusted-exact-v1`.
+  Reuses existing DMA/CAR result contracts without recalculating either algorithm.
+  Only valid, complete, fresh, matching READY evidence plus BULL and BUY_AVERAGE_OUT
+  yields ELIGIBLE. No relative SMA ordering or optional suitability veto was added.
+- Independent readiness binds stock/evaluation/published revision/content identity,
+  calendar/reference/adjustment versions, ADJUSTED provenance, completion and quality.
+  DEFERRED/UNKNOWN derived processing cannot pass. Existing DEFERRED-only publication
+  storage and all APIs remain unchanged; READY is library evidence requiring a future
+  trusted adapter, not a production readiness service or implicit approval.
+- Status precedence is UNAVAILABLE for lineage/context/provenance/ties/staleness/
+  deferred processing, then INSUFFICIENT_DATA for known gaps/short history/missing
+  calculations, then NOT_ELIGIBLE for fully calculated valid negatives. Preserve
+  complete indicator DTOs and their detailed reasons/diagnostics. Unknown policy
+  versions and malformed DTOs fail schema validation, never qualify. ADR 0008
+  records the approved four library states without replacing legacy WAIT_* API
+  or persistence contracts. No wall-clock, I/O, rounding or side effects added.
+- Focused eligibility/contracts/DMA/CAR/export checks passed **203/203 tests across
+  five files** before two additional gap/precedence cases. Typecheck found a test
+  helper incorrectly constrained to DMA's policy literal; corrected it to shared
+  lineage. Final TypeScript, zero-warning ESLint and production build passed.
+  Full Vitest passed **1,088/1,088 tests across 73 files** with **0 failures,
+  skips or TODOs**, in **378.94 seconds** on 29 November 2026. This includes **97
+  new cases** (75 engine, 22 contract), all preserved DMA/CAR/arithmetic tests and
+  existing application/database regressions. Report: ignored
+  `.tools/phase9d-vitest-results.json`. Complete compiled Playwright passed
+  **78/78 tests** (39 desktop, 39 mobile) with **0 failures, skips, flaky tests,
+  retries or global errors**, in **332,425.426 ms**. Report: ignored
+  `.tools/phase9d-playwright-results.json`. Existing responsive 360/390/768/1440px
+  light/dark, keyboard, authentication, invitation, authorization and import
+  regressions passed. No new manual visual review is claimed. Root/ADR formatting,
+  diff and scoped credential-pattern checks passed. Managed test servers stopped;
+  tracked Next declaration generation noise restored to its clean discovery state.
+- Phase 9D creates six files: `packages/contracts/src/eligibility.ts`,
+  `packages/contracts/src/eligibility.test.ts`,
+  `packages/strategy-core/src/eligibility/index.ts`,
+  `packages/strategy-core/src/eligibility/index.test.ts`,
+  `packages/strategy-core/tests/eligibility-fixtures.ts` and
+  `docs/adr/0008-stock-eligibility-policy.md`. It modifies seven existing files:
+  `packages/contracts/src/index.ts`, `packages/strategy-core/src/index.ts`,
+  `packages/strategy-core/src/index.test.ts`, `packages/strategy-core/README.md`,
+  `README.md`, `AGENTS.md` and `docs/project_status.md`. Root README's stale
+  boundaries-only/deferred-calculation wording was corrected without overwriting
+  earlier work. No dependencies, four approved specifications or web/API application
+  code changed in this phase. Existing DMA/CAR algorithms remain unchanged.
+- No dependency, API, UI, existing DMA/CAR algorithm modification, indicator persistence, real signal,
+  Atlas operation, commit, push or deployment is introduced. Real reference/calendar/
+  adjustment/completion approvals and full native spreadsheet parity remain separate.
+
+## Phase 9C exact CAR — 29 November 2026
+
+- Implemented the explicitly approved `car-adjusted-exact-v1` pure library and
+  additive browser-safe contracts. ADR 0007 records completed-session evaluation,
+  inclusive [D-364 calendar days,D] HIGH search, complete verified calendar/HIGH
+  coverage and unresolved maximum-HIGH ties. No calendar or source approval is
+  inferred from caller flags, hashes or price-file observations.
+- Require one consistent approved ADJUSTED HIGH/CLOSE version and dataset lineage.
+  Every expected anchored CLOSE is required; nine genuine observations yield
+  INSUFFICIENT_DATA, while missing input/context and ties yield UNAVAILABLE. No
+  headers, zeros, fallback dates, future observations or skipped sessions qualify.
+  Newest-ten exact reduced rational means retain the entire anchor prefix; nine
+  strict comparisons determine BUY_AVERAGE_OUT versus AVOID_HOLD. Display formatting
+  remains separate. Shared context validation is extracted from DMA without changing
+  DMA's policy, including its different inert-future-row behavior.
+- Initial focused build exposed a missing TypeScript array annotation, corrected
+  before testing. Focused CAR/contracts/DMA/package regression run passed 141/141
+  tests across four files before one additional contract-count case. Full Vitest
+  passed **991/991 tests across 71 files** with **0 failures, skips or TODOs**, in
+  **632.18 seconds** on 29 November 2026. This includes **82 new CAR cases** (48
+  engine and 34 contract tests), the preserved 59 DMA/44 arithmetic cases and all
+  existing API, database and frontend regressions. Report: ignored
+  `.tools/phase9c-vitest-results.json`. Final TypeScript, zero-warning ESLint and
+  production build passed. Root formatting and explicit ADR formatting checks
+  passed. The first browser launch exited before testing because PowerShell split
+  an unquoted comma in the reporter argument; corrected quoting required no code
+  change. Complete compiled Playwright passed **78/78 tests** (39 desktop, 39 mobile),
+  with **0 failures, skips, flaky tests, retries or global errors**, in
+  **343,791.968 ms**. Report: ignored `.tools/phase9c-playwright-results.json`.
+  Existing 360/390/768/1440px light/dark, keyboard, authentication, authorization,
+  invitation and import regressions passed. No additional manual visual review is
+  claimed. Test-owned servers stopped; generated Next declaration noise restored
+  to its clean discovery content. Final formatting, diff and scoped credential
+  pattern checks passed. The approved specifications and all web/API application
+  code are unchanged by this phase; all earlier uncommitted work is preserved.
+- Phase 9C creates six files: `packages/contracts/src/car.ts`,
+  `packages/contracts/src/car.test.ts`, `packages/strategy-core/src/car/index.test.ts`,
+  `packages/strategy-core/src/indicator-context.ts`,
+  `packages/strategy-core/tests/car-fixtures.ts` and
+  `docs/adr/0007-car-calculation-policy.md`. It modifies eight existing files:
+  `packages/contracts/src/index.ts`, `packages/strategy-core/src/car/index.ts`,
+  `packages/strategy-core/src/dma/index.ts`, `packages/strategy-core/src/index.ts`,
+  `packages/strategy-core/src/index.test.ts`, `packages/strategy-core/README.md`,
+  `AGENTS.md` and `docs/project_status.md`. No dependency changes in Phase 9C.
+- Native Google Sheets header/query alignment, equal-HIGH selection and feed date
+  behavior remain unverified. No full spreadsheet parity, real-data readiness or
+  combined eligibility is claimed. No external dependency, API, UI, database
+  persistence, Atlas access, real signal, commit, push or deployment was added.
+
+## Phase 9A exact arithmetic and DMA — 29 November 2026
+
+- Added pure scaled-BigInt/reduced-rational arithmetic and DMA50/100/200 calculations,
+  with inclusive Bull/Bear distance bands and strict CMP-to-each-SMA comparisons.
+  CMP is the completed evaluation-session close. No SMA ordering rule was added.
+- Additive browser-safe contracts retain stock/dataset/content identity, calendar and
+  reference versions, adjustment/version policy, partial windows, explicit reasons,
+  exact rational percentage evidence and deterministic decimal SMA text. They do not
+  authenticate source approval or mark MongoDB derived data ready.
+- ADJUSTED-only policy uses verified caller-provided calendar continuity/completion;
+  missing sessions are never skipped. Future observations are excluded, malformed
+  numbers are rejected, and mixed identity/basis/version or duplicate past dates fail
+  closed. Incomplete history is INSUFFICIENT_DATA, never UNCONFIRMED. Counts remain
+  null when the calendar context is unknown. No wall-clock or external I/O is used.
+- The only new dependency edge is existing @darvas/contracts via workspace:*;
+  offline lockfile update added no external package/version. General means and ratios
+  retain recurring fractions exactly. Explicit display formatting is separate and
+  does not approve a global monetary/UI/persistence rounding policy.
+- Initial focused run found one rational-schema refinement error on malformed input;
+  explicit syntax/length guards fixed it. The rerun passed 130/130 tests across four
+  files before two added cases. A test-only Node typing error was corrected without
+  changing production compiler types. Final TypeScript and zero-warning ESLint passed.
+  Full Vitest passed **909/909 tests across 69 files**, with no skips, in **450.67
+  seconds** on 29 November. This includes 131 new cases and the preserved regressions.
+  Production build passed. Complete compiled Playwright passed **78/78 tests**, 39
+  desktop and 39 mobile, with **0 failures, skips, flaky tests, retries or global
+  errors**, in **316,019.611 ms**. It includes existing authentication, invitation,
+  import and responsive 360/390/768/1440px light/dark regressions. No new UI/manual
+  visual verification is claimed. Final formatting, whitespace and scoped credential
+  checks passed; the four approved specifications and unapproved strategy modules
+  are unchanged. Report: ignored `.tools/phase9a-playwright-results.json`.
+- Original external Nifty workbook formulas/hash were rechecked without changes.
+  Standalone CAR 365-day versus main-sheet 364-day offsets, endpoint/header/tie
+  behavior, frozen native examples and price-basis alignment remain Phase 9B gates.
+  No CAR, combined gate, trading signals, API/UI integration or persistence was added.
+- C: had under 100 MiB free at discovery and filled during verification. Cleared
+  ignored generated Next build cache and temporarily preserved an unused Node
+  download archive on D:; installed tools and source files were unchanged. Verification
+  uses process-local temporary storage on D: for disposable fixtures/caches; no machine
+  defaults or database configuration changed. The original download archive was
+  restored with matching SHA-256, disposable scratch removed and test-owned servers
+  stopped. The unrelated Next-generated declaration diff was reverted. C: free space
+  recovered to approximately 1.6 GiB after cleanup; no personal files were deleted.
+  No Atlas, real data publication, runner enablement, emails,
+  commits, pushes or deployment. The four specifications remain unchanged.
+- Commands: `pnpm typecheck`, `pnpm lint`, `pnpm test --maxWorkers=1`, `pnpm build`,
+  `pnpm test:e2e --workers=1 --retries=0 '--reporter=list,html,json'`,
+  `pnpm format:check` and `git diff --check`. Compiled E2E used `E2E_PRODUCTION=1`
+  and managed test ports 3001/4001, owned disposable MongoDB and mocked email.
+- Twelve independently specified threshold cases passed (all four exact bounds and
+  eight adjacent inside/outside cases), together with equality/mixed-ordering cases,
+  a 34-significant-digit rounding trap, required-history boundaries and a compiled
+  permission-denied-side-effects smoke test. This is synthetic rule verification,
+  not approval of real NSE inputs or native spreadsheet golden parity.
+
+### Phase 9A file manifest
+
+Created (7):
+
+```text
+packages/contracts/src/indicators.ts
+packages/contracts/src/indicators.test.ts
+packages/strategy-core/src/math/exact.ts
+packages/strategy-core/src/math/exact.test.ts
+packages/strategy-core/src/dma/index.test.ts
+packages/strategy-core/tests/dma-fixtures.ts
+packages/strategy-core/README.md
+```
+
+Modified (8), preserving earlier changes where present:
+
+```text
+packages/contracts/src/index.ts
+packages/strategy-core/src/dma/index.ts
+packages/strategy-core/src/index.ts
+packages/strategy-core/src/index.test.ts
+packages/strategy-core/package.json
+pnpm-lock.yaml
+AGENTS.md
+docs/project_status.md
+```
+
+## Phase 8F-3B NSE historical CSV compatibility — 29 November 2026
+
+- Added explicitly selected `NSE_SECURITY_ARCHIVES_CSV_V1` at the bounded parser-library
+  boundary. Generic CSV/XLSX behavior and existing HTTP/UI contracts remain unchanged.
+  The fixed mapping validates Symbol and Series and uses Close Price/Total Traded
+  Quantity, never Last Price/Deliverable Qty. No dependencies or schema/storage changes.
+- Normalizes exact English DD-Mmm-YYYY dates and strictly validated Indian grouping
+  using string operations and existing exact-decimal/OHLC contracts. No price rounding,
+  floating-point conversion, inferred adjustment basis or automatic source detection.
+  Western multi-group conventions remain unsupported. All existing resource limits,
+  duplicate/conflict handling and calendar/provenance blocking remain in effect.
+- Parser-only NSE date diagnostics preserve bounded original sourceDate text, separate
+  from static messages. The public import diagnostic schema remains unchanged. Raw
+  date evidence is not logged, stored or forwarded by existing HTTP routes.
+- Synthetic fixtures test dates, grouping, identity, exact precision, ordering, fixed
+  mapping, worker propagation, generic regressions and security/resource limits.
+  Focused checks passed 206/206 tests across five files. Full Vitest passed
+  **778/778 tests across 66 files**, with no skips, in 306.91 seconds on 29 November.
+  Workspace TypeScript, zero-warning ESLint, production build, root formatting,
+  whitespace and scoped credential-pattern checks passed. No dependencies added.
+- Authorized read-only source-worker and compiled-worker checks of the external original TCS CSV normalized
+  all 1,241 rows with zero invalid/duplicate rows, spanning 2021-11-29 to 2026-11-27.
+  Generic parsing still rejected all 1,241 rows. UNKNOWN_PRICE_BASIS and
+  CALENDAR_UNAVAILABLE kept confirmation false and freshness UNKNOWN. Calendar and
+  expected completed session were null; the in-memory inspection ID was not a stored
+  stock or reference approval. Original SHA-256 remained unchanged; no original data
+  was copied into Git, written to a database or represented as golden strategy data.
+- Two compiled Playwright attempts failed before running tests because C: lacked
+  MongoDB's required 500 MiB free space after disposable fixture startup. No application
+  defect was observed. The complete rerun used process-local TEMP/TMP on D: for
+  disposable fixtures only, without changing application code or database configuration.
+- Complete compiled Playwright passed **78/78**, **39 desktop and 39 mobile**, with
+  **0 failures, skips, flaky tests, retries or global errors** in **305,751.24 ms**.
+  Command: `pnpm test:e2e --workers=1 --retries=0 '--reporter=list,html,json'`, with
+  `E2E_PRODUCTION=1`, `E2E_WEB_PORT=3001`, `E2E_API_PORT=4001`. The existing regressions
+  cover authentication, invitations, imports and responsive 360/390/768/1440px layouts
+  in both themes. No new UI or manual visual inspection is claimed. Final report is
+  ignored `.tools/phase8f3b-playwright-results.json`; test-owned servers stopped.
+- Removed the unrelated declaration diff generated by Next type generation; public
+  pages and application runtime code remain unchanged. The four approved specifications,
+  dependency lockfile and pre-existing uncommitted milestone work are preserved.
+- Price adjustment documentation, dated TCS CAS applicability, final closing-time
+  convention, complete reviewed calendar, independent completed-session EOD evidence,
+  overlapping source update and permitted-use review remain unresolved. CMTR57285 and
+  CMTR60338 remain third-party copies with corroborated central amendments and unresolved
+  attachment/provenance limitations. No calendar or reference manifest was approved.
+- Created `apps/api/src/modules/imports/parsing/nse-security-archives.ts`, its adjacent
+  test and `apps/api/tests/nse-parsing-fixtures.ts`. Modified parser normalization,
+  diagnostics/core, parsing contracts/tests, module README, this status and AGENTS.md.
+  No API/UI/authentication changes, Atlas access, runner enablement, commit, push or
+  deployment. Existing tests continue to use owned disposable databases and mocked mail.
+
+## Phase 8F-2 reference inspection/import tooling — 29 November 2026
+
+- Preserved all seven uncommitted Phase 8F-1 files and the delivered Phase 8E baseline.
+  Added read-only inspection and locally verified, dry-run-first reference application.
+- Explicit preparation adds the technical marketReferenceControl collection, independent
+  of normal market/auth readiness. A singleton fence and existing stock version writes
+  serialize reference application against concurrent application/import confirmation.
+  No stock/session schema or backend API contract changed. No runtime policy activation.
+- Full Vitest on 29 November passed **689/689 tests across 65 files** in 296.34 seconds,
+  including **50 new Phase 8F-2 tests**, with no skips. Final TypeScript, zero-warning
+  ESLint and production build passed. Initial test-only TypeScript annotations and an
+  unused hash-helper binding were corrected; a formatting-only test issue was fixed.
+- Complete compiled Playwright passed **78/78**, **39 desktop and 39 mobile**, with
+  **0 failures, skips, flaky tests, retries or global errors** in 285,717.041 ms.
+  Command: `pnpm test:e2e --workers=1 --retries=0 '--reporter=list,html,json'`, with
+  `E2E_PRODUCTION=1`, `E2E_WEB_PORT=3001`, `E2E_API_PORT=4001`. Evidence is under
+  ignored `.tools/phase8f2-playwright-results.json` and corresponding check logs.
+  Existing import/auth/invitation/shell/public regressions include responsive
+  360/390/768/1440px light/dark checks. No new UI or manual visual verification is claimed.
+  Test-owned servers and disposable MongoDB processes stopped; unrelated services remain.
+- Artifact verification uses local bounded reads, real SHA-256/byte-count comparisons,
+  independent reviewer/name/content-hash trust and approved metadata. Network manifest
+  paths, traversal, linked/absolute artifact paths and alternate streams are refused.
+  Missing/changed files or approval mismatches fail before connecting. Arbitrary provider
+  and source-reference text is excluded from CLI logs; only a policy-candidate digest is printed.
+- Reference dry-run is a snapshot read with no stored changes. Apply requires --apply
+  and --plan-hash; it rejects changed plans, incompatible active imports, conflicting
+  records, foreign/unbound identities, aliases and calendar replacements. Identical
+  repeated application, including an original-plan retry, verifies without writes.
+  Existing stock publication fields, prices, audit history, identity and private resources
+  are preserved; technical stock __v is the deliberate concurrency fence.
+- Tests prove active-import exclusion, concurrent identical/incompatible application,
+  confirmation snapshot retry, stored fingerprint/policy-corruption refusal, finite
+  historical membership, unprepared read-only inspection and unchanged identity/private
+  sentinels. All databases are owned loopback fixtures; files contain synthetic bytes.
+- Inspector reports core/index/validator and generation readiness, reference coverage/
+  approval conflicts, active imports and safely available storage/BSON usage. Legacy
+  indexes indicate review, not safe migration. Missing statistics are unavailable,
+  not zero. Cluster quota, backup, real NSE accuracy and screening readiness are unverified.
+- New technical storage is explicit and independent of ordinary auth/market readiness.
+  No command was invoked against Atlas. No real source acquisition, reference seeding,
+  price execution, migration, runner configuration, real email or Git delivery occurred.
+  No dependencies, public API contracts, existing stock/session schemas or UI changed.
+- Final root formatting, explicit ADR/runbook formatting and whitespace checks passed.
+  Reviewed all 24 cumulative changed files for scope/credential patterns: no credential
+  flags; the existing example URI contains only known password/host placeholders.
+  Actual environment files, tools, build output and test reports remain ignored.
+  The four approved specifications and dependency lockfile are unchanged. No commit,
+  push or deployment; HEAD remains 290a14b and all milestone work remains uncommitted.
+
+### Phase 8F-2 file manifest
+
+Created in this phase:
+
+- `packages/database/src/reference-storage.ts`
+- `packages/database/src/market-inspection.ts`
+- `packages/database/src/market-reference-repository.ts`
+- `apps/api/src/modules/imports/reference-artifacts.ts`
+- `apps/api/src/modules/imports/reference-artifacts.test.ts`
+- `apps/api/src/cli/market-data-inspect.ts`
+- `apps/api/src/cli/market-data-references.ts`
+- `apps/api/src/cli/market-reference-tools.test.ts`
+- `tests/support/reference-fixtures.ts`
+- `tests/integration/market-references.test.ts`
+
+Modified in this phase, preserving the existing Phase 8F-1 work:
+
+- `packages/database/src/index.ts`
+- `apps/api/src/cli/market-data-prepare.ts`
+- `apps/api/src/cli/market-data-prepare.test.ts`
+- `apps/api/.env.example` (placeholder comments only; actual environment unchanged)
+- `apps/api/package.json`
+- `package.json`
+- `AGENTS.md`
+- `README.md`
+- `docs/adr/0006-market-data-reference-governance.md` (Phase 8F-2 addendum)
+- `docs/runbooks/market-data-operations.md`
+- `docs/project_status.md`
+
+The three Phase 8F-1 contracts/export files remain unchanged by Phase 8F-2. Generated
+Next.js declarations were restored. The cumulative working tree contains 24 intended
+files: 21 touched in Phase 8F-2 plus the three preserved Phase 8F-1 contract/export files.
+
+## Phase 8F-1 reference governance and contracts — 29 November 2026
+
+- Repository started clean on dev; the previously verified Phase 8E changes were
+  already committed and delivered. Preserved existing runtime behavior and the four
+  approved specifications. No pending Phase 8E changes needed reconstruction.
+- Added ADR 0006 and the market-data operator runbook. Added browser-safe reference
+  manifest, provenance, evidence, identity, membership, calendar, approval, price-source,
+  pilot and observation schemas through the existing contracts package export.
+- The pilot remains 1–3 active stable EQ snapshot members, unknown historical
+  membership outside verified periods, one frozen reviewed calendar and RAW prices.
+  Existing models, fingerprint algorithms, APIs, UI and runner configuration are unchanged.
+- Validation is not hash verification, reviewer authentication or reference activation.
+  Actual source artifacts, permissions, verified historical references, database inventory,
+  restore evidence and real-file acceptance remain outstanding. No source datasets,
+  Atlas access, non-test database writes, real emails, migration, commit, push or deployment.
+- Verification on 29 November: full `pnpm typecheck`, zero-warning `pnpm lint`,
+  `pnpm test --maxWorkers=1` and `pnpm build` passed. Full Vitest passed **639/639
+  tests across 62 files**, including **56 new reference-contract tests**, with no
+  skips (346.70 seconds). The final focused contract run also passed **56/56**.
+  An initial no-control-regex lint error in the new filename validator was corrected
+  using equivalent character-code checks; final full lint passed. Filename validation
+  preserves exact original spelling and rejects paths/control characters.
+- Complete compiled Playwright passed **78/78**, **39 desktop and 39 mobile**, with
+  **0 failures, skips, flaky tests, retries or global errors** (335,426.93 ms).
+  Coverage includes existing imports, authentication, authorization, invitations,
+  public pages and shell; existing 360/390/768/1440px light/dark checks passed.
+  No new UI or manual visual/screen-reader verification is claimed.
+- Browser command: `pnpm test:e2e --workers=1 --retries=0 '--reporter=list,html,json'`
+  with `E2E_PRODUCTION=1`, `E2E_WEB_PORT=3001`, `E2E_API_PORT=4001`. Evidence is
+  under ignored `.tools/phase8f1-playwright-results.json` and verification logs.
+  All database fixtures were owned loopback replica sets with synthetic data;
+  email was mocked. No source datasets were downloaded. Task-owned test servers
+  and disposable databases stopped; unrelated services were preserved.
+- Existing models/contracts remain compatible. Hash fields validate representation,
+  not original-byte equality; ISIN checks are syntactic, not independent identity
+  certification. Reviewer authority, source rights and actual artifact checks remain
+  future operator responsibilities. No command or runtime activation is implemented.
+- Files created: `docs/adr/0006-market-data-reference-governance.md`,
+  `docs/runbooks/market-data-operations.md`,
+  `packages/contracts/src/market-references.ts` and its `.test.ts`.
+  Modified: `packages/contracts/src/index.ts`, `AGENTS.md` and this status document.
+  No dependencies, API/DB/UI behavior, environment settings or approved specifications changed.
+- Final root formatting, explicit new ADR/runbook formatting and `git diff --check`
+  passed. Generated Next.js declarations were restored. The final change set is
+  exactly seven Phase 8F-1 files, uncommitted on dev.
 
 ## Phase 8E delivery review — 28 November 2026
 
@@ -301,7 +734,7 @@ tests/support/auth-api-server.ts
 | Health endpoint        | `GET /api/v1/health`; works without MongoDB                                                                                                                                    |
 | API routing            | Same-origin Next.js rewrite from `/api/v1/*` to the local Express API                                                                                                          |
 | Contracts              | Shared Zod health/error and identity contracts, normalized email, roles/statuses and safe user DTO allowlist                                                                   |
-| Strategy-core          | Framework-independent boundaries for DMA, CAR, Darvas, suitability, and capital allocation; no trading calculations                                                            |
+| Strategy-core          | Pure arithmetic, DMA, CAR, eligibility and non-actionable published diagnostics; Darvas/suitability/capital allocation remain deferred                                         |
 | Database package       | Identity plus seven market/import model definitions, explicit native validators/indexes, dry-run-first preparation and atomic bootstrap; no automatic DDL                      |
 | Market-data foundation | Browser-safe Zod price/import/API contracts, exact Decimal128, provenance, scoped metadata, durable jobs and explicit publication states; opt-in transactional price execution |
 | Market-file parsing    | Worker-isolated CSV/XLSX reading, exact normalization, duplicate classification, bounded diagnostics and operator-approved reference assessment                                |
@@ -317,6 +750,10 @@ tests/support/auth-api-server.ts
 | Quality tooling        | ESLint, Prettier, Vitest, React Testing Library, Supertest, and Playwright                                                                                                     |
 | CI                     | GitHub Actions configured for Linux/Windows checks and Linux Chromium tests; no cloud deployment                                                                               |
 | Project guidance       | Root `AGENTS.md` and this status tracker                                                                                                                                       |
+
+Reference governance is documented in ADR 0006 and the operator runbook, with
+browser-safe reviewed manifests and synthetic validation. No reference loader,
+activation workflow, real reference dataset or Atlas operation is implemented.
 
 ## Landing-page decisions and boundaries
 
@@ -1240,7 +1677,7 @@ secrets. Local ignored tools are optional; fresh clones should follow the README
 | Invite-only authentication  | Login/session/logout/CSRF, authorization and invitations implemented; recovery and actual business APIs remain pending                                                                       |
 | Persistence                 | Identity/market models and staged preview/batch/job persistence implemented; real reference provisioning and business-resource persistence remain pending                                    |
 | Market-data imports         | Contracts/parser/preview/confirmation, versioned storage, bounded runner and Admin import UI implemented and locally verified; independently reviewed reference provisioning remains pending |
-| Screening and strategies    | No DMA/CAR/Darvas/suitability algorithms, eligibility calculations, or golden parity tests                                                                                                   |
+| Screening and strategies    | Pure engines and read-only published diagnostics implemented; real source/derived-readiness authority, public integration, persistence and native parity remain pending                      |
 | Private application screens | Authenticated shell and unavailable-state Dashboard UI complete; live Dashboard data, screener, watchlists, stock detail, portfolio and trades pending                                       |
 | Portfolio accounting        | No confirmed trade recording, positions, targets, allocation ledger, or corrections                                                                                                          |
 | Notifications               | Invitation-only synchronous Resend adapter implemented; trading notifications, durable outbox and scheduled digest remain pending                                                            |
@@ -1266,17 +1703,34 @@ approved milestone. Do not introduce them implicitly.
   the technical bootstrap marker resides on Family.
 - Reconcile older PRD partial-exit/cash passages with the later full-position-sale
   and no-shared-cash designs before portfolio implementation.
-- Verify CAR anchor ties, source adjustment provenance, decimal rounding/tick-size
-  policy, and exceptional sale reconciliation before dependent feature work.
-- Referenced LLD, ERD image, and source workbooks/CSV are not supplied. Historical
-  algorithm parity cannot be claimed without reviewed source fixtures.
+- CAR ties fail closed under ADR 0007 until separately approved native evidence or
+  a versioned policy change. Source adjustment provenance, monetary rounding/tick-size
+  policy and exceptional sale reconciliation remain gates for dependent feature work.
+- Referenced LLD and ERD image remain unavailable. Both Nifty GTT exports and the
+  standalone MAHESH CAR export were inspected externally without modification; no
+  native Sheet is connected and frozen header/endpoint/tie parity remains unresolved. A genuine
+  TCS historical CSV has been reviewed and its opt-in format compatibility checked;
+  it does not establish approved adjustment provenance, exchange-calendar completeness
+  or historical strategy parity. Reviewed golden strategy fixtures remain outstanding.
 - Review production cookie/proxy behavior, Atlas access, hosting limits, and
   backup/recovery before deployment. The free-hosting budget is a target, not an SLA.
 
 ## Recommended next milestone
 
-Obtain representative
-source files and independently reviewed stock/calendar manifests before actual imports. Dashboard
+Phase 9E-2 adds read-only, non-actionable published diagnostics with no public API/UI
+integration, source attestation or derived-readiness authority. The next scope needs
+separate approval. Indicator persistence remains deferred. Native CAR parity still needs frozen
+HIGH/CLOSE cases, header/date evidence and adjusted-basis alignment; pure synthetic
+eligibility does not approve real market-data sources or calendar evidence.
+
+Controlled real-file disposable acceptance still requires separate approval, using
+the Phase 8F-1 contracts and verified Phase 8F-2 operator tooling. The TCS baseline
+is format-compatible through the explicit Phase 8F-3B library profile; obtain an
+overlapping update, price-basis/use evidence, dated TCS CAS applicability and independently
+reviewed stock/calendar manifests before actual imports. HTTP/UI source-profile wiring
+and the daily completion-time convention remain separately scoped. Artifact
+hash/authority verification, real reference provisioning, Atlas inventory, tested restore,
+capacity and target-version compatibility remain outstanding. Dashboard
 source APIs and production proxy/TLS verification remain separate future work. The development sender is configured;
 one approved generic provider test was accepted. Additional sends require approval. Production invitation email
 needs a verified sender domain and a reachable HTTPS application origin. This recommendation does not
@@ -1284,44 +1738,54 @@ authorize starting another milestone or deploying the application.
 
 ## Recent progress
 
-| Date (Asia/Kolkata) | Update                                                                                                                                                                                                                                                                                          |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 25 November 2026    | Monorepo scaffold implemented and verified; `dev` created from `main` and scaffold pushed                                                                                                                                                                                                       |
-| 26 November 2026    | Approved Stitch landing page implemented; application checks and 8 browser tests passed                                                                                                                                                                                                         |
-| 26 November 2026    | Added this living status record and agent instructions to maintain it with project updates                                                                                                                                                                                                      |
-| 26 November 2026    | Landing page and project guidance committed and pushed to `origin/dev` in `aaebdce`; `main` left unchanged                                                                                                                                                                                      |
-| 26 November 2026    | Login UI implemented and verified locally: 37 tests and 16 browser checks passed; no dependencies, commit, or push                                                                                                                                                                              |
-| 26 November 2026    | Login QA: fixed input boundary contrast, added missing-password/keyboard/design checks; 38 tests and 20 production browser checks passed                                                                                                                                                        |
-| 26 November 2026    | Login milestone committed and pushed to `origin/dev` as `fb7995c`; remote hash verified and `main` unchanged                                                                                                                                                                                    |
-| 26 November 2026    | Sanitized Atlas example, added guarded read-only db:ping; 56 tests/typecheck/lint/build passed; live ping rejected authentication, credentials pending                                                                                                                                          |
-| 26 November 2026    | Retried development ping after confirmed local credential update; Atlas still rejected authentication; safe configuration checks passed                                                                                                                                                         |
-| 26 November 2026    | Restored example placeholders while preserving local env; existing ping still fails authentication; workspace typecheck and 20 database tests passed                                                                                                                                            |
-| 26 November 2026    | User-requested Atlas retry succeeded with pnpm db:ping against advanced_darvas_dev; connection closed, no database writes or environment edits                                                                                                                                                  |
-| 26 November 2026    | Authentication Stage 2 models and secure dev bootstrap CLI implemented; 116 tests including atomicity/concurrency passed, typecheck/lint/build verified; no Atlas writes or push                                                                                                                |
-| 26 November 2026    | Stage 3 real login/session/logout and protected shell implemented; 149 tests, 24 compiled browser checks, typecheck/lint/build passed; no real-account tests, commit or push                                                                                                                    |
-| 26 November 2026    | Fixed production E2E build/start origin mismatch; 149 tests and 24 compiled browser checks passed on 3001/4001; development services preserved, no commit or push                                                                                                                               |
-| 26 November 2026    | Added server-verified /login redirect for authenticated users; 149 tests and 24 compiled browser checks passed, including no-JS and revoked-cookie regressions; no commit or push                                                                                                               |
-| 26 November 2026    | Authentication/database milestones and login redirect committed and pushed to origin/dev as 8adda68; remote hash verified, secret/format/diff checks passed, main unchanged                                                                                                                     |
-| 27 November 2026    | Stage 4 guards/ownership conventions and verified workspace role completed; 183 tests, 40 compiled browser checks, typecheck/lint/build passed; no Atlas use, commit or push                                                                                                                    |
-| 27 November 2026    | Stage 5 invitations implemented and verified: 227 tests, 52 compiled browser checks plus two theme checks, typecheck/lint/build passed; development indexes migrated and verified, no real email or accounts created; no commit/push                                                            |
-| 27 November 2026    | Resend development sender configured with existing key preserved; 8 mocked email tests and all 232 regression tests passed, typecheck/lint/build passed; backend started and health verified; no real email or Git delivery                                                                     |
-| 27 November 2026    | Approved single generic Resend test accepted (HTTP 200); one request, zero retries, no database writes or application changes; provider ID recorded above; no further sends, commit or push                                                                                                     |
-| 27 November 2026    | Stage 5 closeout completed: 237 Vitest tests and 54 compiled browser checks passed, including continuous Admin-created invitation acceptance/login/logout; approved memory-only mock-mail fixture added; no Atlas writes, real email or Git delivery                                            |
-| 27 November 2026    | Stage 4/5 and Resend work committed as d6f8346 and pushed to origin/dev; GitHub branch hash verified; reviewed 59 staged paths and secret/whitespace checks passed; main and local environment unchanged; no deployment or remote CI claim                                                      |
-| 27 November 2026    | Milestone 6 authenticated shell implemented: 250 Vitest tests, 60 full compiled browser checks plus 2 More-sheet Logout checks passed; role-aware navigation, responsive/keyboard/theme checks verified; no backend changes, Atlas writes, real email, commit or push                           |
-| 27 November 2026    | Milestone 7A unavailable-state Dashboard UI implemented: 255 Vitest tests across 35 files, 64 compiled Playwright tests, typecheck/lint/build passed; both roles and all requested viewports/themes verified; no APIs, dependencies, Atlas writes, real email or Git delivery                   |
-| 27 November 2026    | Milestones 6/7A committed as 59e664c and pushed to origin/dev; remote hash verified, 26 staged paths and credential/format/diff checks passed; main unchanged, no deployment or remote CI claim                                                                                                 |
-| 27 November 2026    | Phase 8B contracts/seven market models, native indexes/validators and explicit dry-run preparation implemented; 308 Vitest tests, 64 compiled regressions, typecheck/lint/build/format/diff passed; no parser/API/UI, Atlas access, seed, dependencies or Git delivery                          |
-| 27 November 2026    | Phase 8C bounded CSV/XLSX parsing implemented; 425 Vitest tests (117 new), 64 compiled browser regressions and two compiled parser smoke cases passed; source-worker portability fixed; no Atlas writes, parser routes/persistence, real email or Git delivery                                  |
-| 27 November 2026    | Phases 8B/8C committed as 1241ebb and pushed to origin/dev; remote hash verified, 49 staged paths passed scope/credential-pattern/format/diff review; implementation's 425 tests and 64 compiled regressions retained as dated evidence; main unchanged, no deployment or remote CI claim       |
-| 28 November 2026    | Phase 8D-1 secure preview/confirmation and read APIs implemented; 469 Vitest and 70 compiled Playwright tests passed with TypeScript/lint/build/format/diff checks. Queued jobs cannot execute; no Atlas use, real mail, commit or push                                                         |
-| 28 November 2026    | Phase 8D-2A generation storage/readers/publication foundations and dry-run offline migration completed; 513 Vitest tests across 52 files, 70 compiled Playwright tests, typecheck/lint/build/format/diff passed. Runner remains deferred; no Atlas access, dependencies, email, commit or push  |
-| 28 November 2026    | Phases 8D-1/8D-2A committed as 19ec655 and pushed to origin/dev; remote hash verified, 55 staged paths passed scope/credential/format/diff checks; prior 513 Vitest and 70 compiled browser results retained as dated evidence; main unchanged, no deployment or remote CI claim                |
-| 28 November 2026    | Phase 8D-2B transactional runner, retry/resume and safe staging retirement implemented; 537 Vitest tests across 56 files and 70 compiled Playwright tests passed, with TypeScript/lint/build. No Atlas, real data/email, commit, push or deployment.                                            |
-| 28 November 2026    | Delivered the 35 reviewed Phase 8D-2B paths as 3e3e875 to origin/dev; GitHub branch hash verified. Delivery formatting, staged diff and credential-pattern checks passed; existing 537 Vitest / 70 compiled Playwright results retained as dated evidence. No deployment or Atlas operation.    |
-| 28 November 2026    | Phase 8E Admin import UI implemented in 24 files; 583 Vitest tests passed, compiled Playwright 74 passed plus 4/4 corrected targeted reruns, TypeScript/lint/build/format/diff passed. Both themes and all four widths checked. No Atlas, real email, dependencies, commit, push or deployment. |
-| 28 November 2026    | Phase 8E complete compiled Playwright rerun passed all 78 tests together (39 desktop, 39 mobile), with 0 failures, skips, flaky tests or retries. Existing changes preserved; only this status record updated. No application/test edits, Atlas, real email or Git delivery.                    |
+| Date (Asia/Kolkata) | Update                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 25 November 2026    | Monorepo scaffold implemented and verified; `dev` created from `main` and scaffold pushed                                                                                                                                                                                                                                                                                                                                                                   |
+| 26 November 2026    | Approved Stitch landing page implemented; application checks and 8 browser tests passed                                                                                                                                                                                                                                                                                                                                                                     |
+| 26 November 2026    | Added this living status record and agent instructions to maintain it with project updates                                                                                                                                                                                                                                                                                                                                                                  |
+| 26 November 2026    | Landing page and project guidance committed and pushed to `origin/dev` in `aaebdce`; `main` left unchanged                                                                                                                                                                                                                                                                                                                                                  |
+| 26 November 2026    | Login UI implemented and verified locally: 37 tests and 16 browser checks passed; no dependencies, commit, or push                                                                                                                                                                                                                                                                                                                                          |
+| 26 November 2026    | Login QA: fixed input boundary contrast, added missing-password/keyboard/design checks; 38 tests and 20 production browser checks passed                                                                                                                                                                                                                                                                                                                    |
+| 26 November 2026    | Login milestone committed and pushed to `origin/dev` as `fb7995c`; remote hash verified and `main` unchanged                                                                                                                                                                                                                                                                                                                                                |
+| 26 November 2026    | Sanitized Atlas example, added guarded read-only db:ping; 56 tests/typecheck/lint/build passed; live ping rejected authentication, credentials pending                                                                                                                                                                                                                                                                                                      |
+| 26 November 2026    | Retried development ping after confirmed local credential update; Atlas still rejected authentication; safe configuration checks passed                                                                                                                                                                                                                                                                                                                     |
+| 26 November 2026    | Restored example placeholders while preserving local env; existing ping still fails authentication; workspace typecheck and 20 database tests passed                                                                                                                                                                                                                                                                                                        |
+| 26 November 2026    | User-requested Atlas retry succeeded with pnpm db:ping against advanced_darvas_dev; connection closed, no database writes or environment edits                                                                                                                                                                                                                                                                                                              |
+| 26 November 2026    | Authentication Stage 2 models and secure dev bootstrap CLI implemented; 116 tests including atomicity/concurrency passed, typecheck/lint/build verified; no Atlas writes or push                                                                                                                                                                                                                                                                            |
+| 26 November 2026    | Stage 3 real login/session/logout and protected shell implemented; 149 tests, 24 compiled browser checks, typecheck/lint/build passed; no real-account tests, commit or push                                                                                                                                                                                                                                                                                |
+| 26 November 2026    | Fixed production E2E build/start origin mismatch; 149 tests and 24 compiled browser checks passed on 3001/4001; development services preserved, no commit or push                                                                                                                                                                                                                                                                                           |
+| 26 November 2026    | Added server-verified /login redirect for authenticated users; 149 tests and 24 compiled browser checks passed, including no-JS and revoked-cookie regressions; no commit or push                                                                                                                                                                                                                                                                           |
+| 26 November 2026    | Authentication/database milestones and login redirect committed and pushed to origin/dev as 8adda68; remote hash verified, secret/format/diff checks passed, main unchanged                                                                                                                                                                                                                                                                                 |
+| 27 November 2026    | Stage 4 guards/ownership conventions and verified workspace role completed; 183 tests, 40 compiled browser checks, typecheck/lint/build passed; no Atlas use, commit or push                                                                                                                                                                                                                                                                                |
+| 27 November 2026    | Stage 5 invitations implemented and verified: 227 tests, 52 compiled browser checks plus two theme checks, typecheck/lint/build passed; development indexes migrated and verified, no real email or accounts created; no commit/push                                                                                                                                                                                                                        |
+| 27 November 2026    | Resend development sender configured with existing key preserved; 8 mocked email tests and all 232 regression tests passed, typecheck/lint/build passed; backend started and health verified; no real email or Git delivery                                                                                                                                                                                                                                 |
+| 27 November 2026    | Approved single generic Resend test accepted (HTTP 200); one request, zero retries, no database writes or application changes; provider ID recorded above; no further sends, commit or push                                                                                                                                                                                                                                                                 |
+| 27 November 2026    | Stage 5 closeout completed: 237 Vitest tests and 54 compiled browser checks passed, including continuous Admin-created invitation acceptance/login/logout; approved memory-only mock-mail fixture added; no Atlas writes, real email or Git delivery                                                                                                                                                                                                        |
+| 27 November 2026    | Stage 4/5 and Resend work committed as d6f8346 and pushed to origin/dev; GitHub branch hash verified; reviewed 59 staged paths and secret/whitespace checks passed; main and local environment unchanged; no deployment or remote CI claim                                                                                                                                                                                                                  |
+| 27 November 2026    | Milestone 6 authenticated shell implemented: 250 Vitest tests, 60 full compiled browser checks plus 2 More-sheet Logout checks passed; role-aware navigation, responsive/keyboard/theme checks verified; no backend changes, Atlas writes, real email, commit or push                                                                                                                                                                                       |
+| 27 November 2026    | Milestone 7A unavailable-state Dashboard UI implemented: 255 Vitest tests across 35 files, 64 compiled Playwright tests, typecheck/lint/build passed; both roles and all requested viewports/themes verified; no APIs, dependencies, Atlas writes, real email or Git delivery                                                                                                                                                                               |
+| 27 November 2026    | Milestones 6/7A committed as 59e664c and pushed to origin/dev; remote hash verified, 26 staged paths and credential/format/diff checks passed; main unchanged, no deployment or remote CI claim                                                                                                                                                                                                                                                             |
+| 27 November 2026    | Phase 8B contracts/seven market models, native indexes/validators and explicit dry-run preparation implemented; 308 Vitest tests, 64 compiled regressions, typecheck/lint/build/format/diff passed; no parser/API/UI, Atlas access, seed, dependencies or Git delivery                                                                                                                                                                                      |
+| 27 November 2026    | Phase 8C bounded CSV/XLSX parsing implemented; 425 Vitest tests (117 new), 64 compiled browser regressions and two compiled parser smoke cases passed; source-worker portability fixed; no Atlas writes, parser routes/persistence, real email or Git delivery                                                                                                                                                                                              |
+| 27 November 2026    | Phases 8B/8C committed as 1241ebb and pushed to origin/dev; remote hash verified, 49 staged paths passed scope/credential-pattern/format/diff review; implementation's 425 tests and 64 compiled regressions retained as dated evidence; main unchanged, no deployment or remote CI claim                                                                                                                                                                   |
+| 28 November 2026    | Phase 8D-1 secure preview/confirmation and read APIs implemented; 469 Vitest and 70 compiled Playwright tests passed with TypeScript/lint/build/format/diff checks. Queued jobs cannot execute; no Atlas use, real mail, commit or push                                                                                                                                                                                                                     |
+| 28 November 2026    | Phase 8D-2A generation storage/readers/publication foundations and dry-run offline migration completed; 513 Vitest tests across 52 files, 70 compiled Playwright tests, typecheck/lint/build/format/diff passed. Runner remains deferred; no Atlas access, dependencies, email, commit or push                                                                                                                                                              |
+| 28 November 2026    | Phases 8D-1/8D-2A committed as 19ec655 and pushed to origin/dev; remote hash verified, 55 staged paths passed scope/credential/format/diff checks; prior 513 Vitest and 70 compiled browser results retained as dated evidence; main unchanged, no deployment or remote CI claim                                                                                                                                                                            |
+| 28 November 2026    | Phase 8D-2B transactional runner, retry/resume and safe staging retirement implemented; 537 Vitest tests across 56 files and 70 compiled Playwright tests passed, with TypeScript/lint/build. No Atlas, real data/email, commit, push or deployment.                                                                                                                                                                                                        |
+| 28 November 2026    | Delivered the 35 reviewed Phase 8D-2B paths as 3e3e875 to origin/dev; GitHub branch hash verified. Delivery formatting, staged diff and credential-pattern checks passed; existing 537 Vitest / 70 compiled Playwright results retained as dated evidence. No deployment or Atlas operation.                                                                                                                                                                |
+| 28 November 2026    | Phase 8E Admin import UI implemented in 24 files; 583 Vitest tests passed, compiled Playwright 74 passed plus 4/4 corrected targeted reruns, TypeScript/lint/build/format/diff passed. Both themes and all four widths checked. No Atlas, real email, dependencies, commit, push or deployment.                                                                                                                                                             |
+| 28 November 2026    | Phase 8E complete compiled Playwright rerun passed all 78 tests together (39 desktop, 39 mobile), with 0 failures, skips, flaky tests or retries. Existing changes preserved; only this status record updated. No application/test edits, Atlas, real email or Git delivery.                                                                                                                                                                                |
+| 29 November 2026    | Phase 8F-1 governance, runbook and browser-safe reference contracts completed; 56 new contract tests, 639/639 full Vitest and 78/78 compiled Playwright passed with typecheck/lint/build. No real reference acquisition, Atlas, non-test writes, dependencies or Git delivery.                                                                                                                                                                              |
+| 29 November 2026    | Phase 8F-2 read-only inspection and dry-run-first reference tooling completed; 50 new tests, 689/689 full Vitest and 78/78 compiled Playwright passed with typecheck/lint/build. Operator control storage and fencing added; no Atlas, real source acquisition/imports, migrations, runner enablement or Git delivery.                                                                                                                                      |
+| 29 November 2026    | Phase 8F-3B opt-in NSE CSV parser adapter completed; 778/778 Vitest and 78/78 compiled Playwright passed with typecheck/lint/build/format/diff checks. Read-only source/compiled workers accepted all 1,241 TCS rows, unchanged hash; unknown basis/calendar still block confirmation. Two browser-start attempts hit C: disk limits; disposable D: temp rerun passed. No Atlas, real imports, API/UI wiring or Git delivery.                               |
+| 29 November 2026    | Phase 9A exact arithmetic/DMA completed: 131 new cases, 909/909 full Vitest and 78/78 compiled Playwright passed with typecheck/lint/build/format/diff checks. Exact thresholds, adjusted/versioned input and calendar completion guards implemented. CAR and combined eligibility remain unimplemented. C: cache pressure handled with disposable D: temp storage; archive restored. No Atlas, real price publication, API/UI integration or Git delivery. |
 
 Keep this history concise. Replace stale current-state statements when work ships;
 retain only useful milestone evidence and unresolved decisions. Never record secrets
 or claim approval, test success, commits, pushes, or deployments without evidence.
+
+| 29 November 2026 | Phase 9C exact CAR completed: 82 new synthetic cases; 991/991 full Vitest across 71 files and 78/78 compiled Playwright passed, with no failures/skips. Final typecheck/lint/build/format/diff passed. ADR 0007 fixes completed-session and inclusive HIGH-window policy; ties remain unavailable. No full native spreadsheet parity, Atlas access, runtime integration, Git delivery or deployment. |
+
+| 29 November 2026 | Phase 9D combined eligibility completed: 97 new cases; 1088/1088 Vitest across 73 files and 78/78 compiled Playwright passed without failures/skips. Typecheck/lint/build/format/diff passed. ADR 0008 defines independent readiness, lineage fences and four library statuses; no persisted READY state or legacy API status change. Existing work preserved; no Atlas, real signals, runtime integration or Git delivery. |
+
+| 29 November 2026 | Phase 9E-2 completed: owned read-only published snapshot loader and pure non-actionable diagnostics. 54 new tests; 1142/1142 Vitest across 77 files and 78/78 compiled Playwright passed with typecheck/lint/build/format/diff checks. Source attestation remains absent, CAR unavailable and processing DEFERRED. Two workspace links only; no external packages, Atlas, public endpoints, screening enablement or Git delivery. |

@@ -1,21 +1,29 @@
 import { IMPORT_LIMITS } from '@darvas/contracts';
-import type { ImportDiagnostic } from '@darvas/contracts';
+import type { ImportParseDiagnostic } from '@darvas/contracts';
 
-/** Messages are static; never echo cell text, filenames or dependency errors. */
+/** Static messages; only opt-in NSE date diagnostics carry bounded, untrusted sourceDate evidence. */
 export class Diagnostics {
-  readonly samples: ImportDiagnostic[] = [];
+  readonly samples: ImportParseDiagnostic[] = [];
   errors = 0;
   warnings = 0;
   add(
     code: string,
     message: string,
-    severity: ImportDiagnostic['severity'] = 'ERROR',
+    severity: ImportParseDiagnostic['severity'] = 'ERROR',
     row: number | null = null,
-    field: ImportDiagnostic['field'] = null,
+    field: ImportParseDiagnostic['field'] = null,
+    sourceDate?: string,
   ): void {
     if (severity === 'ERROR') this.errors++;
     else this.warnings++;
-    const diagnostic = { code, message, severity, row, field };
+    const diagnostic = {
+      code,
+      message,
+      severity,
+      row,
+      field,
+      ...(sourceDate === undefined ? {} : { sourceDate }),
+    };
     if (this.samples.length < IMPORT_LIMITS.diagnostics) this.samples.push(diagnostic);
     else if (severity === 'ERROR') {
       // Keep blockers visible even when earlier nonblocking warnings filled the sample.

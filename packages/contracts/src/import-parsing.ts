@@ -26,6 +26,17 @@ export const parsedOhlcvSchema = z
     volume: volumeTextSchema.nullable(),
   })
   .strict();
+export const NSE_SECURITY_ARCHIVES_CSV_PROFILE = 'NSE_SECURITY_ARCHIVES_CSV_V1' as const;
+export const importSourceProfileSchema = z.enum(['GENERIC', NSE_SECURITY_ARCHIVES_CSV_PROFILE]);
+export const NSE_SECURITY_ARCHIVES_MAPPING = Object.freeze({
+  symbol: 'Symbol',
+  date: 'Date',
+  open: 'Open Price',
+  high: 'High Price',
+  low: 'Low Price',
+  close: 'Close Price',
+  volume: 'Total Traded Quantity',
+});
 export const importParseOptionsSchema = z
   .object({
     stock: stockIdentitySchema.extend({ stockId: marketObjectIdSchema }),
@@ -35,8 +46,27 @@ export const importParseOptionsSchema = z
     requestedRange: importPreviewMetadataSchema.shape.range,
     minimumHistorySessions: z.number().int().min(0).max(IMPORT_LIMITS.rows),
     expectedCompletedSession: sessionDateSchema.nullable(),
+    sourceProfile: importSourceProfileSchema.optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.sourceProfile !== NSE_SECURITY_ARCHIVES_CSV_PROFILE) return;
+    if (
+      value.dateMode !== 'ISO' ||
+      Object.entries(NSE_SECURITY_ARCHIVES_MAPPING).some(
+        ([field, column]) => value.mapping[field as keyof typeof value.mapping] !== column,
+      )
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'The NSE profile requires its fixed mapping and canonical ISO date mode.',
+      });
+  });
+
+/** Parser-only, untrusted date evidence; never add raw cells to public API diagnostics or logs. */
+export const importParseDiagnosticSchema = importDiagnosticSchema.extend({
+  sourceDate: z.string().max(1024).optional(),
+});
 
 export const importSessionAssessmentSchema = z
   .object({
@@ -62,6 +92,7 @@ export const importSessionAssessmentSchema = z
 export const importParseResultSchema = z
   .object({
     parserVersion: z.literal('market-parser-v1'),
+    sourceProfile: importSourceProfileSchema.optional(),
     stock: importParseOptionsSchema.shape.stock,
     source: sourceProvenanceSchema,
     format: z.enum(['CSV', 'XLSX']).nullable(),
@@ -75,7 +106,7 @@ export const importParseResultSchema = z
         conflictingDuplicates: z.number().int().min(0).max(IMPORT_LIMITS.rows),
       })
       .strict(),
-    diagnostics: z.array(importDiagnosticSchema).max(IMPORT_LIMITS.diagnostics),
+    diagnostics: z.array(importParseDiagnosticSchema).max(IMPORT_LIMITS.diagnostics),
     errorCount: z.number().int().min(0).max(100_000),
     warningCount: z.number().int().min(0).max(100_000),
     diagnosticsTruncated: z.boolean(),
@@ -84,6 +115,17 @@ export const importParseResultSchema = z
   })
   .strict()
   .superRefine((value, ctx) => {
+    if (
+      value.diagnostics.some(
+        (entry) =>
+          entry.sourceDate !== undefined &&
+          (value.sourceProfile !== NSE_SECURITY_ARCHIVES_CSV_PROFILE || entry.field !== 'date'),
+      )
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Source date evidence requires an NSE date diagnostic.',
+      });
     if (
       value.counts.normalized !== value.records.length ||
       (value.eligibleForConfirmation &&
@@ -116,6 +158,7 @@ export const importParseResultSchema = z
       });
   });
 export type ImportColumnMapping = z.infer<typeof importColumnMappingSchema>;
+export type ImportParseDiagnostic = z.infer<typeof importParseDiagnosticSchema>;
 export type ParsedOhlcv = z.infer<typeof parsedOhlcvSchema>;
 export type ImportParseOptions = z.infer<typeof importParseOptionsSchema>;
 export type ImportSessionAssessment = z.infer<typeof importSessionAssessmentSchema>;

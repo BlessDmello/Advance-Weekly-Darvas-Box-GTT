@@ -9,6 +9,8 @@
     "pnpm": "12.23.0"
   },
   "scripts": {
+    "market-data:inspect": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api market-data:inspect",
+    "market-data:references": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api market-data:references",
     "imports:resume": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api imports:resume",
     "market-data:migrate-generations": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api market-data:migrate-generations",
     "market-data:prepare": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api market-data:prepare",
@@ -34,6 +36,7 @@
   "devDependencies": {
     "@darvas/contracts": "workspace:*",
     "@darvas/database": "workspace:*",
+    "@darvas/strategy-core": "workspace:*",
     "mongodb-memory-server-core": "11.4.0",
     "@eslint/js": "9.39.5",
     "@playwright/test": "1.65.1",

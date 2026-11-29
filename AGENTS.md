@@ -102,7 +102,7 @@ including without JavaScript. Cookie presence alone must not trigger a redirect.
 Invalid/revoked sessions or unavailable validation leave the public form accessible.
 
 Implement only the user's requested milestone. Business-resource APIs,
-screening, DMA/CAR/Darvas calculations, portfolio accounting, trading
+screening integration, Darvas calculations, portfolio accounting, trading
 notification delivery, scheduled jobs, and cloud deployment remain deferred until requested.
 Existing scaffold and landing-page maintenance do not require reapproving Phase 1.
 
@@ -193,8 +193,47 @@ candidate counters do not establish publication. Never expose worker/hash/log fi
 or add runner enablement, operator commands, price parsing or reference seeding to UI.
 Synthetic CSV/XLSX and stock/calendar fixtures remain disposable test-only data.
 
+Phase 8F-1 adds browser-safe reference manifests in packages/contracts/src/market-references.ts,
+ADR 0006 and docs/runbooks/market-data-operations.md. Manifest shape validation is
+not artifact hash verification, authenticated reviewer approval or runtime activation.
+Preserve original bytes and independently review official source/use evidence. Keep
+runtime observations separate from signed-off metadata. The pilot is 1–3 stable active
+EQ snapshot members, unknown membership outside verified periods, a frozen complete
+calendar and explicitly reviewed RAW prices. Never infer aliases, holidays or prices.
+Existing stock/session models and runtime fingerprint definitions remain unchanged.
+Phase 8F-2 adds read-only `market-data:inspect` and dry-run-first
+`market-data:references --manifest <path>`. Reference application requires --apply
+and the reviewed --plan-hash. Before connecting, verify local original artifact bytes,
+manifest content hashes and the independently managed MARKET_REFERENCE_REVIEWERS
+allowlist of reviewer identities and exact approved content hashes. Do not place the
+trust allowlist in the manifest or treat its assertions as proof of real NSE authenticity.
+Explicit `market-data:prepare --apply` additionally prepares marketReferenceControl;
+inspection/application never performs DDL. The singleton fence plus all existing stock
+version fences serialize application and concurrent import confirmation. Only the first
+frozen pilot is supported; identical repeats verify without writes. No replacements,
+aliases, price writes or automatic runtime policy/environment changes are supported.
+CLI output contains only a candidate-policy digest; reviewed policy stays in the
+control record/library result. Its configuration activation requires a separate
+reviewed, quiescent operation. Do not print arbitrary provider/source-reference text.
+Real reference seeding, Atlas operations and real-file price execution still require
+separate approval. Calendar replacement needs reviewed reconciliation:
+current storage is unique by exchange/date, not calendar version. Changing any entry
+in the approval policy can invalidate pending work; quiesce imports before activation.
+
 Use `apps/api/src/modules/imports/parsing/parser.ts` for bounded parser execution;
 see the module `README.md` for source profiles, limits and dependency decisions.
+Phase 8F-3B adds the explicit parser-library `NSE_SECURITY_ARCHIVES_CSV_V1` profile
+and fixed NSE mapping; omitted/GENERIC selection retains existing behavior. It accepts
+CSV only, exact DD-Mmm-YYYY English dates and strictly validated Indian-grouped or
+ungrouped decimal text without floating-point conversion. Check both Symbol and
+Series. Never auto-detect the profile or substitute Last Price/Deliverable Qty.
+Only this profile's bounded parser date diagnostics may retain original `sourceDate`
+text; keep messages static and never log that untrusted value or forward it into
+public API diagnostics. HTTP/UI profile selection and durable profile wiring remain
+deferred. No source-format choice certifies RAW basis, calendar coverage, licensing,
+reference approval, CAS eligibility or a completed exchange session. Preserve original
+provider files outside Git; real-file checks use UNKNOWN basis and a null calendar,
+never synthetic calendars presented as real evidence or connections to Atlas.
 Reuse shared decimal/date/OHLC validators. Never convert financial cell text through
 Number/parseFloat, infer adjustment basis from Adjusted Close, or evaluate formulas.
 Unknown basis and absent/unverified calendar coverage block confirmation. Resolve the
@@ -226,7 +265,7 @@ Known issues to resolve before the corresponding feature work:
 - The collection inventory lists 26 collections while its introduction says 25.
 - Earlier PRD passages mention partial exits and cash constraints; later designs
   specify full-position exits and no shared-cash solvency checks.
-- CAR anchor ties, adjustment provenance, monetary rounding/tick-size policy, and
+- Native CAR tie/header/date parity, adjustment provenance, monetary rounding/tick-size policy, and
   exceptional sale reconciliation require verified decisions or source fixtures.
 - Referenced LLD, ERD image, and historical source workbooks/CSV are not supplied.
 
@@ -260,6 +299,63 @@ Do not invent a trading rule or block unrelated scaffold maintenance over it.
   infrastructure without a specific requirement.
 
 ## Domain invariants for future work
+
+Phases 9A/9C/9D implement `strategy-core` exact arithmetic, `dma.calculateDma`,
+`car.calculateCar` and `eligibility.calculateEligibility`, with additive browser-safe
+contracts in `contracts/src/indicators.ts`, `car.ts` and `eligibility.ts`. Darvas,
+trading, indicator persistence and runtime integration remain deferred.
+Use scaled BigInt/reduced fractions for decisions. SMA text is exact and canonical;
+percentage evidence is a JSON-safe reduced numerator/denominator pair. Display
+formatting requires an explicit policy and must never feed classification.
+The `dma-adjusted-exact-v1` policy requires consistent ADJUSTED closes/versions,
+caller-established reference/calendar context and completed evaluation sessions.
+Never infer approval from input flags or hashes. Future adapters must reuse the
+published-generation reader and independently establish authority/completion.
+Missing expected sessions produce unavailable windows, not skipped rows or zeros;
+never call unavailable data Unconfirmed. These library results do not change price
+publication's DEFERRED/false flags or authorize real NSE calculations. See
+`packages/strategy-core/README.md`; synthetic calendars are test-only evidence.
+
+CAR policy `car-adjusted-exact-v1` is recorded in ADR 0007. Use completed D and the
+inclusive HIGH interval [D-364 calendar days,D], with complete verified coverage.
+Equal maximum HIGHs yield ANCHOR_TIE_UNRESOLVED; never choose earliest/latest or use
+CLOSE as the anchor. Require consistent approved ADJUSTED HIGH/CLOSE and ten genuine
+anchored closes; each newest-ten mean retains its full prefix. Nine exact strict
+increases pass, equality fails. Missing inputs cannot become AVOID_HOLD or passing
+zeros. CAR rejects future rows. Ratios are exact reduced integer strings; recurring
+decimal text is null. Input provenance flags are caller-bound evidence, not approval
+authority. Do not claim native spreadsheet parity; tie/header/endpoint fixtures are
+still missing. CAR alone implies no combined gate, persistence or runtime integration.
+
+Combined eligibility policy `eligibility-adjusted-exact-v1` is recorded in ADR 0008.
+Compose recognized DMA/CAR DTOs; do not duplicate their algorithms or infer CAR
+coverage from 200 DMA rows. Require independent valid/complete/fresh readiness,
+matching stock/session/published revision/hash/calendar/reference/ADJUSTED versions,
+completion/provenance evidence and READY derived processing. DEFERRED/UNKNOWN is
+unavailable; do not mutate the persisted DEFERRED-only schema. Lineage/context/ties/
+staleness failures take UNAVAILABLE precedence over known-gap INSUFFICIENT_DATA.
+Only fully ready calculated negatives are NOT_ELIGIBLE; only BULL plus
+BUY_AVERAGE_OUT passes. Retain detailed nested reasons. These additive pure-library
+states do not silently replace WAIT_* API/persistence states. Input verification
+flags are not authority; no real readiness service or API/UI adapter exists.
+
+Phase 9E-2 adds read-only published diagnostics under ADR 0009. Reuse the lazy
+connection owner's `publishedAnalysisRepository`; the loader owns primary snapshot
+transactions and never accepts a supplied session, prepares storage or repairs drift.
+Pin and verify the full published generation, with stock, references/control and
+allowlisted source receipts in the same snapshot. Frozen DTOs are not provenance
+authority. Keep family/uploader/worker metadata out of analysis evidence. Unknown
+storage prerequisites produce load failures, not empty history or fabricated lineage.
+
+`analysis.analyzePublishedSnapshot` is pure. Server-provided time/reference context
+has no wall-clock/EOD defaults. Latest-session-only evaluation rejects future
+publications and reassesses stale/unknown freshness. Never fall back to old price
+dates or turn RAW/BOTH/UNKNOWN into ADJUSTED. Provenance stays literally UNATTESTED,
+CAR verification stays false and derived processing stays DEFERRED. Diagnostics
+are non-actionable and eligibility UNAVAILABLE, including synthetic passing DMA.
+Direct-engine trusted CAR fixtures cannot promote adapter readiness. Real source/
+derived-readiness authority, context providers, endpoints, persistence, UI and
+schedulers require separate approval.
 
 These are design constraints, not permission to implement deferred features:
 

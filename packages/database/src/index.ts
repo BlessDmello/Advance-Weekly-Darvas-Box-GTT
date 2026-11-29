@@ -21,12 +21,20 @@ export {
 } from './market-repository.js';
 export type { MarketRepository } from './market-repository.js';
 export { readPublishedPrices } from './published-prices.js';
+export { createPublishedAnalysisRepository } from './published-analysis.js';
 export { migrateMarketGenerations } from './market-generation-migration.js';
 export { legacyMarketValidators } from './market-validators.js';
 export { createGenerationRepository } from './market-generations.js';
 export type { GenerationFence } from './market-generations.js';
 export { createImportRunnerRepository, importCheckpoint } from './import-runner-repository.js';
 export type { ImportRunnerRepository } from './import-runner-repository.js';
+export { inspectMarketData } from './market-inspection.js';
+export { reconcileReferencePilot, referenceContentHash } from './market-reference-repository.js';
+export {
+  inspectReferenceStorage,
+  prepareReferenceStorage,
+  ReferenceOperationError,
+} from './reference-storage.js';
 export {
   planCandidateGeneration,
   generationCapacity,

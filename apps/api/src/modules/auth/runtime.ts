@@ -9,6 +9,7 @@ import {
   createMarketRepository,
   createImportRunnerRepository,
   verifyMarketStorage,
+  createPublishedAnalysisRepository,
 } from '@darvas/database';
 import type { DatabaseConnection } from '@darvas/database';
 import type { AuthRuntime } from './types.js';
@@ -17,6 +18,7 @@ export function createAuthRuntime(environment: Record<string, string | undefined
   invitationRepository(): Promise<ReturnType<typeof createInvitationRepository>>;
   runnerRepository(): Promise<ReturnType<typeof createImportRunnerRepository>>;
   marketRepository(): Promise<ReturnType<typeof createMarketRepository>>;
+  publishedAnalysisRepository(): Promise<ReturnType<typeof createPublishedAnalysisRepository>>;
 } {
   // Called by server composition only; no import-time connection or automatic DDL.
   let owned: Promise<DatabaseConnection> | undefined;
@@ -63,6 +65,9 @@ export function createAuthRuntime(environment: Record<string, string | undefined
     async runnerRepository() {
       await this.marketRepository();
       return createImportRunnerRepository(await database());
+    },
+    async publishedAnalysisRepository() {
+      return createPublishedAnalysisRepository(await database());
     },
     async close() {
       closing = true;

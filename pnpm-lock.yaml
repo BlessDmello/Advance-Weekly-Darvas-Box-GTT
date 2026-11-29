@@ -191,6 +191,9 @@ importers:
       '@darvas/database':
         specifier: workspace:*
         version: link:packages/database
+      '@darvas/strategy-core':
+        specifier: workspace:*
+        version: link:packages/strategy-core
       '@eslint/js':
         specifier: 9.39.5
         version: 9.39.5
@@ -269,6 +272,9 @@ importers:
       '@darvas/database':
         specifier: workspace:*
         version: link:../../packages/database
+      '@darvas/strategy-core':
+        specifier: workspace:*
+        version: link:../../packages/strategy-core
       '@inquirer/prompts':
         specifier: 8.8.1
         version: 8.8.1(@types/node@26.6.6)
@@ -389,7 +395,11 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
 
-  packages/strategy-core: {}
+  packages/strategy-core:
+    dependencies:
+      '@darvas/contracts':
+        specifier: workspace:*
+        version: link:../contracts
 
   packages/test-fixtures: {}
 

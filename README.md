@@ -3,9 +3,10 @@
 A private, invite-only NSE stock analysis and manual swing-trading workspace.
 The pnpm monorepo includes a responsive frontend, secure Login/Logout, MongoDB
 sessions, family invitations, a protected shell and unavailable-state Dashboard UI.
-Market-data contracts, bounded CSV/XLSX parsing and secure preview/confirmation APIs
-are implemented. Confirmed imports remain queued; price processing and trading
-features remain deferred. This is not a
+Market-data contracts, bounded CSV/XLSX parsing, secure preview/confirmation APIs,
+opt-in transactional price execution and Admin import UI are implemented. Reference
+inspection and reviewed pilot tooling exist; real reference provisioning and derived
+calculations/trading features remain pending. This is not a
 production-ready trading application.
 
 ## Prerequisites
@@ -112,7 +113,7 @@ apps/
   api/                  Express, environment validation, logging, health
 packages/
   contracts/            Browser-safe Zod HTTP schemas and inferred types
-  strategy-core/        Pure TypeScript strategy module boundaries only
+  strategy-core/        Pure exact arithmetic, DMA, CAR and eligibility libraries
   database/             Explicit lifecycle, identity/market models, storage preparation
   test-fixtures/        Future golden source manifests and reviewed outputs
 tests/e2e/              Real desktop/mobile browser smoke tests
@@ -273,6 +274,35 @@ Real imports still require separately reviewed stock, calendar and price-source
 approvals plus explicitly prepared storage. This milestone does not seed or approve
 reference data, change local runner settings or run imports against Atlas. Automated
 browser checks use isolated synthetic files/reference records and mocked email.
+
+### Reference inspection and initial pilot tooling (Phase 8F-2)
+
+`pnpm market-data:inspect` is read-only. It reports core storage/index/validator and
+generation readiness, reference approval/coverage issues, active imports and available
+collection/generation capacity statistics. Unsupported statistics remain unavailable;
+the report does not certify cluster quota, backup or screening readiness.
+
+`pnpm market-data:references --manifest <path>` defaults to a zero-write dry-run.
+It validates the Phase 8F-1 pilot, independently hashes original local artifacts and
+checks an external reviewer/content-hash allowlist before connecting. Application needs
+`--apply --plan-hash <reviewed-dry-run-hash>`, prepared core/reference storage and a
+quiescent import state. Conflicting identities/calendars or replacement bundles fail
+closed. Identical repeated application verifies stored fingerprints without writes.
+
+The existing explicit `market-data:prepare --apply` also prepares the small
+`marketReferenceControl` technical collection. No runtime/API/startup creates it.
+Its singleton fence and existing stock version fences arbitrate concurrent reference
+application and import confirmation. The original seven market collections and public
+API contracts are unchanged. No preparation/migration/reference command was run against
+Atlas during implementation; all writes in tests use owned disposable databases.
+
+Both new CLIs load `apps/api/.env` and refuse production or any database other than
+the explicitly configured `advanced_darvas_dev` URI path/database pair. Never invoke
+them against Atlas without separate approval. Local artifacts, reviewer trust, plan
+approval and runtime policy activation are distinct steps. See the full
+[operator runbook](docs/runbooks/market-data-operations.md) for envelope format,
+`MARKET_REFERENCE_REVIEWERS`, capacity bounds and recovery. Neither tool changes
+`MARKET_REFERENCE_APPROVALS`, enables the runner, downloads data or executes prices.
 
 ### Versioned historical storage (Phase 8D-2A)
 
@@ -520,12 +550,21 @@ calls may overrun a cooperative slice; interrupted work relies on durable
 checkpoints and lease expiry. Completed prices remain ineligible for screening
 with derived processing deferred. Private trading data is not modified.
 
+Pure exact arithmetic, DMA, CAR and combined eligibility are available as libraries;
+see [strategy-core guidance](packages/strategy-core/README.md). Read-only published
+diagnostics now reuse the lazy database owner and these libraries, but remain
+non-actionable with provenance unattested and derived processing DEFERRED. No public
+analysis endpoint or real context provider is configured; market-storage readiness
+is unchanged.
+
 Deferred: business-resource APIs and their ownership integration,
-verified stock/calendar reference seeding, screening, DMA/CAR/Darvas calculations, portfolio accounting,
+verified stock/calendar reference seeding, screening integration, indicator persistence,
+Darvas calculations, portfolio accounting,
 notifications, scheduled jobs, live feeds, cloud deployment, and broker automation.
 
-Recommended next milestone: agree on the next business-resource scope and tenancy,
-with a production same-origin cookie/CSRF deployment review before deployment.
+Approve the next milestone separately; current status is in
+[docs/project_status.md](docs/project_status.md). A production same-origin cookie/CSRF
+deployment review remains necessary before deployment.
 Resolve the documented precision, source-fixture, and collection-inventory questions
-before implementing persistence or strategy algorithms. The approved specifications
+before implementing dependent persistence or further strategy algorithms. The approved specifications
 are excluded from formatting and remain the requirements baseline.

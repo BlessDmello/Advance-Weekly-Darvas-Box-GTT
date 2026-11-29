@@ -1,15 +1,26 @@
 import { expect, it } from 'vitest';
 import * as strategy from '@darvas/strategy-core';
 
-it('resolves the built package and exposes all reserved strategy boundaries', () => {
+it('resolves implemented arithmetic/DMA/CAR/eligibility while keeping unapproved strategies reserved', () => {
   expect(Object.keys(strategy).sort()).toEqual([
+    'analysis',
+    'arithmetic',
     'capitalAllocation',
     'car',
     'darvas',
     'dma',
+    'eligibility',
     'suitability',
   ]);
-  for (const boundary of Object.values(strategy)) {
+  expect(typeof strategy.arithmetic.mean).toBe('function');
+  expect(typeof strategy.dma.calculateDma).toBe('function');
+  expect(strategy.dma.status).toBe('implemented');
+  expect(strategy.car.status).toBe('implemented');
+  expect(typeof strategy.car.calculateCar).toBe('function');
+  expect(strategy.eligibility.status).toBe('implemented');
+  expect(typeof strategy.analysis.analyzePublishedSnapshot).toBe('function');
+  expect(typeof strategy.eligibility.calculateEligibility).toBe('function');
+  for (const boundary of [strategy.darvas, strategy.suitability, strategy.capitalAllocation]) {
     expect(boundary.status).toBe('not-implemented');
     expect(Object.values(boundary).some((value) => typeof value === 'function')).toBe(false);
   }

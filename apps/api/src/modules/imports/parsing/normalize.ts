@@ -1,7 +1,13 @@
-import { compareDecimalText, parsedOhlcvSchema, sessionDateSchema } from '@darvas/contracts';
+import {
+  compareDecimalText,
+  parsedOhlcvSchema,
+  sessionDateSchema,
+  NSE_SECURITY_ARCHIVES_CSV_PROFILE,
+} from '@darvas/contracts';
 import type { ImportParseOptions, ImportParseResult, ParsedOhlcv } from '@darvas/contracts';
 import type { Diagnostics } from './diagnostics.js';
 import type { Cell, ParseBudget, ParsedTable } from './limits.js';
+import { normalizeNseDate, normalizeNseNumber } from './nse-security-archives.js';
 
 export function excelSessionDate(text: string, system: '1900' | '1904'): string | null {
   // Date serials only. Financial values never take this numeric conversion path.
@@ -57,6 +63,7 @@ export function normalizeRows(
     return { records: [], counts };
   }
   const positions = new Map<string, number>();
+  const nse = options.sourceProfile === NSE_SECURITY_ARCHIVES_CSV_PROFILE;
   for (const [field, column] of Object.entries(options.mapping))
     if (column !== null) {
       const index = header.indexOf(column);
@@ -70,6 +77,12 @@ export function normalizeRows(
         );
       else positions.set(field, index);
     }
+  if (nse) {
+    const index = header.indexOf('Series');
+    if (index < 0)
+      diagnostics.add('MISSING_COLUMNS', 'The NSE Series column is required.', 'ERROR', 1, 'file');
+    else positions.set('series', index);
+  }
   if (diagnostics.errors) return { records: [], counts };
   if (options.dateMode === 'EXCEL_SERIAL' && table.dateSystem === null) {
     diagnostics.add(
@@ -112,8 +125,20 @@ export function normalizeRows(
       );
       continue;
     }
-    const date =
-      options.dateMode === 'EXCEL_SERIAL'
+    if (nse && value('series') !== options.stock.series) {
+      counts.invalid++;
+      diagnostics.add(
+        'SERIES_MISMATCH',
+        'The NSE series does not match the selected stock.',
+        'ERROR',
+        input.row,
+        'file',
+      );
+      continue;
+    }
+    const date = nse
+      ? normalizeNseDate(value('date'))
+      : options.dateMode === 'EXCEL_SERIAL'
         ? cell('date')?.kind === 'NUMBER' && table.dateSystem
           ? excelSessionDate(value('date'), table.dateSystem)
           : null
@@ -122,10 +147,13 @@ export function normalizeRows(
       counts.invalid++;
       diagnostics.add(
         'INVALID_DATE',
-        'A real ISO date or explicitly selected Excel date serial is required.',
+        nse
+          ? 'A real DD-Mmm-YYYY date with an exact English month abbreviation is required.'
+          : 'A real ISO date or explicitly selected Excel date serial is required.',
         'ERROR',
         input.row,
         'date',
+        nse ? (cell('date')?.text ?? '') : undefined,
       );
       continue;
     }
@@ -137,13 +165,42 @@ export function normalizeRows(
         'ERROR',
         input.row,
         'date',
+        nse ? (cell('date')?.text ?? '') : undefined,
       );
       continue;
     }
+    const numbers = {
+      open: value('open'),
+      high: value('high'),
+      low: value('low'),
+      close: value('close'),
+      volume: value('volume'),
+    };
+    if (nse) {
+      let invalidNumber = false;
+      for (const field of ['open', 'high', 'low', 'close', 'volume'] as const) {
+        if (!numbers[field]) continue;
+        const normalized = normalizeNseNumber(numbers[field]);
+        if (normalized === null) {
+          counts.invalid++;
+          diagnostics.add(
+            'INVALID_NSE_NUMBER',
+            'Use ungrouped decimals or strictly grouped Indian decimal text.',
+            'ERROR',
+            input.row,
+            field,
+          );
+          invalidNumber = true;
+          break;
+        }
+        numbers[field] = normalized;
+      }
+      if (invalidNumber) continue;
+    }
     const parsed = parsedOhlcvSchema.safeParse({
       sessionDate: date,
-      ohlc: { open: value('open'), high: value('high'), low: value('low'), close: value('close') },
-      volume: value('volume') || null,
+      ohlc: { open: numbers.open, high: numbers.high, low: numbers.low, close: numbers.close },
+      volume: numbers.volume || null,
     });
     if (!parsed.success) {
       counts.invalid++;

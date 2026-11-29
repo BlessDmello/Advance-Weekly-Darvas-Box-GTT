@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { connectDatabase, disconnectDatabase, prepareMarketStorage } from '@darvas/database';
+import {
+  connectDatabase,
+  disconnectDatabase,
+  prepareMarketStorage,
+  prepareReferenceStorage,
+} from '@darvas/database';
 import type { DatabaseConnection } from '@darvas/database';
 import { main, marketPreparationConfig } from './market-data-prepare.js';
 
@@ -8,6 +13,7 @@ vi.mock('@darvas/database', async (original) => ({
   connectDatabase: vi.fn(),
   disconnectDatabase: vi.fn(),
   prepareMarketStorage: vi.fn(),
+  prepareReferenceStorage: vi.fn(),
 }));
 const environment = {
   NODE_ENV: 'development',
@@ -20,6 +26,7 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.mocked(connectDatabase).mockResolvedValue({} as DatabaseConnection);
   vi.mocked(disconnectDatabase).mockResolvedValue();
+  vi.mocked(prepareReferenceStorage).mockResolvedValue({ apply: false, ready: true, reason: null });
   vi.mocked(prepareMarketStorage).mockResolvedValue({
     apply: false,
     missingCollections: [],

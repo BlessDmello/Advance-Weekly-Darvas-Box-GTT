@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "market-data:inspect": "node --env-file=.env dist/cli/market-data-inspect.js",
+    "market-data:references": "node --env-file=.env dist/cli/market-data-references.js",
     "imports:resume": "node --env-file=.env dist/cli/imports-resume.js",
     "market-data:migrate-generations": "node --env-file=.env dist/cli/market-generations-migrate.js",
     "market-data:prepare": "node --env-file=.env dist/cli/market-data-prepare.js",
@@ -17,6 +19,7 @@
   "dependencies": {
     "@darvas/contracts": "workspace:*",
     "@darvas/database": "workspace:*",
+    "@darvas/strategy-core": "workspace:*",
     "@inquirer/prompts": "8.8.1",
     "@rgrove/parse-xml": "5.2.0",
     "argon2": "0.45.2",

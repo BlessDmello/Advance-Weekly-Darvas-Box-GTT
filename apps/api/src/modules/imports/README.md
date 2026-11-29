@@ -1,11 +1,12 @@
-# Market-data imports — Phases 8B through 8D-2B
+# Market-data imports — Phases 8B through 8F-3B
 
 Phase 8D-1 adds `service.ts`, `upload.ts` and the routes in `routes/v1/imports.ts`.
 They reuse the parser, shared security context, owned database connection and explicit
 market-storage readiness. See [ADR 0003](../../../../../docs/adr/0003-import-preview-and-confirmation.md)
 for request/response fields, reference approvals, staging and atomic confirmation.
 All import writes are Admin-scoped; stock lookup follows the API Design's active-member
-access. There is no import UI. The Phase 8D-2B runner is opt-in; default execution remains disabled.
+access. The Phase 8E Admin UI uses the existing generic parser path. The Phase 8D-2B
+runner is opt-in; default execution remains disabled.
 
 `parsing/parser.ts` exports `parseMarketFile(file, options, calendar)`, a backend-only,
 bounded worker facade. The parser itself has no database connection, job runner or
@@ -41,8 +42,70 @@ internal building blocks; future request handlers must use the worker facade.
   UNKNOWN unless a verified expected completed session is supplied. Historical import
   readiness is distinct from readiness to issue current trading signals.
 - Diagnostics use fixed messages, row/field references, at most 100 samples and exact
-  total counts. They never echo uploaded cell text, paths, dependency exception bodies
-  or file contents. Fatal parse failures return no partial observations/count claims.
+  total counts. Generic diagnostics never echo uploaded cell text, paths, dependency
+  exception bodies or file contents. The explicit NSE profile's parser-only date
+  diagnostics additionally preserve the original date cell as bounded `sourceDate`
+  evidence, separate from the message. Treat it as untrusted text; never log it or
+  forward it to public API diagnostics. Fatal failures return no partial observations.
+
+## Explicit NSE Security-wise Archives CSV profile — Phase 8F-3B
+
+This is a parser-library compatibility feature, not an HTTP/API/UI change or import
+approval. Omitted `sourceProfile` and explicit `GENERIC` preserve existing behavior.
+Select `NSE_SECURITY_ARCHIVES_CSV_V1` explicitly through `ImportParseOptions` and use
+the exported `NSE_SECURITY_ARCHIVES_MAPPING`. Keep `dateMode: 'ISO'` for the canonical
+date contract; this profile explicitly converts its source dates before ISO validation.
+The fixed profile mapping cannot be replaced with arbitrary mappings:
+
+| Source column         | Canonical field |
+| --------------------- | --------------- |
+| Symbol                | stock symbol    |
+| Series                | selected series |
+| Date                  | sessionDate     |
+| Open Price            | open            |
+| High Price            | high            |
+| Low Price             | low             |
+| Close Price           | close           |
+| Total Traded Quantity | volume          |
+
+`Symbol` and `Series` are mandatory and must match the caller's selected identity;
+the profile does not resolve or approve a stock. It never substitutes Last Price,
+Average Price, Deliverable Qty, turnover or trade count. UTF-8 BOM and surrounding
+header/cell whitespace are supported through the existing reader. Extra columns
+remain subject to all existing bounds and formula checks, including unmapped cells.
+
+Dates must be two-digit day, exact English `Jan`–`Dec` abbreviation and four-digit
+year, for example `27-Nov-2026`. Validation reuses the real ISO session-date contract:
+no locale/date guessing, timestamps, timezone conversion or Excel serials. Original
+date cells are unchanged; invalid/out-of-range date diagnostics retain their text in
+`sourceDate` (maximum 1,024 characters; at most 100 diagnostic samples). The result
+schema permits this evidence only on NSE-profile date diagnostics. Public import
+diagnostic contracts remain unchanged. Valid normalized observations retain ISO dates.
+
+Numbers accept canonical ungrouped decimal strings and Indian grouping: a leading
+one/two-digit group, optional two-digit groups and a final three-digit integer group.
+Examples: `2,629.90` → `2629.90`, `32,72,501` → `3272501`. Only grouping commas are
+removed after the entire lexeme matches. Decimal digits and trailing zeros survive;
+no Number/parseFloat, rounding, signs, exponent notation, currency or locale conversion.
+Western multi-group forms such as `1,234,567` (and `123,456`) are not supported by this
+profile: they have not been established by the inspected provider format. Missing
+volume remains unknown/null, never zero. Existing positive OHLC, range, whole-volume
+and exact-precision contracts run after normalization. Invalid rows remain rejected.
+
+The bounded worker uses the same typed optional selection and result validation.
+This profile refuses XLSX and never enables itself based on content, file names or a
+provider label. UNKNOWN/BOTH basis, missing calendar coverage and reference approvals
+continue to block confirmation. Formatting is not RAW/ADJUSTED evidence. It does not
+change worker admission, deadlines, memory, file/row/column/cell limits or duplicate
+handling. No database/environment/network/file-output access is added.
+
+Tests use synthetic NSE-format values, identities and calendars. The real downloaded
+TCS source is external, remains unchanged and is not a fixture or a committed artifact.
+A separately authorized read-only check may use UNKNOWN basis, null calendar and null
+expected completed session to report format acceptance without certifying references,
+freshness, adjustment status, source licensing or database-import readiness. Connecting
+this profile to the preview API/UI requires separate approved wiring and durable profile
+metadata; existing multipart contracts deliberately cannot select it in this phase.
 
 ## Supported source profile and security bounds
 
@@ -124,21 +187,24 @@ Microsoft references: [date systems](https://support.microsoft.com/en-gb/excel/d
 
 ## Verification and remaining work
 
-Synthetic fixtures live in `apps/api/tests/parsing-fixtures.ts`. Tests cover both
+Synthetic fixtures live in `apps/api/tests/parsing-fixtures.ts` and `nse-parsing-fixtures.ts`. Tests cover both
 date systems, precision, mappings, duplicates, reference coverage, unsafe workbook
 parts, formula caches, malformed archives, size/dimension/decompression bounds and
 worker deadlines/admission. A standalone subprocess regression removes NODE_PATH
 and checks source-worker loading from the repository root, including tsx-namespaced
 source URLs. Never use private workbooks or read app `.env` in tests.
 
-Real provider/export compatibility, actual NSE master/calendar accuracy, adjustment
-provenance and source licensing still require reviewed source files/reference data.
-Alternative CSV encodings/delimiters, localized dates, scientific-number lexemes,
+The read-only TCS check establishes compatibility for that inspected CSV only;
+other provider exports, actual NSE master/calendar accuracy, adjustment provenance
+and source licensing still require reviewed source files/reference data.
+In the generic profile, alternative CSV encodings/delimiters, localized dates, scientific-number lexemes,
 strict OOXML, additional sheets/parts and separate raw/adjusted column sets are
-unsupported. They require explicit compatibility work, not automatic guessing.
+unsupported. The explicit NSE CSV exception above does not relax those generic rules.
+Other formats require explicit compatibility work, not automatic guessing.
 The parser does not write staged data or prices. Phase 8D-1 services compare existing
 rows exactly, stage bounded previews and queue jobs transactionally. Phase 8D-2B adds
-price/revision execution and recovery. Seeding, UI and strategy calculations remain deferred.
+price/revision execution and recovery. Phase 8E provides the existing generic import UI;
+NSE-profile UI integration, real reference seeding and strategy calculations remain deferred.
 Preserve ADRs 0002/0003 and the four approved specifications.
 
 ## Phase 8D-2B execution
@@ -154,4 +220,5 @@ Every price chunk and audit checkpoint is atomic and fenced. Unknown commit resu
 are resolved from durable state; no external side effects occur in callbacks.
 Publication revalidates full candidate content and references. Only completed jobs
 retire staging for seven-day TTL cleanup. Active/retry payloads remain attached.
-No UI, strategy, scheduler, pruning or real reference-data seeding is implemented.
+The existing import UI does not enable operator execution. Strategy calculations,
+schedulers, pruning and real reference-data seeding remain deferred.

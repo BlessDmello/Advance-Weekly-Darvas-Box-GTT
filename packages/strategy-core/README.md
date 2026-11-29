@@ -1,0 +1,201 @@
+# Exact arithmetic, indicators, eligibility and read-only diagnostics
+
+Only arithmetic, DMA, CAR and combined-eligibility libraries are implemented.
+Pure published-snapshot diagnostics are also implemented. Darvas, trading, alerts,
+persistence and actionable runtime screening remain unimplemented.
+The four approved specifications govern behavior; no workbook parity is claimed.
+
+## Boundaries and input ownership
+
+Use the root package exports `arithmetic` and `dma.calculateDma`. The library is
+pure TypeScript: no filesystem, network, database, environment, random values,
+logging or wall-clock reads. It validates inputs and returns deterministic values;
+it neither mutates input nor creates signals or changes publication readiness.
+`@darvas/contracts` is its only direct dependency, through `workspace:*`.
+
+An eventual trusted application adapter must obtain one immutable generation with
+`readPublishedPrices`, establish calendar/reference approval independently, select
+the supplied adjusted close series and bind the dataset/content identity. Passing
+a hash, reference version or `verified: true` here is not proof of real approval,
+authenticity, publication, licensing or current freshness. Do not expose this input
+as a client authorization shortcut. No such API/adapter is implemented in Phase 9A.
+
+Input includes an explicit evaluation session, stock ID/identity, dataset revision
+and content hash, calendar source/version, reference version, price basis,
+adjustment version and the literal calculation policy `dma-adjusted-exact-v1`.
+Only ADJUSTED inputs with a nonempty, consistent adjustment version are supported
+by this approved indicator policy. RAW/BOTH/UNKNOWN are unavailable; the engine
+never constructs adjusted prices or falls back to raw observations.
+
+Calendar coverage supplies every date explicitly in ascending order, including
+closed dates, using existing trading-session contracts and one source/version.
+`completedThroughSession` is caller-established evidence, not computed from time.
+Evaluation must be an explicitly open, completed session. Unknown coverage,
+inconsistent records, missing reference metadata or an unverified completion fail
+closed. Date arithmetic checks supplied continuity only; it does not infer holidays,
+create NSE reference records or decide that a real session completed.
+
+## Window and classification policy
+
+Select the latest 50/100/200 expected open sessions through evaluation, including
+evaluation itself. Explicit special sessions count; supplied closures do not. Use
+their closes, never calendar-day retrieval buffers or the last N surviving rows.
+Reject duplicate sessions and mixed stock/generation/basis/version throughout the
+supplied nonfuture observations. Older consistent observations do not enter the
+window. Future observations do not affect decisions; their structural/numeric
+input still must be valid. Unordered price rows are accepted without input mutation.
+
+A missing expected close blocks each affected window without backfilling or skipping
+it. Shorter available windows may remain visible: 50 observations can yield SMA50
+but cannot yield a complete DMA classification. Unknown calendar context produces
+null counts rather than invented zero coverage. Malformed numeric/structural input
+throws Zod validation errors; well-formed unavailable input returns explicit reasons
+and `INSUFFICIENT_DATA`, never `UNCONFIRMED`.
+
+CMP is the evaluation-session close, not a live quote. Each SMA is the exact
+arithmetic mean of its window. Distance is `100 * (CMP - SMA200) / SMA200`.
+Bull requires CMP strictly above every SMA and distance in inclusive [0.01, 10].
+Bear requires CMP strictly below every SMA and distance in inclusive [-10, -0.01].
+Otherwise complete data is Unconfirmed. No relative ordering between SMAs is required.
+This historical classification does not establish current freshness or combined
+CAR eligibility and never changes an existing holding or generates an alert.
+
+## Precision and deterministic serialization
+
+- Parse canonical signed decimal text into an unsigned BigInt magnitude, sign and
+  decimal scale. Source serialization preserves trailing zeros and negative zero.
+  Reject separators, exponent notation, whitespace, leading zeros and nonnumeric
+  inputs. DMA source prices reuse positive exact Decimal128-compatible contracts.
+- Arithmetic uses reduced BigInt fractions with positive denominators. Sums and
+  means remain exact, including recurring fractions; comparisons cross-multiply.
+  Prices/decisions never pass through Number, parseFloat or binary floating point.
+  JS numbers are used only for bounded counts, precision settings and date checks.
+- SMA50/100/200 means of finite decimals terminate. Output their complete exact
+  decimal text with unnecessary fractional zeros removed. Calculated text has its
+  own bounded contract rather than silently rounding to 34 source-price digits.
+- Percentage evidence is always a reduced `{numerator, denominator}` pair of
+  canonical integer **strings**. Zero is `0/1`. There is no rounded percentage
+  pretending to be exact and no raw BigInt in JSON.
+- `exactDecimal` returns null for recurring fractions. `formatRational` is separate,
+  display-only and requires both fraction digits and an explicit TRUNCATE, HALF_UP
+  or HALF_EVEN mode. It never participates in classification. These capabilities
+  do not approve a global UI, money, settlement or indicator-storage rounding policy.
+- Bounds: 160 characters per general arithmetic decimal, 512 digits per rational
+  integer, 20,000 inputs and 0–160 formatting places. Oversized arithmetic fails
+  explicitly. No unbounded recurring expansion or implicit approximation occurs.
+
+Outputs retain input lineage, partial-window counts/missing dates, CMP, SMA values,
+classification, exact percentage and comparisons against all four inclusive bounds.
+Schema validation describes consistency, not independently authenticated market data.
+Publication `derivedStatus: DEFERRED` and `screeningEligible: false` are untouched.
+
+## Verification and remaining source evidence
+
+Synthetic fixtures in `tests/dma-fixtures.ts` are independently specified. Their
+daily-open calendar and identity are artificial, never verified NSE references or
+provider parity data. Boundary pairs explicitly total 20000 with 198 intervening
+10000 closes, giving exact SMA200=10000 without using the implementation as oracle.
+Tests cover partial history, exact/adjacent bounds, recurring fractions, equality,
+mixed ordering, unavailable inputs, input immutability and compiled execution under
+Node permissions denying writes/network/subprocesses. Root commands run the tests.
+
+The original external Nifty workbook formulas were inspected without modification.
+The app intentionally replaces current GoogleFinance CMP with completed-session
+close. The standalone CAR export uses a 365-day offset, Nifty H uses 364, and equal
+highs have no explicit secondary date ordering. Native date/header/tie behavior,
+frozen input/output cases, adjustment provenance and output-precision policy still
+remain native-parity limitations after the Phase 9B review. Phase 9C uses the explicit
+approved application policy below; no full spreadsheet parity is claimed.
+Do not copy original workbooks into Git without permitted-use approval.
+
+## CAR — approved application policy
+
+Use the root export `car.calculateCar` with additive contracts from
+`@darvas/contracts`. See [ADR 0007](../../docs/adr/0007-car-calculation-policy.md).
+The policy `car-adjusted-exact-v1` uses an explicit completed evaluation session D
+and inclusive `[D-364 calendar days,D]` HIGH search, not 364 trading sessions or
+TODAY. The supplied calendar must enumerate every date in that range and approve
+open/closed classification, including special sessions. Shared context validation
+retains DMA semantics; CAR additionally requires full lookback coverage and a
+caller-bound `priceProvenanceVerified` flag. These input fields do not authenticate
+approval. No trusted runtime adapter or real source readiness is implied.
+
+All expected HIGHs are required to establish a maximum. Ties return UNAVAILABLE
+with ANCHOR_TIE_UNRESOLVED and all candidate dates, without choosing earliest/latest.
+Only a unique HIGH anchors chronological CLOSE means. All expected anchored CLOSEs
+are required; fewer than ten genuine observations yields INSUFFICIENT_DATA, never
+AVOID_HOLD. Missing observations yield UNAVAILABLE with diagnostic dates. Malformed
+headers/numbers throw validation errors. No row skipping or fallback values exist.
+
+Every mean includes its entire anchored prefix. Emit the newest ten means oldest
+first and nine strict-increase booleans. Equality/decrease gives AVOID_HOLD; nine
+true comparisons give BUY_AVERAGE_OUT. Fractions are reduced exact integer strings;
+terminating decimals are exact, recurring decimals null. Never classify with display
+rounding. CAR rejects future rows; this intentionally differs from DMA's exclusion
+of inert future rows. Older rows outside the window are ignored for calculation
+but must retain consistent identity/basis/version and unique dates.
+
+Inputs require consistent ADJUSTED HIGH/CLOSE versions, dataset/content identity and
+reviewed references/calendar/completion. RAW/BOTH/UNKNOWN and unverified provenance
+cannot qualify. Derived status remains DEFERRED and screening eligibility false.
+Synthetic `tests/car-fixtures.ts` contains independently specified rational means,
+not provider data or certified NSE calendars. Tests include Node permissions denying
+writes/network/subprocesses. Native Google Sheets tie/header/endpoint behavior and
+complete frozen source cases remain unverified. CAR classification is a pure dated
+result; it does not create a trade, alert, API, database snapshot or combined gate.
+
+## Combined eligibility — Phase 9D
+
+Use `eligibility.calculateEligibility({ readiness, dma, car })`. DMA and CAR are
+their existing result DTOs or null for missing calculations. No indicator algorithm
+is duplicated. See [ADR 0008](../../docs/adr/0008-stock-eligibility-policy.md).
+
+The policy `eligibility-adjusted-exact-v1` requires independent validity/completeness/
+freshness, one published-generation revision/content identity, verified completion
+and approved ADJUSTED provenance. Compare stock ID, exchange, symbol, series, D,
+revision/hash, calendar source/version, reference and adjustment versions against
+readiness. Result schemas enforce recognized DMA/CAR policy literals; unsupported
+policies/malformed DTOs throw Zod errors. Missing result DTOs remain explicit nulls.
+
+Readiness has no implicit true defaults. Use existing data-quality fields; FRESH
+must reach the supplied expected completed session and that session must equal D.
+The publication snapshot must match D and the requested generation, with independently
+established READY derived processing. DEFERRED/UNKNOWN never qualify. This new
+library evidence does not extend the existing DEFERRED-only database contract or
+create a real readiness service. Input flags/hashes are not proof of approval.
+
+Precedence is UNAVAILABLE (lineage/context/provenance/ties/staleness/deferred), then
+INSUFFICIENT_DATA (known gaps/short history/missing results), then calculated
+NOT_ELIGIBLE, otherwise ELIGIBLE. The latter requires BULL and BUY_AVERAGE_OUT;
+there is no SMA-ordering or optional suitability condition. Preserve both negative
+reasons when applicable, all nested indicator reasons and missing-session details.
+Do not label missing/unverified data NOT_ELIGIBLE. These are additive library states,
+not an unapproved replacement of existing WAIT_* API/persistence status contracts.
+
+Synthetic DTOs and the independently specified joint source in
+`tests/eligibility-fixtures.ts` establish mathematical composition only. The function
+does not open the published reader, access I/O/environment/time, recalculate indicators,
+change publication flags or generate real signals. Future services must independently
+bind approved published data and readiness; no such API/UI/persistence adapter exists.
+
+## Published diagnostic analysis — Phase 9E-2
+
+Use `analysis.analyzePublishedSnapshot(bundle, trustedContext)` behind the backend
+loader/service in [ADR 0009](../../docs/adr/0009-published-analysis-diagnostics.md).
+The loader owns a primary snapshot transaction, verifies the full published
+generation and storage prerequisites, and returns frozen plain data. Server-owned
+policy, reference binding and explicit analysis-time/EOD context have no defaults.
+Arbitrary flags and hashes do not authenticate approval. The pure function performs
+no I/O/environment/clock reads and never changes publication state.
+
+Diagnostics keep actionable=false, provenance UNATTESTED and processing DEFERRED.
+Policy matching or stored VERIFIED text is not a generation attestation. DMA may
+yield mathematical diagnostics; CAR respects its missing-provenance precondition.
+Eligibility always remains UNAVAILABLE. No true attestation or READY input exists.
+Trusted positive/negative/tie CAR examples stay in isolated direct-engine tests.
+
+Missing EOD/current calendar evidence cannot become FRESH. Stale prices are not
+silently evaluated as today's data; future publications are rejected. General
+historical as-of selection, real context providers and source/derived-readiness
+authorities remain deferred. Source receipts omit private import administration.
+The new backend service is not mounted in a public route, UI or scheduler.

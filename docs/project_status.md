@@ -1,7 +1,7 @@
 # Advanced Darvas Box — Project Status
 
 - **Last updated:** 30 November 2026 (Asia/Kolkata)
-- **Current milestone:** Phases 10B/10C weekly primitives and pure breakout/lifecycle complete and locally verified; Git delivery authorized. Phase 10D requires separate approval. Production screening remains disabled and processing DEFERRED; runtime integration, execution, portfolio state and replay remain excluded
+- **Current milestone:** Phases 10B/10C weekly primitives and pure breakout/lifecycle complete, locally verified and delivered to `origin/dev` in source commit `61477ef`. Phase 10D requires separate approval. Production screening remains disabled and processing DEFERRED; runtime integration, execution, portfolio state and replay remain excluded
 - **Overall state:** Frontend foundation complete; business features and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
@@ -22,7 +22,13 @@ and verification accurately rather than treating planned features as implemented
 - All 17 changed/new files passed the credential scan with zero high-confidence
   matches. Actual environment files, local tools/reports, generated files and source
   workbooks are excluded. The four approved specifications are unchanged.
-- Source commit and verified push outcomes will be recorded after delivery. No
+- Source commit `61477ef87b8905ec5ecd98314ddf86a0d5de088d` contains the reviewed
+  17-file Phase 10B/10C bundle and was pushed to `origin/dev`. An independent
+  `git ls-remote` read verified the exact source commit on the remote branch.
+- This follow-up documentation record captures the completed delivery. Delivery
+  formatting, staged diff and credential checks passed. Application tests were not
+  rerun for this documentation-only record; the passing implementation results above
+  and below remain explicitly dated evidence. No
   deployment, Atlas access, real email or production screening activation is involved.
   The current workflow does not run on a direct `dev` push; no remote CI result is claimed.
 
@@ -69,7 +75,7 @@ and verification accurately rather than treating planned features as implemented
   ownership, invitation and import regressions passed. No new UI or manual visual
   inspection is claimed. Test-owned ports 3001/4001 are closed.
 - Phase 10C touches 13 files relative to discovery (six created, seven updated),
-  preserving all 11 pre-existing Phase 10B paths; the combined pending work is 17 files:
+  preserving all 11 pre-existing Phase 10B paths; the combined reviewed bundle is 17 files:
   - Created `packages/contracts/src/darvas-lifecycle.ts`,
     `packages/contracts/src/darvas-lifecycle.test.ts`,
     `packages/strategy-core/src/darvas/lifecycle.ts`,
@@ -91,7 +97,8 @@ and verification accurately rather than treating planned features as implemented
   timing evidence remain external gates. Persistence/CAS, history retention beyond
   256 events, transaction/quantity/target/fees/capital rules, corporate-action and
   exceptional-sale reconciliation, live-state adoption and replay remain later scope.
-- No Atlas, real data/signals/trades/emails, commit, push or deployment.
+- No Atlas, real data/signals/trades/emails or deployment. The implementation task
+  itself made no commits or pushes; the separately authorized delivery is recorded above.
 
 ## Phase 10B weekly primitives — 30 November 2026
 

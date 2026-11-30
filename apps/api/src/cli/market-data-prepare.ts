@@ -3,6 +3,7 @@ import {
   disconnectDatabase,
   prepareMarketStorage,
   prepareReferenceStorage,
+  prepareMarketGovernanceStorage,
   readDatabaseConfig,
 } from '@darvas/database';
 
@@ -33,7 +34,8 @@ export async function main(environment: Record<string, string | undefined>, args
     connection = await connectDatabase(input.config);
     const report = await prepareMarketStorage(connection, input.apply);
     const references = await prepareReferenceStorage(connection, input.apply);
-    console.info(JSON.stringify({ ...report, references }));
+    const governance = await prepareMarketGovernanceStorage(connection, input.apply);
+    console.info(JSON.stringify({ ...report, references, governance }));
     console.info(
       input.apply
         ? 'Market storage prepared. No reference data seeded.'

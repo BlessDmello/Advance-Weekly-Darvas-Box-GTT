@@ -4,6 +4,7 @@ import {
   disconnectDatabase,
   prepareMarketStorage,
   prepareReferenceStorage,
+  prepareMarketGovernanceStorage,
 } from '@darvas/database';
 import type { DatabaseConnection } from '@darvas/database';
 import { main, marketPreparationConfig } from './market-data-prepare.js';
@@ -14,6 +15,7 @@ vi.mock('@darvas/database', async (original) => ({
   disconnectDatabase: vi.fn(),
   prepareMarketStorage: vi.fn(),
   prepareReferenceStorage: vi.fn(),
+  prepareMarketGovernanceStorage: vi.fn(),
 }));
 const environment = {
   NODE_ENV: 'development',
@@ -27,6 +29,12 @@ beforeEach(() => {
   vi.mocked(connectDatabase).mockResolvedValue({} as DatabaseConnection);
   vi.mocked(disconnectDatabase).mockResolvedValue();
   vi.mocked(prepareReferenceStorage).mockResolvedValue({ apply: false, ready: true, reason: null });
+  vi.mocked(prepareMarketGovernanceStorage).mockResolvedValue({
+    apply: false,
+    ready: true,
+    missing: [],
+    conflicts: [],
+  });
   vi.mocked(prepareMarketStorage).mockResolvedValue({
     apply: false,
     missingCollections: [],
@@ -40,11 +48,13 @@ it('defaults to dry-run and closes its owned connection', async () => {
   expect(marketPreparationConfig(environment, []).apply).toBe(false);
   expect(await main(environment, [])).toBe(0);
   expect(prepareMarketStorage).toHaveBeenCalledWith({}, false);
+  expect(prepareMarketGovernanceStorage).toHaveBeenCalledWith({}, false);
   expect(disconnectDatabase).toHaveBeenCalledWith({});
 });
 it('permits writes only with the explicit development --apply invocation', async () => {
   expect(await main(environment, ['--apply'])).toBe(0);
   expect(prepareMarketStorage).toHaveBeenCalledWith({}, true);
+  expect(prepareMarketGovernanceStorage).toHaveBeenCalledWith({}, true);
 });
 it.each([
   [{ ...environment, NODE_ENV: 'production' }, ['--apply']],

@@ -1,13 +1,218 @@
 # Advanced Darvas Box — Project Status
 
-- **Last updated:** 29 November 2026 (Asia/Kolkata)
-- **Current milestone:** Phase 9E-2 read-only published diagnostics complete and locally verified. Accumulated Phase 8F/9A/9C/9D/9E-2 work committed and pushed to dev. Actionable screening, real-data acceptance, Atlas operations, indicator persistence and public integration require separate approval
+- **Last updated:** 30 November 2026 (Asia/Kolkata)
+- **Current milestone:** Phase 9E-3D synthetic end-to-end screening acceptance complete and locally verified; ready to close for synthetic acceptance only. Phase 9E-3B/3C uncommitted work is preserved. Production diagnostics/screening remain disabled and persisted processing remains DEFERRED; real evidence/provider activation requires separate approval
 - **Overall state:** Frontend foundation complete; business features and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
 approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md).
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
+
+## Phase 9E-3D synthetic acceptance — 30 November 2026
+
+- Added a test-only continuous published-generation → original source/methodology
+  evidence → separate authorized review → calendar/final EOD → exact DMA/CAR →
+  trusted assessment/current-receipt validation → combined eligibility harness.
+  Source CSV, methodology and EOD originals are artificial temporary files, hashed
+  independently and checked through the existing artifact verifier. All database
+  records/grants are in an owned disposable loopback replica set.
+- Production code/contracts are unchanged. No real completion provider, READY or
+  ELIGIBLE activation, runtime flag, public route or indicator persistence is added.
+  Tests distinguish valid negative classifications from unavailable evidence and
+  verify unchanged diagnostics plus zero database writes during read-only analysis.
+- TypeScript and zero-warning ESLint passed. The initial
+  focused run passed 21/25; four new assertions were corrected for decimal-string DMA
+  DTOs and audit event fields/counts. The focused rerun passed 25/25. Typecheck also
+  caught the deliberate invalid runtime-input test's expected static rejection and
+  its misplaced annotation after formatting; the annotation is now stable.
+- The first full run passed 1,312 tests across 85 files, but Windows EBUSY prevented
+  dependency loading for the existing three-test import-pages component suite. That
+  run failed (437.79 seconds, native exit 1); no assertion failed and no test was
+  intentionally skipped. Isolated recovery passed those 3/3 in 3.77 seconds, exit 0.
+  Complete serial rerun passed **1,315/1,315 tests across 86 files**, with **0 failures,
+  skips or TODOs**, in **400.15 seconds**, native exit 0. All **25 new acceptance
+  cases** and all 1,290 prior tests passed together. No application change was needed.
+- Production build passed, native exit 0. Full compiled Playwright passed **78/78**
+  (**39 desktop, 39 mobile**), **0 failures/skips/flaky tests/retries/global errors**,
+  in **307,175.114 ms**, native exit 0. Existing 360/390/768/1440px light/dark,
+  keyboard, focus, overflow, authentication, invitation and import regressions passed.
+  No new manual visual review is claimed; no UI changed in this phase.
+- Artificial complete cases verified BULL + BUY_AVERAGE_OUT → ELIGIBLE;
+  BULL + AVOID_HOLD, BEAR + BUY_AVERAGE_OUT and UNCONFIRMED + AVOID_HOLD →
+  NOT_ELIGIBLE. Positive exact evidence includes CMP 101, all three SMAs 100 and
+  final anchored mean 193/2 with nine strict increases. Full 365-day CAR calendar
+  coverage includes 200 explicit artificial open sessions; two artificial exceptional
+  closes are 13:00 and 18:00, not claims about actual NSE schedules.
+- Missing/revoked approval, changed generation hash, missing prices, unknown/stale
+  freshness, missing final EOD, RAW/mixed adjustment versions, anchor ties, original
+  artifact corruption and unauthorized operations withhold test eligibility. Interleaved
+  publication and approval supersession invalidate final authority. Replayed/forged or
+  changed-instant receipts fail revalidation. Full collection-state hashing (including
+  date values) confirms zero application-document writes during read-only acceptance.
+- Exactly seven Phase 9E-3D files changed (all prior uncommitted work retained):
+  - Created `tests/support/synthetic-screening-acceptance.ts` and
+    `tests/integration/synthetic-screening-acceptance.test.ts`.
+  - Updated `tests/support/synthetic-readiness.ts`,
+    `tests/support/governance-fixtures.ts`, `apps/api/src/modules/analysis/README.md`,
+    `AGENTS.md` and `docs/project_status.md`.
+    No production application code, dependency, API or database-schema change.
+- Formatting, diff and scoped credential/boundary checks passed; no high-confidence
+  credential match or synthetic-adapter import in production source/build output.
+  Approved specifications remain unchanged; actual API env remains ignored/untracked.
+  Test-owned ports 3001/4001 are closed and generated Next declarations restored.
+  Ignored reports/logs are `.tools/phase9e3d-*`; the first failed file-lock run is
+  preserved separately. Earlier results below remain explicitly dated evidence.
+- No Atlas, genuine NSE imports, real capability grants/approvals, emails, commits,
+  pushes or deployments. Real ADJUSTED provenance, approved references/calendar,
+  dated TCS CAS/closing convention, independent completed-session/final EOD evidence
+  and permitted use remain separate unresolved gates.
+
+## Phase 9E-3C trusted readiness — 30 November 2026
+
+- Added explicit versioned completion/EOD, prerequisite evaluation, disabled production
+  assessment and coherence-receipt contracts. Pure prerequisite evaluation reuses
+  exact DMA/CAR, validates full retained history plus each calculation window, and
+  distinguishes complete negative classifications from insufficient or untrusted data.
+- Internal service takes a stock ID only; context and provider come from server
+  composition. No real provider is implemented/registered. Production cannot emit
+  READY/ELIGIBLE even with passing prerequisites. The only new READY/eligibility
+  adapter is excluded test support. No environment flag or caller override exists.
+- Governance `captureReadiness` pins publication, approval/event/package, source and
+  reference/control bindings in one primary snapshot. Reuses the package-internal
+  published-analysis reader; its public diagnostic API still owns its transaction.
+  One bounded final authority/provider/context validation detects intervening changes.
+  Assessments perform no writes, DDL, repair, indicator persistence or external action.
+- ADR 0011 and analysis-module guidance document provider obligations, versioned timing
+  and security-specific CAS evidence, EOD finality, snapshot limits and consumer
+  revalidation. December CAS rules cannot be backdated. Real provenance, reference,
+  calendar, TCS closing convention and final EOD gates remain unresolved.
+- Intermediate focused runs passed 108 tests including existing publication/governance
+  regressions, then 70 new contract/core/service/database tests before adding the
+  full-history gap and missing-EOD distinction cases. Early readonly DTO annotations
+  were corrected. Final results are recorded below. No Atlas, real grants/imports, email,
+  public routes/UI, commits, pushes or deployment.
+- First full run on 30 November: 1,286 passed, one stale strategy namespace-export
+  assertion failed, and a worker-start error left the existing three-test
+  `market-generations.test.ts` file unexecuted (84 files reported). The expected export
+  list now includes the authorized readiness namespace and checks its function.
+  Targeted recovery passed 76/76 across six files, including all 72 new tests, the
+  corrected export assertion and the previously unexecuted three tests. Full rerun
+  uses explicit serial files; no checks are skipped and application code is unchanged.
+- Final TypeScript and zero-warning ESLint passed after the export-test correction.
+  Complete serial Vitest rerun passed **1,290/1,290 tests across 85 files**, with
+  **0 failures, skips or TODOs**, in **329.33 seconds**, native exit code 0 and all
+  files executed. The **72 new tests** comprise 38 prerequisite-engine, 11 contract,
+  11 service and 12 disposable database integration cases. The namespace test and
+  all 1,218 existing tests remain covered. Production build passed with native exit
+  code 0. Complete compiled Playwright passed **78/78** (39 desktop, 39 mobile),
+  **0 failures/skips/flaky tests/retries/global errors**, in **311,823.098 ms**, native
+  exit code 0. Existing 360/390/768/1440px light/dark, keyboard, shell, authentication,
+  invitation and import regressions passed. No new manual visual review is claimed.
+  Test-owned servers stopped; generated Next declarations restored to discovery state.
+  Reports/logs remain ignored `.tools/phase9e3c-*` artifacts; no source changed after
+  the final suite. No production READY or real ELIGIBLE result is enabled.
+- Exact Phase 9E-3C inventory (11 created, 8 modified; preserves all prior Phase
+  9E-3B uncommitted work):
+  - Created `packages/contracts/src/trusted-readiness.ts`,
+    `packages/contracts/src/trusted-readiness.test.ts`,
+    `packages/strategy-core/src/readiness/index.ts`,
+    `packages/strategy-core/src/readiness/index.test.ts`,
+    `packages/strategy-core/tests/readiness-fixtures.ts`,
+    `apps/api/src/modules/analysis/readiness.ts`,
+    `apps/api/src/modules/analysis/readiness.test.ts`,
+    `apps/api/src/modules/analysis/README.md`,
+    `tests/support/synthetic-readiness.ts`, `tests/integration/trusted-readiness.test.ts`
+    and `docs/adr/0011-trusted-readiness-foundation.md`.
+  - Modified `packages/contracts/src/index.ts`, `packages/strategy-core/src/index.ts`,
+    `packages/strategy-core/src/index.test.ts`, `packages/database/src/published-analysis.ts`,
+    `packages/database/src/market-governance.ts`, `tests/support/governance-fixtures.ts`,
+    `AGENTS.md` and this status record. No dependencies, lockfile, public UI, approved
+    specifications, authentication implementation or publication schemas changed.
+- Remaining external interfaces: real `CompletionAuthorityProvider.resolve/isCurrent`
+  and trusted server context/provider registration are not implemented. A valid DTO,
+  hash, issuer ID or VERIFIED label is not independent source approval. Real ADJUSTED
+  provenance/reference activation, complete calendar evidence, TCS CAS/closing-time
+  conventions, final EOD availability and the latest independently verified session
+  remain unresolved. November 2026 cutoff and third-party circular limitations persist.
+  No source/provider gate was waived. The foundation is ready for separately approved
+  Phase 9E-3D planning; production READY/ELIGIBLE needs explicit contract/code approval.
+- Root formatting and diff checks passed. Scoped credential scanning covered all 38
+  changed/new files (including preserved Phase 9E-3B work) with zero high-confidence
+  matches. The actual API env remains ignored/untracked; approved specifications and
+  generated Next declarations match discovery state. Production-source checks found
+  no import of the test-only READY adapter. Test-owned ports 3001/4001 are closed.
+  Earlier Phase 9E-3B files remain uncommitted and preserved; no Git delivery.
+
+## Phase 9E-3B approval authority — 29 November 2026
+
+- Added generation-bound evidence/approval/capability contracts, immutable package and
+  append-only event models, fenced authority controls, internal session-authorized
+  repositories, original-artifact verification and an explicit dry-run-first operator
+  capability-policy command. ADR 0010 and operator/module guidance record the trust
+  boundary, independent review, exact-package grants and single-owner exception.
+- Default capability policy has no grants. Approval rechecks original artifacts,
+  settled published-generation identity, all contributing batches and reference
+  bindings; stock/reference/global fences serialize decisions with publication and
+  policy changes. Revocation/supersession retain history and immutable policy snapshots.
+  Durable actor-scoped UUID receipts support uncertainty recovery without blind replay.
+- No approval/analysis routes, real evidence, calendar/EOD providers, READY state or
+  diagnostic integration were added. Public UI, authentication behavior and the four
+  approved specifications are preserved. Atlas, real email, real imports, commits,
+  pushes and deployment were not performed.
+- Intermediate verification: initial focused contracts/database tests passed 54/54.
+  An intermediate full run recorded 1,211 passed / 3 failed across 81 files: two
+  preparation-command mocks needed the new governance preparation dependency, and
+  an archive test observed an intermediate fixture version. Fixtures/mocks have been
+  corrected, and original price-file artifact bindings were tightened. These
+  intermediate results are superseded by the final verification below.
+- Final verification on 29 November 2026: TypeScript and zero-warning
+  ESLint passed. Final full Vitest JSON reports success=true: **1,218/1,218 tests
+  across 81 files**, **0 failures, skips or TODOs**, in **353.77 seconds**. The **76
+  new tests** are 23 contract, 42 disposable database integration, 3 artifact-verifier
+  and 8 policy-CLI cases. Focused verification passed **86/86**, including the ten
+  existing preparation tests with their governance mocks/assertions updated. The
+  production build passed with native exit code 0. Full compiled Playwright passed
+  **78/78** (39 desktop, 39 mobile), **0 failures/skips/flaky tests/retries/global
+  errors**, in **305,296.66 ms**, with native exit code 0. Existing 360/390/768/1440px
+  light/dark, keyboard, shell, authentication, invitation and import regressions
+  passed; no new manual visual inspection is claimed. Reports/logs are ignored
+  `.tools/phase9e3b-*` artifacts. Managed servers stopped and ports 3001/4001 closed.
+  PowerShell wrapped pnpm status stderr as NativeCommandError/nonzero shell status
+  on the uncaptured full-test invocation; Vitest's JSON/log show all tests passed,
+  with no lifecycle failure. Explicit native exit capture confirms lint/build status
+  and is used for subsequent checks. No test failure is hidden by this wrapper note.
+- Root formatting and diff checks passed. Final scoped credential scanning covered
+  all 24 changed/new files with zero high-confidence pattern matches; actual API env
+  remains ignored/untracked. Approved specifications and generated Next declarations
+  match their discovery state. No application source changed after final verification.
+- Exact implementation inventory (13 created, 11 modified; generated Next declaration
+  noise was restored to its clean discovery state):
+  - Created `packages/contracts/src/market-governance.ts`,
+    `packages/contracts/src/market-governance.test.ts`,
+    `packages/contracts/tests/governance-fixtures.ts`,
+    `packages/database/src/market-governance-storage.ts`,
+    `packages/database/src/market-governance.ts`,
+    `apps/api/src/cli/market-approval-policy.ts`,
+    `apps/api/src/cli/market-approval-policy.test.ts`,
+    `apps/api/src/modules/governance/artifacts.ts`,
+    `apps/api/src/modules/governance/artifacts.test.ts`,
+    `apps/api/src/modules/governance/README.md`,
+    `tests/support/governance-fixtures.ts`, `tests/integration/market-governance.test.ts`
+    and `docs/adr/0010-market-data-approval-authority.md`.
+  - Modified `packages/contracts/src/index.ts`, `packages/database/src/index.ts`,
+    `packages/database/src/market-validators.ts`, `apps/api/src/cli/market-data-prepare.ts`,
+    `apps/api/src/cli/market-data-prepare.test.ts`,
+    `apps/api/src/modules/imports/reference-artifacts.ts`, `package.json`,
+    `apps/api/package.json`, `AGENTS.md`, `docs/runbooks/market-data-operations.md`
+    and this status record. No dependency versions or lockfile changes.
+- Remaining gates: no real capability grants, original-source approvals, production
+  archive mapping, ADJUSTED reference activation, EOD/calendar authority or trusted
+  readiness provider exists. RAW-pilot tooling is unchanged. November 2026 cutoff,
+  TCS adjustment/CAS/closing-time gaps and third-party circular limitations remain.
+  Authority receipts are conservatively unavailable during active imports; the
+  published reader and existing diagnostics are unchanged. This foundation is ready
+  for Phase 9E-3C design/implementation approval, not real-market screening or deployment.
 
 ## Git delivery — 29 November 2026
 
@@ -1796,3 +2001,7 @@ or claim approval, test success, commits, pushes, or deployments without evidenc
 | 29 November 2026 | Phase 9E-2 completed: owned read-only published snapshot loader and pure non-actionable diagnostics. 54 new tests; 1142/1142 Vitest across 77 files and 78/78 compiled Playwright passed with typecheck/lint/build/format/diff checks. Source attestation remains absent, CAR unavailable and processing DEFERRED. Two workspace links only; no external packages, Atlas, public endpoints, screening enablement or Git delivery. |
 
 | 29 November 2026 | Authorized accumulated Phase 8F?9E-2 delivery: 69 reviewed files committed as 71d20c0 and pushed to origin/dev; exact remote hash verified. Environment files, generated artifacts and original market-source files excluded; no credential patterns detected. Documentation formatting/diff checks passed; existing 1142/1142 Vitest and 78/78 compiled Playwright evidence retained without rerunning application suites. Main unchanged; no deployment or remote CI claim. |
+
+| 29 November 2026 | Phase 9E-3B approval/audit foundation completed in 24 files: 76 new tests, 1218/1218 full Vitest and 78/78 compiled Playwright passed, with typecheck/lint/build/format/diff/security checks. Exact-package global capabilities default to none; immutable evidence, audit policy snapshots, transactional fencing and revocation/idempotency are implemented. Diagnostics remain UNATTESTED/DEFERRED/non-actionable. No real approval, Atlas access, email, import, commit, push or deployment. |
+
+| 30 November 2026 | Phase 9E-3C internal trusted-readiness foundation completed in 19 scoped files, preserving 9E-3B work: 72 new tests; final serial Vitest 1290/1290 across 85 files and compiled Playwright 78/78 passed with zero failures/skips. Typecheck/lint/build/format/diff/security checks passed. Initial export assertion corrected and one worker-start failure cleared on complete rerun. Real completion authority remains unimplemented; production READY/ELIGIBLE is disabled, diagnostics unchanged and persistence DEFERRED. No Atlas, real grants/imports, email, commit, push or deployment. |

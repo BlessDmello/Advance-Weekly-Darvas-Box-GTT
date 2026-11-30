@@ -247,6 +247,48 @@ memory, decompression and hard deadline safeguards when adding future preview AP
 
 ## Requirements baseline
 
+Phase 9E-3C adds the internal on-demand readiness foundation under ADR 0011. Use the
+governance repository's owned `captureReadiness` snapshot for prices, approval history,
+sources and reference/control bindings together, then one bounded fresh authority
+validation after calculation. The diagnostic public loader still owns its transaction;
+its shared session reader remains package-internal. Assessment performs no writes/DDL.
+Server composition alone supplies explicit asOf/policy context and completion authority.
+No real NSE completion provider is implemented. The provider interface must verify
+whole effective schedule/CAS/EOD evidence, not IDs, hashes or VERIFIED flags alone.
+Production assessment has no READY/ELIGIBLE variant or enablement flag; preserve false
+screening/actionability and persisted DEFERRED. Pure prerequisite evaluation reuses
+DMA/CAR and returns PREREQUISITES_SATISFIED/INSUFFICIENT_DATA/UNAVAILABLE. Only excluded
+test-support code maps synthetic prerequisites to READY and composed eligibility.
+Never import that test adapter into production. Receipts need fresh validation at use,
+are not trading capabilities, and never remove the hard production-disabled boundary.
+Phase 9E-3D acceptance lives only in `tests/support/synthetic-screening-acceptance.ts`
+and its integration test. It owns a disposable loopback replica set and temporary
+artificial CSV, methodology and EOD originals. Hash original bytes independently;
+use the real artifact verifier, separate synthetic approvers and current authority
+checks before test-only eligibility composition. Never register this completion
+authority in application composition, exports, environment settings or user inputs.
+Synthetic exceptional close times and reference records establish no real NSE facts.
+Retain the November 2026 cutoff and do not backdate December CAS rules. Real evidence,
+provider activation, READY contracts, routes, persistence and screening need approval.
+
+Phase 9E-3B governance uses `marketEvidencePackages`, append-only `marketApprovalEvents`
+and fenced `marketTrustControl`; see ADR 0010. Prepare storage only through the explicit
+market operator process, never startup/reads. Capability policy defaults null/no grants.
+`market-data:approval-policy` is an OS/operator-controlled, development-only dry-run/apply
+command; exact package hashes/actions, expiring grants, reviewed plan and retained UUID
+are required. Do not invoke it against Atlas in tests or grant every Admin implicitly.
+Repository mutations re-derive live session/active Admin/Family and require a separately
+provisioned global capability. Independent proposer/approver is mandatory unless a
+server-authorized exact-grant exception is recorded. Source authenticity/use review and
+original-byte hashing are distinct; default artifact verification refuses. No source
+metadata, hash or VERIFIED label grants authority alone. Fence stock/reference/global
+controls and append audit/idempotency events atomically; original files stay outside
+Git and transaction callbacks. Preserve policy snapshots and all revoked/superseded
+events. Authority receipts are snapshot-bound, non-actionable and DEFERRED; revalidate
+before any future assessment. Existing diagnostics remain UNATTESTED with eligibility
+UNAVAILABLE. Do not wire approvals into screening, add routes or create READY evidence
+without separate approval. Preserve November 2026 CAS/EOD and provenance limitations.
+
 Read the relevant approved specifications before changing domain behavior:
 
 - `docs/PRD_v1_2.md`: requirements, strategy decisions, approved eligibility amendment.
@@ -337,7 +379,7 @@ staleness failures take UNAVAILABLE precedence over known-gap INSUFFICIENT_DATA.
 Only fully ready calculated negatives are NOT_ELIGIBLE; only BULL plus
 BUY_AVERAGE_OUT passes. Retain detailed nested reasons. These additive pure-library
 states do not silently replace WAIT_* API/persistence states. Input verification
-flags are not authority; no real readiness service or API/UI adapter exists.
+flags are not authority; no enabled production readiness provider or API/UI adapter exists.
 
 Phase 9E-2 adds read-only published diagnostics under ADR 0009. Reuse the lazy
 connection owner's `publishedAnalysisRepository`; the loader owns primary snapshot

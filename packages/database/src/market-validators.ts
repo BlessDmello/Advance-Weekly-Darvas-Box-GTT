@@ -73,6 +73,10 @@ function bsonSchema(node: Json, key = '', parent = '', root = false): Json {
   return result;
 }
 const eq = (a: unknown, b: unknown) => ({ $eq: [a, b] });
+/** Reuse the metadata BSON mapping for explicitly prepared governance collections. */
+export function marketMetadataValidator(contract: z.ZodType) {
+  return { $jsonSchema: bsonSchema(z.toJSONSchema(contract) as Json, '', '', true) };
+}
 const all = (...values: unknown[]) => ({ $and: values });
 const any = (...values: unknown[]) => ({ $or: values });
 const absent = (field: string) => eq({ $type: field }, 'missing');

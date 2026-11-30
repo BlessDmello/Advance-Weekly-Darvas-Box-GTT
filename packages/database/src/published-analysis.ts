@@ -1,4 +1,4 @@
-import type { Connection } from 'mongoose';
+import type { ClientSession, Connection } from 'mongoose';
 import { ZodError } from 'zod';
 import {
   analysisTimeContextSchema,
@@ -9,6 +9,8 @@ import {
   freezeAnalysis,
 } from '@darvas/contracts';
 import type {
+  MarketReferencePolicy,
+  AnalysisTimeContext,
   AnalysisLoadFailureCode,
   PublishedAnalysisLoadResult,
   FrozenAnalysis,
@@ -60,104 +62,14 @@ export function createPublishedAnalysisRepository(connection: Connection) {
         /* Missing evidence stays unverified. */
       }
       try {
-        const bundle = await marketTransaction(connection, async (session) => {
-          const published = await readPublishedPrices(connection, id.data, session);
-          if (!published) throw new LoadFailure('NO_PUBLISHED_DATA');
-          const models = createMarketModels(connection);
-          const first = published.rows[0]!.sessionDate;
-          const d = time.data.expectedCompletedSession;
-          const lookback = d
-            ? new Date(Date.parse(`${d}T00:00:00Z`) - 364 * 86_400_000).toISOString().slice(0, 10)
-            : first;
-          const today = new Date(Date.parse(time.data.asOf) + 330 * 60_000)
-            .toISOString()
-            .slice(0, 10);
-          const range = {
-            from: [first, lookback].sort()[0]!,
-            to: [published.rows.at(-1)!.sessionDate, today, d ?? today].sort().at(-1)!,
-          };
-          const refs = await createMarketRepository(connection).references(
-            id.data,
-            range,
-            policy.data,
+        const bundle = await marketTransaction(connection, (session) =>
+          readPublishedAnalysisSnapshot(
+            connection,
+            { stockId: id.data, policy: policy.data, time: time.data },
             session,
-          );
-          let bundleMatched = false;
-          if (controlReady && time.data.approvedReferenceBundleHash) {
-            const parsed = referenceControlSchema.safeParse(
-              await connection
-                .db!.collection(referenceCollection)
-                .findOne({ _id: referenceControlId } as never, { session }),
-            );
-            bundleMatched =
-              !!parsed.success &&
-              !!parsed.data.activation &&
-              parsed.data.activation.bundleHash === time.data.approvedReferenceBundleHash &&
-              marketFingerprint(parsed.data.activation.policy) === marketFingerprint(policy.data) &&
-              parsed.data.activation.bindings.some(
-                (binding) =>
-                  binding.id === id.data &&
-                  policy.data.stocks.some(
-                    (stock) =>
-                      stock.stockId === binding.id && stock.fingerprint === binding.fingerprint,
-                  ),
-              );
-          }
-          if (bundleMatched && refs.approved && refs.calendar) {
-            const days = new Map(refs.calendar.days.map((day) => [day.sessionDate, day]));
-            if (published.rows.some((row) => days.get(row.sessionDate)?.isOpen === false))
-              throw new LoadFailure('PUBLICATION_INCONSISTENT');
-          }
-          const batchIds = [...new Set(published.rows.map((row) => row.sourceImportBatchId))];
-          const batches = await models.ImportBatch.find({ _id: { $in: batchIds } })
-            .session(session)
-            .limit(20_001)
-            .maxTimeMS(5000);
-          const sources: PublishedAnalysisBundle['sources'] = [];
-          for (const document of batches) {
-            const batch = importBatchMetadataSchema.parse(recordInput(document));
-            if (batch.stockId !== id.data) throw new LoadFailure('PUBLICATION_INCONSISTENT');
-            sources.push({
-              batchId: document.id as string,
-              sha256: batch.preview.sha256,
-              normalizedHash: batch.preview.normalizedHash,
-              source: batch.preview.source,
-            });
-          }
-          sources.sort((a, b) => a.batchId.localeCompare(b.batchId));
-          const sourceIds = new Set(sources.map((source) => source.batchId));
-          const { publication, ...stock } = refs.stock;
-          return publishedAnalysisBundleSchema.parse({
-            schemaVersion: 'published-analysis-v1',
-            stock: { ...stock, stockId: id.data },
-            publication,
-            datasetRevision: published.datasetRevision,
-            contentHash: published.contentHash,
-            rows: published.rows,
-            references: {
-              stockApproved: refs.approved,
-              bundleMatched,
-              referenceVersion: bundleMatched ? time.data.approvedReferenceBundleHash : null,
-              approvalHash: refs.approvalHash,
-              dataHash: refs.dataHash,
-              calendar: refs.calendar,
-              sourcePolicyApproved: published.rows.every((row) =>
-                policy.data.priceSources.some(
-                  (source) =>
-                    source.provider === row.provenance.provider &&
-                    source.reference === row.provenance.reference &&
-                    source.basis === row.provenance.basis &&
-                    source.adjustmentVersion === row.provenance.adjustmentVersion,
-                ),
-              ),
-            },
-            sources,
-            missingSourceBatchIds: batchIds.filter((id) => !sourceIds.has(id)).sort(),
-            time: time.data,
-            provenanceAttestation: 'UNATTESTED',
-            actionable: false,
-          });
-        });
+            controlReady,
+          ),
+        );
         // Detect catalog drift across the read; row identity/hash checks do not rely only on indexes.
         try {
           await verifyMarketStorage(connection);
@@ -184,4 +96,107 @@ export function createPublishedAnalysisRepository(connection: Connection) {
       }
     },
   };
+}
+
+/** Package-internal reader; both public loaders own primary snapshot transactions. */
+export async function readPublishedAnalysisSnapshot(
+  connection: Connection,
+  request: { stockId: string; policy: MarketReferencePolicy; time: AnalysisTimeContext },
+  session: ClientSession,
+  controlReady: boolean,
+): Promise<PublishedAnalysisBundle> {
+  if (!session.inTransaction()) throw new LoadFailure('READ_FAILED');
+  const published = await readPublishedPrices(connection, request.stockId, session);
+  if (!published) throw new LoadFailure('NO_PUBLISHED_DATA');
+  const models = createMarketModels(connection);
+  const first = published.rows[0]!.sessionDate;
+  const d = request.time.expectedCompletedSession;
+  const lookback = d
+    ? new Date(Date.parse(`${d}T00:00:00Z`) - 364 * 86_400_000).toISOString().slice(0, 10)
+    : first;
+  const today = new Date(Date.parse(request.time.asOf) + 330 * 60_000).toISOString().slice(0, 10);
+  const range = {
+    from: [first, lookback].sort()[0]!,
+    to: [published.rows.at(-1)!.sessionDate, today, d ?? today].sort().at(-1)!,
+  };
+  const refs = await createMarketRepository(connection).references(
+    request.stockId,
+    range,
+    request.policy,
+    session,
+  );
+  let bundleMatched = false;
+  if (controlReady && request.time.approvedReferenceBundleHash) {
+    const parsed = referenceControlSchema.safeParse(
+      await connection
+        .db!.collection(referenceCollection)
+        .findOne({ _id: referenceControlId } as never, { session }),
+    );
+    bundleMatched =
+      !!parsed.success &&
+      !!parsed.data.activation &&
+      parsed.data.activation.bundleHash === request.time.approvedReferenceBundleHash &&
+      marketFingerprint(parsed.data.activation.policy) === marketFingerprint(request.policy) &&
+      parsed.data.activation.bindings.some(
+        (binding) =>
+          binding.id === request.stockId &&
+          request.policy.stocks.some(
+            (stock) => stock.stockId === binding.id && stock.fingerprint === binding.fingerprint,
+          ),
+      );
+  }
+  if (bundleMatched && refs.approved && refs.calendar) {
+    const days = new Map(refs.calendar.days.map((day) => [day.sessionDate, day]));
+    if (published.rows.some((row) => days.get(row.sessionDate)?.isOpen === false))
+      throw new LoadFailure('PUBLICATION_INCONSISTENT');
+  }
+  const batchIds = [...new Set(published.rows.map((row) => row.sourceImportBatchId))];
+  const batches = await models.ImportBatch.find({ _id: { $in: batchIds } })
+    .session(session)
+    .limit(20_001)
+    .maxTimeMS(5000);
+  const sources: PublishedAnalysisBundle['sources'] = [];
+  for (const document of batches) {
+    const batch = importBatchMetadataSchema.parse(recordInput(document));
+    if (batch.stockId !== request.stockId) throw new LoadFailure('PUBLICATION_INCONSISTENT');
+    sources.push({
+      batchId: document.id as string,
+      sha256: batch.preview.sha256,
+      normalizedHash: batch.preview.normalizedHash,
+      source: batch.preview.source,
+    });
+  }
+  sources.sort((a, b) => a.batchId.localeCompare(b.batchId));
+  const sourceIds = new Set(sources.map((source) => source.batchId));
+  const { publication, ...stock } = refs.stock;
+  return publishedAnalysisBundleSchema.parse({
+    schemaVersion: 'published-analysis-v1',
+    stock: { ...stock, stockId: request.stockId },
+    publication,
+    datasetRevision: published.datasetRevision,
+    contentHash: published.contentHash,
+    rows: published.rows,
+    references: {
+      stockApproved: refs.approved,
+      bundleMatched,
+      referenceVersion: bundleMatched ? request.time.approvedReferenceBundleHash : null,
+      approvalHash: refs.approvalHash,
+      dataHash: refs.dataHash,
+      calendar: refs.calendar,
+      sourcePolicyApproved: published.rows.every((row) =>
+        request.policy.priceSources.some(
+          (source) =>
+            source.provider === row.provenance.provider &&
+            source.reference === row.provenance.reference &&
+            source.basis === row.provenance.basis &&
+            source.adjustmentVersion === row.provenance.adjustmentVersion,
+        ),
+      ),
+    },
+    sources,
+    missingSourceBatchIds: batchIds.filter((id) => !sourceIds.has(id)).sort(),
+    time: request.time,
+    provenanceAttestation: 'UNATTESTED',
+    actionable: false,
+  });
 }

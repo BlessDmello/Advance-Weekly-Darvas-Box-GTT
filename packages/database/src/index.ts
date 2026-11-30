@@ -22,6 +22,17 @@ export {
 export type { MarketRepository } from './market-repository.js';
 export { readPublishedPrices } from './published-prices.js';
 export { createPublishedAnalysisRepository } from './published-analysis.js';
+export {
+  createMarketGovernanceRepository,
+  provisionMarketApprovalPolicy,
+  MarketGovernanceError,
+} from './market-governance.js';
+export {
+  createMarketGovernanceModels,
+  inspectMarketGovernanceStorage,
+  verifyMarketGovernanceStorage,
+  prepareMarketGovernanceStorage,
+} from './market-governance-storage.js';
 export { migrateMarketGenerations } from './market-generation-migration.js';
 export { legacyMarketValidators } from './market-validators.js';
 export { createGenerationRepository } from './market-generations.js';

@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "market-data:approval-policy": "node --env-file=.env dist/cli/market-approval-policy.js",
     "market-data:inspect": "node --env-file=.env dist/cli/market-data-inspect.js",
     "market-data:references": "node --env-file=.env dist/cli/market-data-references.js",
     "imports:resume": "node --env-file=.env dist/cli/imports-resume.js",

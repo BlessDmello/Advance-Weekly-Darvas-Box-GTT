@@ -52,6 +52,40 @@ async function regularFile(filename: string, maxBytes: number) {
   }
 }
 
+/** Shared bounded original-byte verification; paths are trusted operator archive configuration. */
+export async function verifyOriginalArtifact(
+  filename: string,
+  expected: { sha256: string; byteLength: number; originalFilename: string },
+) {
+  if (
+    !path.isAbsolute(filename) ||
+    /^(?:\\\\|\/\/|[a-z][a-z0-9+.-]*:\/\/)/i.test(filename) ||
+    path.basename(filename) !== expected.originalFilename
+  )
+    throw new ReferenceOperationError('ARTIFACT_PATH_REFUSED');
+  const file = await regularFile(filename, limits.artifactBytes);
+  try {
+    const hash = createHash('sha256');
+    let bytes = 0;
+    for await (const chunk of file.handle.createReadStream({ autoClose: false })) {
+      bytes += chunk.length;
+      if (bytes > limits.artifactBytes) throw new ReferenceOperationError('ARTIFACT_CAPACITY');
+      hash.update(chunk);
+    }
+    const after = await file.handle.stat();
+    if (
+      bytes !== expected.byteLength ||
+      bytes !== file.stat.size ||
+      after.mtimeMs !== file.stat.mtimeMs ||
+      after.size !== file.stat.size ||
+      hash.digest('hex') !== expected.sha256
+    )
+      throw new ReferenceOperationError('ARTIFACT_CHECKSUM_OR_CHANGE');
+  } finally {
+    await file.handle.close();
+  }
+}
+
 /** Local archive only. No URL fetching, .env loading, file writes or database access. */
 export async function loadReviewedReferencePilot(
   manifestPath: string,

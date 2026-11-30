@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import * as strategy from '@darvas/strategy-core';
 
-it('resolves implemented arithmetic/DMA/CAR/eligibility while keeping unapproved strategies reserved', () => {
+it('resolves implemented indicators and readiness prerequisites while keeping unapproved strategies reserved', () => {
   expect(Object.keys(strategy).sort()).toEqual([
     'analysis',
     'arithmetic',
@@ -10,6 +10,7 @@ it('resolves implemented arithmetic/DMA/CAR/eligibility while keeping unapproved
     'darvas',
     'dma',
     'eligibility',
+    'readiness',
     'suitability',
   ]);
   expect(typeof strategy.arithmetic.mean).toBe('function');
@@ -19,6 +20,7 @@ it('resolves implemented arithmetic/DMA/CAR/eligibility while keeping unapproved
   expect(typeof strategy.car.calculateCar).toBe('function');
   expect(strategy.eligibility.status).toBe('implemented');
   expect(typeof strategy.analysis.analyzePublishedSnapshot).toBe('function');
+  expect(typeof strategy.readiness.evaluateReadiness).toBe('function');
   expect(typeof strategy.eligibility.calculateEligibility).toBe('function');
   for (const boundary of [strategy.darvas, strategy.suitability, strategy.capitalAllocation]) {
     expect(boundary.status).toBe('not-implemented');

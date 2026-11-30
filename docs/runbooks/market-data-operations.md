@@ -1,6 +1,53 @@
 # Market-data operations runbook
 
-Status: Phase 8F-1 governance and Phase 8F-2 operator tooling, 29 November 2026 (Asia/Kolkata).
+Status: Phase 8F reference governance/tooling and Phase 9E-3B approval foundation,
+29 November 2026 (Asia/Kolkata). Trusted screening readiness is not activated.
+
+## Phase 9E-3B approval authority (not screening readiness)
+
+See [ADR 0010](../adr/0010-market-data-approval-authority.md). Governance collections
+are included in the explicit `pnpm market-data:prepare` dry-run/apply process. Never
+invoke it against development Atlas without separate authorization. Preparation
+creates neither capabilities nor approval records. Normal reads/startup do no DDL.
+
+Capability provisioning is an OS/operator privilege, not a family Admin action:
+
+1. Preserve the originals outside Git. Independently review source authenticity,
+   adjustment methodology/effective interval, identity and permitted use. Recompute
+   every artifact byte hash and exact parsed evidence-content hash. A valid manifest
+   or source-policy tuple does not substitute for these reviews.
+2. Create an access-controlled local policy JSON matching `marketApprovalPolicySchema`:
+   version, authorizedBy, reason, UTC effectiveAt/expiresAt and grants. Each grant
+   names an existing ACTIVE ADMIN userId, exact packageHashes, explicit PROPOSE/
+   APPROVE/REVOKE actions and nullable singleOwnerException. Default grants are empty.
+   Use separate proposer/reviewer IDs. An exception requires independently authorized
+   authorizationId/reason for that exact grant, not a browser checkbox or blanket role.
+3. With separate authorization for the named environment, run the dry-run:
+   `pnpm market-data:approval-policy --policy C:\operator-archive\approval-policy.json`.
+   This example is not permission to create that path or operate on Atlas.
+4. Review the returned policyHash and planHash against the exact file and current
+   authority. Apply only with a reviewed plan and one retained UUID:
+   `pnpm market-data:approval-policy --policy C:\operator-archive\approval-policy.json --apply --plan <planHash> --idempotency-key <UUID>`.
+   The backend loader/connection owner is reused. Production and unintended database
+   targets are refused. A changed plan requires a fresh review, never blind reapply.
+5. Keep policy files out of Git, do not publish grants or connection settings, and
+   retain the event receipt. The operator's OS access protects this command; free-text
+   authorizedBy is attribution, not independently authenticated human identity.
+6. Configure a trusted archive mapping and verifier through internal server composition
+   only when separately authorized. No production mapping, route or approval UI exists
+   yet. The default repository refuses evidence without an artifact verifier. Policy
+   capability alone does not bypass original-byte verification.
+7. For uncertain outcomes, retain the exact UUID/payload and recover its durable receipt.
+   A historical receipt does not mean approval is still active. Revocation, supersession,
+   new generations, changed references, policy replacement/expiry and stale authority
+   fences prevent reuse. Preserve all old packages/events, including policy snapshots.
+
+No real evidence has been approved by this implementation. Existing diagnostics remain
+UNATTESTED, publication stays DEFERRED, and combined eligibility stays UNAVAILABLE.
+Do not infer TCS ADJUSTED basis, CAS applicability, final EOD, calendar completeness or
+latest completed session. Keep the November 2026 cutoff and third-party circular
+limitations. Trusted readiness and real-data acceptance require separate approval.
+
 Read [ADR 0006](../adr/0006-market-data-reference-governance.md) and ADRs 0002–0005.
 The four approved specifications remain authoritative. Inspection and initial-reference
 tooling exist; real-file price acceptance is a future phase. Procedures below are gates

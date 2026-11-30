@@ -9,6 +9,7 @@
     "pnpm": "12.23.0"
   },
   "scripts": {
+    "market-data:approval-policy": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api market-data:approval-policy",
     "market-data:inspect": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api market-data:inspect",
     "market-data:references": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api market-data:references",
     "imports:resume": "pnpm --filter @darvas/api... -r build && pnpm --filter @darvas/api imports:resume",

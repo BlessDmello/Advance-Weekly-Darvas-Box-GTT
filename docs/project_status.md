@@ -1,13 +1,30 @@
 # Advanced Darvas Box — Project Status
 
 - **Last updated:** 30 November 2026 (Asia/Kolkata)
-- **Current milestone:** Phase 9E-3D synthetic end-to-end screening acceptance complete and locally verified; ready to close for synthetic acceptance only. Phase 9E-3B/3C uncommitted work is preserved. Production diagnostics/screening remain disabled and persisted processing remains DEFERRED; real evidence/provider activation requires separate approval
+- **Current milestone:** Phase 9E-3D synthetic end-to-end screening acceptance complete and locally verified; Phase 9E-3B/3C/3D changes delivered to GitHub dev with owner approval. Production diagnostics/screening remain disabled and persisted processing remains DEFERRED; real evidence/provider activation requires separate approval
 - **Overall state:** Frontend foundation complete; business features and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
 approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md).
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
+
+## Git delivery — 30 November 2026
+
+- Owner approved committing and pushing the pending Phase 9E-3B/3C/3D bundle.
+  Source commit `10961df` contains all 40 reviewed files and was pushed to `origin/dev`;
+  an independent remote-ref read verified the exact full commit hash after the push.
+  This documentation-only delivery record follows that source commit.
+- Delivery review confirmed no code changes after the passing full Vitest run began.
+  The recorded 1,315/1,315 Vitest and 78/78 compiled Playwright results, TypeScript,
+  ESLint and production build remain the same-date implementation evidence; those
+  application checks were not rerun for this Git/documentation task. Formatting and
+  staged diff checks are rerun for this status update.
+- Credential scanning of the 40-file source bundle found no high-confidence matches.
+  Actual environment files, ignored tools/reports and generated output were excluded;
+  the four approved specifications are unchanged. No Atlas access, real email,
+  market-data execution or deployment. Remote CI results are not claimed; the existing
+  workflow does not run on a direct dev push alone.
 
 ## Phase 9E-3D synthetic acceptance — 30 November 2026
 

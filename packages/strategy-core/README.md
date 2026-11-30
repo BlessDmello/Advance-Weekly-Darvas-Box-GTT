@@ -1,16 +1,70 @@
 # Exact arithmetic, indicators, eligibility and read-only diagnostics
 
-Only arithmetic, DMA, CAR and combined-eligibility libraries are implemented.
-Pure published-snapshot diagnostics are also implemented. Darvas, trading, alerts,
+Arithmetic, DMA, CAR, combined eligibility and pure Darvas weekly/lifecycle functions are implemented.
+Pure published-snapshot diagnostics are also implemented. Runtime Darvas integration, trading, alerts,
 persistence and actionable runtime screening remain unimplemented.
 The four approved specifications govern behavior; no workbook parity is claimed.
+
+## Darvas weekly primitives — Phase 10B
+
+Use `darvas.tradingWeekForSession`, `darvas.buildCompletedWeeklyBars`,
+`darvas.calculateWeeklyCandidate` and `darvas.evaluateIgnorableRange` through the
+root export. See [ADR 0012](../../docs/adr/0012-darvas-weekly-primitives.md).
+Policy `darvas-weekly-adjusted-exact-v1` uses Monday–Sunday buckets and a Friday
+display label. Verified live weekend sessions belong to their actual bucket.
+
+Supply explicit completed D, reviewed calendar/provenance context and one ADJUSTED
+generation. Every calendar date, including closures, must be present. Only complete
+nonempty weekly bars expose HIGH. Incomplete/unknown weeks expose missing/pending
+sessions and no partial maximum. A wholly closed prior bucket has no candidate;
+never skip to an older week. Candidate source is the immediate prior bucket, even
+on a completed current Friday. Future rows are structurally validated but inert.
+Completion never comes from quotes, weekdays, CSV dates or the clock.
+
+Band comparison uses last accepted price × 389/400 and × 411/400 inclusively.
+Return reduced fractions and exact canonical decimal bounds without source-price
+rounding. KNOWN references retain lineage. UNINITIALIZED returns FIRST_REFERENCE
+without numeric bounds; UNKNOWN/missing history never becomes that default.
+New generations alone do not invalidate a persistent reference. Incompatible
+identity/adjustment/reference/calendar evidence requires review. Weighted-average
+price, CMP and fill price cannot replace the accepted reference.
+
+These pure outputs are non-actionable, with no signal acceptance, eligibility gating,
+reference mutation, execution, accounting or replay. Flags/hashes remain caller-bound
+inputs, not approval authority. No API/UI/persistence or production activation is added.
+Synthetic fixtures establish no actual NSE facts.
+
+## Darvas lifecycle — Phase 10C
+
+Use `darvas.createTriggerState`, `darvas.observeBreakout` and
+`darvas.reduceTriggerState`; see [ADR 0013](../../docs/adr/0013-darvas-trigger-lifecycle.md).
+Supply explicit owner/portfolio/state identity, prior state, the Phase 10B candidate
+and reference, a verified completed active-week HIGH prefix, trusted same-session
+combined eligibility and independent timing evidence. UNKNOWN/missing reference
+history never initializes. Exact HIGH >= candidate observes a touch, never a fill.
+
+First touch either accepts or terminally blocks the week; additional-buy opportunities
+use the identical gate. Later same-week gate improvements preserve original failure
+reasons. A new candidate requires the prior week terminal. Acceptance sets the
+reference to the candidate even without a purchase; external position exits cannot
+reset it. Expiry requires a complete untouched active week, including special sessions.
+Repeated calls produce deterministic IDs and no duplicate acceptance. Outputs are
+deeply frozen clones, bounded to seven observations and 256 events without pruning.
+
+Keep observed, completed, established and decision instants separate. Daily OHLC does
+not timestamp the first touch. Missing timing or EOD eligibility established after
+the touch terminally blocks acceptance. Synthetic positives use an artificial
+simultaneous completion/assessment/touch boundary, not a real provider guarantee.
+Authority flags/IDs remain future server-bound assertions, never client proof or a
+production READY bypass. No production adapter can currently activate these results.
+No transaction, portfolio state, API, database, replay or runtime integration is added.
 
 ## Boundaries and input ownership
 
 Use the root package exports `arithmetic` and `dma.calculateDma`. The library is
 pure TypeScript: no filesystem, network, database, environment, random values,
 logging or wall-clock reads. It validates inputs and returns deterministic values;
-it neither mutates input nor creates signals or changes publication readiness.
+it neither mutates input nor creates real signals or changes publication readiness.
 `@darvas/contracts` is its only direct dependency, through `workspace:*`.
 
 An eventual trusted application adapter must obtain one immutable generation with

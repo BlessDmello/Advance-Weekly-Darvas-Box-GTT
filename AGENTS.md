@@ -309,7 +309,9 @@ Known issues to resolve before the corresponding feature work:
   specify full-position exits and no shared-cash solvency checks.
 - Native CAR tie/header/date parity, adjustment provenance, monetary rounding/tick-size policy, and
   exceptional sale reconciliation require verified decisions or source fixtures.
-- Referenced LLD, ERD image, and historical source workbooks/CSV are not supplied.
+- Original workbooks/CSV and supporting LLD/ERD are not committed to this repository.
+  Reviewed local exports do not establish complete native parity, executable fills,
+  exact charges or independently approved market data.
 
 Raise a contradiction when it materially affects the requested implementation.
 Do not invent a trading rule or block unrelated scaffold maintenance over it.
@@ -344,8 +346,8 @@ Do not invent a trading rule or block unrelated scaffold maintenance over it.
 
 Phases 9A/9C/9D implement `strategy-core` exact arithmetic, `dma.calculateDma`,
 `car.calculateCar` and `eligibility.calculateEligibility`, with additive browser-safe
-contracts in `contracts/src/indicators.ts`, `car.ts` and `eligibility.ts`. Darvas,
-trading, indicator persistence and runtime integration remain deferred.
+contracts in `contracts/src/indicators.ts`, `car.ts` and `eligibility.ts`. Runtime Darvas
+integration, trading and indicator persistence remain deferred.
 Use scaled BigInt/reduced fractions for decisions. SMA text is exact and canonical;
 percentage evidence is a JSON-safe reduced numerator/denominator pair. Display
 formatting requires an explicit policy and must never feed classification.
@@ -357,6 +359,39 @@ Missing expected sessions produce unavailable windows, not skipped rows or zeros
 never call unavailable data Unconfirmed. These library results do not change price
 publication's DEFERRED/false flags or authorize real NSE calculations. See
 `packages/strategy-core/README.md`; synthetic calendars are test-only evidence.
+
+Phase 10B implements Darvas weekly primitives under ADR 0012 and
+`darvas-weekly-adjusted-exact-v1`. Reuse indicator context validation, exact arithmetic
+and additive `contracts/src/darvas.ts` schemas. Weeks are Monday–Sunday; Friday is
+only a display label. Explicit verified weekend sessions belong to their actual
+bucket. Require complete calendar classifications and completed HIGH observations;
+never infer sessions, completion or source approval from dates, flags or quotes.
+Candidate is the immediate prior bucket's HIGH, never the current or an older fallback
+week. Empty/incomplete/unknown weeks expose no candidate. Future rows remain inert.
+Ignore bounds use last accepted trigger × 389/400 and × 411/400 inclusively, with
+exact fractions/decimal text. Explicit UNINITIALIZED differs from UNKNOWN/missing
+history. Preserve reference lineage across normal generations; incompatible adjustment/
+reference/calendar evidence requires review. No primitive accepts a signal, mutates
+a reference, executes trades or changes production readiness.
+
+Phase 10C adds pure lifecycle functions `darvas.createTriggerState`, `observeBreakout`
+and `reduceTriggerState`, additive `darvas-lifecycle.ts` contracts and ADR 0013 under
+`darvas-first-touch-exact-v1`. Reuse weekly/band/exact primitives. Verify a complete
+active-week HIGH prefix; touch is HIGH >= candidate. Every first touch requires the
+same trusted ELIGIBLE gate, including additional-buy opportunities. A failed gate or
+unknown causality terminally blocks that week and preserves original reasons.
+Accept only matching stock/session/generation/hash/reference/calendar/ADJUSTED lineage
+and recognized policies, with independently verified timing. EOD availability is not
+intraday first-touch evidence; never backdate eligibility. Synthetic simultaneous
+completion/assessment/touch is a mathematical boundary, not real NSE/provider evidence.
+Authority flags and evidence IDs are future server-owned assertions, not authentication.
+No production adapter, READY activation or real signals exist. Acceptance proposes a
+new reference at candidate price without a purchase; exits never reset it. Expiry
+needs the verified final active-week session, not Friday or a clock. Keep deterministic
+event IDs, original gate/timing evidence, chained prior events and frozen output clones.
+Seven observations and 256 cumulative events are hard bounds; never silently prune.
+Future persistence requires ownership checks and atomic CAS/unique events. Execution,
+quantity/targets/capital, portfolio state and replay remain separately approved work.
 
 CAR policy `car-adjusted-exact-v1` is recorded in ADR 0007. Use completed D and the
 inclusive HIGH interval [D-364 calendar days,D], with complete verified coverage.

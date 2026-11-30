@@ -1,13 +1,156 @@
 # Advanced Darvas Box — Project Status
 
 - **Last updated:** 30 November 2026 (Asia/Kolkata)
-- **Current milestone:** Phase 9E-3D synthetic end-to-end screening acceptance complete and locally verified; Phase 9E-3B/3C/3D changes delivered to GitHub dev with owner approval. Production diagnostics/screening remain disabled and persisted processing remains DEFERRED; real evidence/provider activation requires separate approval
+- **Current milestone:** Phases 10B/10C weekly primitives and pure breakout/lifecycle complete and locally verified; Git delivery authorized. Phase 10D requires separate approval. Production screening remains disabled and processing DEFERRED; runtime integration, execution, portfolio state and replay remain excluded
 - **Overall state:** Frontend foundation complete; business features and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
 approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md).
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
+
+## Phase 10B/10C delivery review — 30 November 2026
+
+- Owner explicitly authorized committing and pushing the pending 17-file bundle to
+  the existing `dev` branch. Remote fetch confirmed no divergence before delivery.
+- Reviewed source edits predate the final passing 1,510/1,510 Vitest and 78/78 compiled
+  Playwright runs recorded below. TypeScript, ESLint and production-build evidence
+  remains the same-date implementation verification; these application checks are
+  not rerun for this Git/documentation task. Formatting, diff and credential checks
+  are refreshed for delivery. The initial file-lock failure and passing recovery
+  remain recorded rather than being removed from the verification history.
+- All 17 changed/new files passed the credential scan with zero high-confidence
+  matches. Actual environment files, local tools/reports, generated files and source
+  workbooks are excluded. The four approved specifications are unchanged.
+- Source commit and verified push outcomes will be recorded after delivery. No
+  deployment, Atlas access, real email or production screening activation is involved.
+  The current workflow does not run on a direct `dev` push; no remote CI result is claimed.
+
+## Phase 10C first-touch lifecycle — 30 November 2026
+
+- Added browser-safe lifecycle contracts and pure candidate creation, full-prefix
+  breakout observation and trigger reduction. First qualifying touch accepts the
+  candidate price without a purchase; failed eligibility/timing terminally blocks
+  the week. References persist across weeks and modeled external exits.
+- Explicit owner/portfolio/state identity, exact inclusive Phase 10B band, pinned
+  lineage, original gate/timing evidence, deterministic IDs, bounded chained history
+  and frozen output clones. UNKNOWN reference history fails closed. Real EOD timing
+  cannot be backdated into an intraday touch; the positive timing fixture is explicitly
+  artificial. No production eligibility/timing adapter or runtime consumer is added.
+- ADR 0013 and module/root guidance document causality, expiry, duplicate handling,
+  capacity and deferred Phase 10D decisions. No external dependency or application,
+  API, database, public-page or approved-specification changes.
+- Focused verification passed 193/193 tests before three additional lifecycle cases.
+  Early checks exposed TypeScript readonly/control-flow issues and two invalid STALE
+  fixture shapes; corrected without weakening validation.
+- Workspace TypeScript, ESLint and production build passed, native exit 0. Scoped credential checks
+  found zero high-confidence matches; actual backend environment is ignored and
+  untracked. The four specifications are unchanged and neither app consumes the
+  lifecycle functions.
+- First complete Vitest attempt: 89/90 files passed, 1,493 executed assertions passed,
+  zero failed/pending/TODO assertions, native exit 1 in 1,061.31 seconds. The existing
+  `apps/api/src/cli/market-reference-tools.test.ts` suite failed before collecting its
+  17 tests because Windows returned EBUSY opening a `whatwg-url` dependency. All
+  102 new tests passed (77 strategy, 25 contracts). No application, dependency or
+  test-budget changes were made. Isolated recovery passed **17/17** in **2.33 seconds**,
+  native exit 0, and the complete rerun below passed without source changes.
+  Initial root formatting flagged only the edited status table; its formatting is
+  corrected in the final documentation pass. Failed-run reports are retained under
+  ignored `.tools` alongside the passing recovery/final-suite reports.
+- Final complete serial Vitest run passed **1,510/1,510 across 90 files**, **0 failures,
+  skips or TODOs**, in **550.65 seconds**, native exit 0. All **102 new tests**
+  (77 strategy, 25 contracts) and all 1,408 existing tests passed together. Exact
+  HIGH equality, both inclusive band boundaries, just-outside values, terminal
+  first-touch blocking, reference persistence, matching lineage, special-session
+  expiry, causality failures, duplicates, immutable output and capacity checks pass.
+- Complete compiled Playwright passed **78/78** (**39 desktop, 39 mobile**), **0 failures,
+  skips, flaky tests, retries or global errors**, in **377,144.847 ms**, native exit 0.
+  Existing 360/390/768/1440px light/dark, keyboard/focus, overflow, authentication,
+  ownership, invitation and import regressions passed. No new UI or manual visual
+  inspection is claimed. Test-owned ports 3001/4001 are closed.
+- Phase 10C touches 13 files relative to discovery (six created, seven updated),
+  preserving all 11 pre-existing Phase 10B paths; the combined pending work is 17 files:
+  - Created `packages/contracts/src/darvas-lifecycle.ts`,
+    `packages/contracts/src/darvas-lifecycle.test.ts`,
+    `packages/strategy-core/src/darvas/lifecycle.ts`,
+    `packages/strategy-core/src/darvas/lifecycle.test.ts`,
+    `packages/strategy-core/tests/trigger-fixtures.ts` and
+    `docs/adr/0013-darvas-trigger-lifecycle.md`.
+  - Updated `packages/contracts/src/index.ts`,
+    `packages/strategy-core/src/darvas/index.ts`,
+    `packages/strategy-core/src/darvas/index.test.ts`,
+    `packages/strategy-core/src/index.test.ts`, `packages/strategy-core/README.md`,
+    `AGENTS.md` and `docs/project_status.md`.
+- Final root and explicit ADR 0012/0013 formatting, diff and scoped credential checks
+  passed, native exit 0. All 17 combined changed/new files were scanned with zero
+  high-confidence credential matches. Backend environment remains ignored/untracked;
+  the four specifications are unchanged. Generated Next declarations are restored
+  to discovery state. No
+  functional code changed after the passing complete Vitest run began. Pure state
+  metadata is not authority: real provenance/calendar/EOD and attainable causal
+  timing evidence remain external gates. Persistence/CAS, history retention beyond
+  256 events, transaction/quantity/target/fees/capital rules, corporate-action and
+  exceptional-sale reconciliation, live-state adoption and replay remain later scope.
+- No Atlas, real data/signals/trades/emails, commit, push or deployment.
+
+## Phase 10B weekly primitives — 30 November 2026
+
+- Approved Monday–Sunday buckets with Friday labels, verified special-session inclusion,
+  complete expected HIGH coverage and immediate previous-week candidates. Wholly
+  closed/incomplete/unknown source weeks have no candidate without older fallback.
+- Added pure non-actionable weekly and exact inclusive band primitives, additive Zod
+  contracts, explicit KNOWN/UNINITIALIZED/UNKNOWN references and synthetic tests.
+  Reuses context validation and rational arithmetic. No dependencies, database/API/UI
+  changes, signal acceptance, portfolio mutation, replay or production activation.
+- ADR 0012 and module/root guidance record policy and deferred decisions. Focused
+  verification passed 90/90 tests, including the namespace regression. Earlier focused
+  checks exposed Zod's refined-object pick restriction and an unavailable-result
+  validation branch; both corrected. Four additional week/future-data cases bring
+  the new coverage to 93 (67 calculation, 26 contract tests). TypeScript and ESLint
+  passed. The first full serial run executed 1,408 tests across 88 files: 1,407
+  passed, one existing governance test failed because its extra disposable MongoDB
+  instance did not start within the existing 10,000ms deadline (1,065.20 seconds,
+  native exit 1). All 93 new tests passed. No checks were skipped. Governance recovery
+  passed 42/42 in 104.55 seconds, native exit 0. A second complete run passed
+  1,407/1,408 across 88 files (560.32 seconds, native exit 1): the earlier startup
+  case passed, but an existing import-runner case received HTTP 503 from preview
+  before publication assertions. All 93 new tests passed again. Complete import-runner
+  recovery passed 18/18 in 74.36 seconds, native exit 0. No application or test-limit
+  change was made for these recoveries; the earlier failures remain recorded evidence.
+- Final complete serial Vitest run passed **1,408/1,408 across 88 files**, **0 failures,
+  skips or TODOs**, in **614.08 seconds**, native exit 0. All 93 new tests and all
+  1,315 existing tests passed together. Exact lower/upper boundaries are ignored;
+  just-outside lower/higher values remain OUTSIDE_BAND. Long exact calculated bounds
+  retain precision beyond source Decimal128 limits, with no floating-point decisions.
+- Production build passed, native exit 0. Complete compiled Playwright passed
+  **78/78** (**39 desktop, 39 mobile**), **0 failures/skips/flaky tests/retries/global
+  errors**, in **453,522.321 ms**, native exit 0. Existing 360/390/768/1440px light/dark,
+  keyboard, focus, overflow, authentication, invitation and import checks passed.
+  No new UI or manual visual review is claimed. Test-owned ports 3001/4001 are closed.
+- Exactly 11 files changed (five created, six modified):
+  - Created `packages/contracts/src/darvas.ts`, `packages/contracts/src/darvas.test.ts`,
+    `packages/strategy-core/src/darvas/index.test.ts`,
+    `packages/strategy-core/tests/darvas-fixtures.ts` and
+    `docs/adr/0012-darvas-weekly-primitives.md`.
+  - Modified `packages/contracts/src/index.ts`,
+    `packages/strategy-core/src/darvas/index.ts`, `packages/strategy-core/src/index.test.ts`,
+    `packages/strategy-core/README.md`, `AGENTS.md` and `docs/project_status.md`.
+- Root formatting, explicit ADR formatting, diff and scoped credential checks passed,
+  native exit 0. Scanning all 11 changed/new files found zero high-confidence matches;
+  compiled Darvas imports only contracts, context validation and exact arithmetic,
+  with no clock/random/process/network/logging or floating-point price conversions.
+  No application/API consumer or source-code change after the final full run began.
+  The approved specifications and original reviewed workbook remain unchanged; no
+  source artifacts entered Git. Generated Next declarations are restored to discovery
+  state. Ignored `.tools/phase10b-*` reports retain both earlier full failures,
+  isolated recoveries and the final passing full-suite/browser results.
+- At Phase 10B closeout, touch/acceptance transitions, later same-week gate
+  reconsideration and additional-buy gating were deferred; the explicit Phase 10C
+  approval above resolves those policies. Execution, quantity planning,
+  target/fee/reinvestment rounding, corporate actions, exceptional sales and historical
+  replay remain later phases. Real provenance/calendar/EOD and production activation
+  gates are unchanged. Pure input metadata/flags establish no real-world authority.
+- No Atlas, real source publication, real signals/trades/emails, commits, pushes or deployment.
 
 ## Git delivery — 30 November 2026
 
@@ -950,33 +1093,33 @@ tests/support/auth-api-server.ts
 
 ## Completed work
 
-| Area                   | Current implementation                                                                                                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Monorepo               | pnpm workspaces with `apps/web`, `apps/api`, and four shared packages                                                                                                          |
-| Frontend foundation    | Next.js App Router, strict TypeScript, Tailwind, shadcn/ui Button/Card primitives, emerald theme tokens                                                                        |
-| Public landing page    | Route `/`, responsive header and mobile menu, approved hero copy, illustrative preview, three feature cards, four-step workflow, educational footer                            |
-| Login UI               | Route `/login`, preserved design, real login with local validation, password toggle, remembered sessions, disabled recovery and static preview                                 |
-| Appearance             | Light, dark, and system themes with persistence; locally hosted Geist/Inter fonts and licenses                                                                                 |
-| Backend foundation     | Express, Zod environment validation, structured redacted logging, security middleware, request IDs, centralized errors                                                         |
-| Health endpoint        | `GET /api/v1/health`; works without MongoDB                                                                                                                                    |
-| API routing            | Same-origin Next.js rewrite from `/api/v1/*` to the local Express API                                                                                                          |
-| Contracts              | Shared Zod health/error and identity contracts, normalized email, roles/statuses and safe user DTO allowlist                                                                   |
-| Strategy-core          | Pure arithmetic, DMA, CAR, eligibility and non-actionable published diagnostics; Darvas/suitability/capital allocation remain deferred                                         |
-| Database package       | Identity plus seven market/import model definitions, explicit native validators/indexes, dry-run-first preparation and atomic bootstrap; no automatic DDL                      |
-| Market-data foundation | Browser-safe Zod price/import/API contracts, exact Decimal128, provenance, scoped metadata, durable jobs and explicit publication states; opt-in transactional price execution |
-| Market-file parsing    | Worker-isolated CSV/XLSX reading, exact normalization, duplicate classification, bounded diagnostics and operator-approved reference assessment                                |
-| Import preview APIs    | Admin CSV/XLSX upload, durable hashed-token staging, atomic idempotent confirmation to QUEUED, scoped job/history and shared stock lookup; runner opt-in                       |
-| Admin import UI        | Guarded upload/preview/confirmation, family history, job quality/status and eligible retry pages; final Phase 8E verification recorded above                                   |
-| Admin bootstrap        | Interactive development-only CLI; one-time Family/Admin transaction; user reports successful development workspace/Admin creation                                              |
-| Authentication         | Login/current-user/logout/CSRF, hashed sessions, centralized active/Admin/ownership guards and protected workspace; isolated Stage 4 verification passed                       |
-| Family invitations     | Admin creation/listing/revoke/resend, 72-hour hash-only links, transactional Member acceptance and Resend adapter; development indexes prepared                                |
-| Application shell      | Shared authenticated layout, collapsible desktop sidebar, grouped role-aware navigation, header/account controls and mobile bottom navigation/More sheet                       |
-| Main Dashboard UI      | Six unavailable metrics and five data-status panels inside the existing shell; server-rendered, responsive, themed and role-aware; no business data APIs                       |
-| Atlas diagnostic       | Explicit development-only `pnpm db:ping`; configuration guarded and credentials redacted; live ping succeeded against `advanced_darvas_dev`                                    |
-| Test fixtures          | Structure and provenance guidance for future verified golden tests; no fabricated historical market data                                                                       |
-| Quality tooling        | ESLint, Prettier, Vitest, React Testing Library, Supertest, and Playwright                                                                                                     |
-| CI                     | GitHub Actions configured for Linux/Windows checks and Linux Chromium tests; no cloud deployment                                                                               |
-| Project guidance       | Root `AGENTS.md` and this status tracker                                                                                                                                       |
+| Area                   | Current implementation                                                                                                                                                            |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo               | pnpm workspaces with `apps/web`, `apps/api`, and four shared packages                                                                                                             |
+| Frontend foundation    | Next.js App Router, strict TypeScript, Tailwind, shadcn/ui Button/Card primitives, emerald theme tokens                                                                           |
+| Public landing page    | Route `/`, responsive header and mobile menu, approved hero copy, illustrative preview, three feature cards, four-step workflow, educational footer                               |
+| Login UI               | Route `/login`, preserved design, real login with local validation, password toggle, remembered sessions, disabled recovery and static preview                                    |
+| Appearance             | Light, dark, and system themes with persistence; locally hosted Geist/Inter fonts and licenses                                                                                    |
+| Backend foundation     | Express, Zod environment validation, structured redacted logging, security middleware, request IDs, centralized errors                                                            |
+| Health endpoint        | `GET /api/v1/health`; works without MongoDB                                                                                                                                       |
+| API routing            | Same-origin Next.js rewrite from `/api/v1/*` to the local Express API                                                                                                             |
+| Contracts              | Shared Zod health/error and identity contracts, normalized email, roles/statuses and safe user DTO allowlist                                                                      |
+| Strategy-core          | Pure arithmetic, DMA, CAR, eligibility, weekly Darvas/lifecycle and non-actionable published diagnostics; runtime integration, suitability and capital allocation remain deferred |
+| Database package       | Identity plus seven market/import model definitions, explicit native validators/indexes, dry-run-first preparation and atomic bootstrap; no automatic DDL                         |
+| Market-data foundation | Browser-safe Zod price/import/API contracts, exact Decimal128, provenance, scoped metadata, durable jobs and explicit publication states; opt-in transactional price execution    |
+| Market-file parsing    | Worker-isolated CSV/XLSX reading, exact normalization, duplicate classification, bounded diagnostics and operator-approved reference assessment                                   |
+| Import preview APIs    | Admin CSV/XLSX upload, durable hashed-token staging, atomic idempotent confirmation to QUEUED, scoped job/history and shared stock lookup; runner opt-in                          |
+| Admin import UI        | Guarded upload/preview/confirmation, family history, job quality/status and eligible retry pages; final Phase 8E verification recorded above                                      |
+| Admin bootstrap        | Interactive development-only CLI; one-time Family/Admin transaction; user reports successful development workspace/Admin creation                                                 |
+| Authentication         | Login/current-user/logout/CSRF, hashed sessions, centralized active/Admin/ownership guards and protected workspace; isolated Stage 4 verification passed                          |
+| Family invitations     | Admin creation/listing/revoke/resend, 72-hour hash-only links, transactional Member acceptance and Resend adapter; development indexes prepared                                   |
+| Application shell      | Shared authenticated layout, collapsible desktop sidebar, grouped role-aware navigation, header/account controls and mobile bottom navigation/More sheet                          |
+| Main Dashboard UI      | Six unavailable metrics and five data-status panels inside the existing shell; server-rendered, responsive, themed and role-aware; no business data APIs                          |
+| Atlas diagnostic       | Explicit development-only `pnpm db:ping`; configuration guarded and credentials redacted; live ping succeeded against `advanced_darvas_dev`                                       |
+| Test fixtures          | Structure and provenance guidance for future verified golden tests; no fabricated historical market data                                                                          |
+| Quality tooling        | ESLint, Prettier, Vitest, React Testing Library, Supertest, and Playwright                                                                                                        |
+| CI                     | GitHub Actions configured for Linux/Windows checks and Linux Chromium tests; no cloud deployment                                                                                  |
+| Project guidance       | Root `AGENTS.md` and this status tracker                                                                                                                                          |
 
 Reference governance is documented in ADR 0006 and the operator runbook, with
 browser-safe reviewed manifests and synthetic validation. No reference loader,
@@ -1944,9 +2087,11 @@ approved milestone. Do not introduce them implicitly.
 
 ## Recommended next milestone
 
-Phase 9E-2 adds read-only, non-actionable published diagnostics with no public API/UI
-integration, source attestation or derived-readiness authority. The next scope needs
-separate approval. Indicator persistence remains deferred. Native CAR parity still needs frozen
+Phase 10D requires a separately approved scope for manual transaction/position behavior,
+quantity sizing, target/charges/rounding, capital rules and any replay or live-state
+integration. Real timing/eligibility authority and persistent concurrency/retention
+need explicit decisions; Phase 10C does not activate them. Indicator persistence remains
+deferred. Native CAR parity still needs frozen
 HIGH/CLOSE cases, header/date evidence and adjusted-basis alignment; pure synthetic
 eligibility does not approve real market-data sources or calendar evidence.
 

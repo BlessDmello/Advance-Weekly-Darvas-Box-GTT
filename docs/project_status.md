@@ -1,7 +1,7 @@
 # Advanced Darvas Box — Project Status
 
 - **Last updated:** 1 December 2026 (Asia/Kolkata)
-- **Current milestone:** Phase 11B private portfolio storage foundation complete and locally verified. Existing Phase 10D/10E-2/10F-2 work is preserved. Phase 11C requires separate approval; financial HTTP routes, posting, user-declared recording policy, reconciliation execution and UI remain deferred. Production screening is disabled
+- **Current milestone:** Phase 11B private portfolio storage foundation complete, locally verified and delivered to `origin/dev` with the approved Phase 10D/10E-2/10F-2 bundle in `706c02e`. Phase 11C requires separate approval; financial HTTP routes, posting, user-declared recording policy, reconciliation execution and UI remain deferred. Production screening is disabled
 - **Overall state:** Frontend foundation complete; business features and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
@@ -9,11 +9,14 @@ approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md)
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
 
-## Authorized Git delivery review — 1 December 2026
+## Git delivery — 1 December 2026
 
 - Reviewed the accumulated 47-file Phase 10D/10E-2/10F-2 and Phase 11B bundle on
-  `dev`, starting at `ab48943`. GitHub `origin/dev` matches that starting commit;
-  `main` remains unchanged. User explicitly authorized commit/push after review.
+  `dev`, starting at `ab48943`. User explicitly authorized commit/push after review.
+  Committed as `706c02e` — `feat: add manual trading engines and private portfolio storage`.
+  Pushed to GitHub `origin/dev` and independently verified the exact remote hash
+  `706c02ee6e09ac211bee739dac721c3e72085124`. Working tree was clean after that push;
+  this follow-up status record documents the observed delivery. `main` remains unchanged.
 - All 37 tested pending TypeScript/TSX sources match the final Phase 11B test-start
   fingerprints. Retained the actual 1 December results: 2,014/2,014 Vitest and
   78/78 compiled Playwright, TypeScript, ESLint and production build passed.
@@ -21,8 +24,10 @@ and verification accurately rather than treating planned features as implemented
 - Delivery diff/credential-pattern review passed. No local environment, original
   market/workbook data, generated outputs, caches, reports or credentials are in the
   delivery set. Approved specifications, application routes/UI and lockfile are unchanged.
-- Commit/push are pending completion of final staged formatting and scope checks.
-  No deployment, Atlas operation, email or production activation is authorized.
+- Delivery workspace/ADR formatting and staged whitespace, 47-path scope and
+  credential-pattern checks passed. No deployment, Atlas operation, email or
+  production activation occurred. The current CI triggers main pushes/PRs, so a
+  direct dev push does not establish a remote CI pass; none is claimed.
 
 ## Phase 11B private storage foundation — 1 December 2026
 
@@ -2359,6 +2364,10 @@ application tests were not rerun solely for committing and pushing this work.
 ## Repository and delivery snapshot
 
 - Working branch: `dev`, tracking `origin/dev`.
+- Latest implementation delivery: Phase 10D/10E-2/10F-2 and Phase 11B in `706c02e`,
+  pushed to `origin/dev` on 1 December 2026; exact remote hash verified. Local
+  2,014 Vitest and 78 compiled Playwright results are retained as dated evidence;
+  delivery-only documentation does not imply another application-suite run.
 - Last committed scaffold milestone: `68718ae` — `chore: scaffold Phase 1 pnpm monorepo`.
   That scaffold commit was pushed to `origin/dev`; `main` was left unchanged.
 - Landing-page work, licensed fonts, the agent guide, and the initial status tracker
@@ -2468,6 +2477,12 @@ needs a verified sender domain and a reachable HTTPS application origin. This re
 authorize starting another milestone or deploying the application.
 
 ## Recent progress
+
+1 December 2026 delivery: reviewed and committed the 47-file trading-engine/replay
+and private-storage bundle as `706c02e`, pushed to `origin/dev`, and verified its
+exact remote hash. Delivery formatting, staged scope/whitespace and credential checks
+passed; the earlier 2,014 Vitest / 78 compiled Playwright results remain dated evidence.
+Main unchanged; no deployment, Atlas, email or production activation.
 
 Phase 11B — 1 December 2026: private storage foundation completed in 22 files with
 125 new tests; full Vitest 2,014/2,014 across 101 files and compiled Playwright 78/78

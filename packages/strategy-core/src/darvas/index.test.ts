@@ -444,6 +444,7 @@ it('exports weekly primitives and pure lifecycle functions without transaction e
     'reduceTriggerState',
     'status',
     'tradingWeekForSession',
+    'validateTriggerState',
   ]);
   expect(syntheticDarvasInput().context.calculationPolicyVersion).toBe(
     DARVAS_WEEKLY_POLICY_VERSION,

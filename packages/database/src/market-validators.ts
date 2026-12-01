@@ -8,15 +8,25 @@ import {
 } from '@darvas/contracts';
 import { priceRevisionContract } from './models/price-revision.js';
 import { importStagingContract } from './models/import-staging.js';
-import { objectIdFields } from './models/market-contract-schema.js';
+import { objectIdFields, type MetadataMapping } from './models/market-contract-schema.js';
 
 type Json = Record<string, unknown>;
 /** Native validators protect critical invariants even if document hooks are bypassed. */
-function bsonSchema(node: Json, key = '', parent = '', root = false): Json {
+function bsonSchema(
+  node: Json,
+  key = '',
+  parent = '',
+  root = false,
+  mapping: MetadataMapping = {},
+): Json {
   if (node.anyOf)
-    return { anyOf: (node.anyOf as Json[]).map((entry) => bsonSchema(entry, key, parent, root)) };
+    return {
+      anyOf: (node.anyOf as Json[]).map((entry) => bsonSchema(entry, key, parent, root, mapping)),
+    };
   if (node.type === 'null') return { bsonType: 'null' };
-  if (objectIdFields.has(key)) return { bsonType: 'objectId' };
+  if ((mapping.objectIds ?? objectIdFields).has(key)) return { bsonType: 'objectId' };
+  if (mapping.decimals?.has(key))
+    return { bsonType: 'decimal', minimum: 0, exclusiveMinimum: true };
   if (node.format === 'date-time') return { bsonType: 'date' };
   if (
     (['open', 'high', 'low', 'close'].includes(key) && ['raw', 'adjusted'].includes(parent)) ||
@@ -49,12 +59,12 @@ function bsonSchema(node: Json, key = '', parent = '', root = false): Json {
     if (node[option] !== undefined) result[option] = node[option];
   if (node.const !== undefined) result.enum = [node.const];
   if (node.type === 'integer') result.multipleOf = 1;
-  if (node.items) result.items = bsonSchema(node.items as Json, '', key);
+  if (node.items) result.items = bsonSchema(node.items as Json, '', key, false, mapping);
   if (node.properties) {
     const properties = Object.fromEntries(
       Object.entries(node.properties as Record<string, Json>).map(([name, child]) => [
         name,
-        bsonSchema(child, name, key),
+        bsonSchema(child, name, key, false, mapping),
       ]),
     );
     if (root)
@@ -74,8 +84,8 @@ function bsonSchema(node: Json, key = '', parent = '', root = false): Json {
 }
 const eq = (a: unknown, b: unknown) => ({ $eq: [a, b] });
 /** Reuse the metadata BSON mapping for explicitly prepared governance collections. */
-export function marketMetadataValidator(contract: z.ZodType) {
-  return { $jsonSchema: bsonSchema(z.toJSONSchema(contract) as Json, '', '', true) };
+export function marketMetadataValidator(contract: z.ZodType, mapping: MetadataMapping = {}) {
+  return { $jsonSchema: bsonSchema(z.toJSONSchema(contract) as Json, '', '', true, mapping) };
 }
 const all = (...values: unknown[]) => ({ $and: values });
 const any = (...values: unknown[]) => ({ $or: values });

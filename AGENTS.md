@@ -307,7 +307,8 @@ Known issues to resolve before the corresponding feature work:
 - The collection inventory lists 26 collections while its introduction says 25.
 - Earlier PRD passages mention partial exits and cash constraints; later designs
   specify full-position exits and no shared-cash solvency checks.
-- Native CAR tie/header/date parity, adjustment provenance, monetary rounding/tick-size policy, and
+- Native CAR tie/header/date parity, adjustment provenance, monetary rounding outside
+  ADR 0015's approved capital posting, instrument tick-size policy, and
   exceptional sale reconciliation require verified decisions or source fixtures.
 - Original workbooks/CSV and supporting LLD/ERD are not committed to this repository.
   Reviewed local exports do not establish complete native parity, executable fills,
@@ -317,6 +318,33 @@ Raise a contradiction when it materially affects the requested implementation.
 Do not invent a trading rule or block unrelated scaffold maintenance over it.
 
 ## Architecture and dependency boundaries
+
+Phase 11B adds private portfolio storage under ADR 0017. Reuse browser-safe
+`contracts/src/portfolio.ts` and the database package's explicit models/storage/repository
+foundation. All private records bind owner/family/parent. Repositories derive identity
+from live Session/User/Family records inside each transaction; Admin has no private
+ownership bypass. Existing-resource, audit and receipt reads require the authorized
+parent. CREATE derives its parent ID from the live owner/family/key namespace for
+scoped recovery; IDs and evidence labels are never authentication.
+Only metadata create/rename and empty stock-stream/control fences are implemented;
+streams start with null allocation and UNKNOWN trigger history. No financial posting,
+real accepted trigger, public route or user-declared recording policy is authorized
+by this foundation. Phase 11D must separately establish manual-record evidence rules;
+do not weaken position reducers or manufacture broker verification.
+
+`pnpm portfolio:prepare` is development-only and dry-run by default; `--apply` needs
+explicit operator review. Never run it against Atlas in automated work. Registration
+and verification do no DDL; missing/drifting storage fails closed without repair.
+Verification inspects metadata only, not other owners' financial records. Login/health
+stay independent. Optional private schema mappings must preserve market defaults.
+Ordinary model writes are blocked. Future financial persistence needs a reviewed
+transaction adapter with owner/parent checks and separate revision fences. Preserve
+exact strings, Decimal128 original price text and reduced rational evidence; no new
+rounding, tick or fee policy. Keep receipts/audits append-only without TTL/pruning.
+Retain UUID/intent after uncertainty, check original receipts before stale revisions,
+and recover durable outcomes without blind mutation replay. Reuse bounded sequential
+transactions; no external I/O inside callbacks. Corrections, reconciliation execution,
+financial routes and UI remain separately approved work. See `packages/database/README.md`.
 
 | Path                     | Responsibility                                                                |
 | ------------------------ | ----------------------------------------------------------------------------- |
@@ -347,7 +375,7 @@ Do not invent a trading rule or block unrelated scaffold maintenance over it.
 Phases 9A/9C/9D implement `strategy-core` exact arithmetic, `dma.calculateDma`,
 `car.calculateCar` and `eligibility.calculateEligibility`, with additive browser-safe
 contracts in `contracts/src/indicators.ts`, `car.ts` and `eligibility.ts`. Runtime Darvas
-integration, trading and indicator persistence remain deferred.
+integration, runtime trading and indicator persistence remain deferred.
 Use scaled BigInt/reduced fractions for decisions. SMA text is exact and canonical;
 percentage evidence is a JSON-safe reduced numerator/denominator pair. Display
 formatting requires an explicit policy and must never feed classification.
@@ -390,8 +418,87 @@ new reference at candidate price without a purchase; exits never reset it. Expir
 needs the verified final active-week session, not Friday or a clock. Keep deterministic
 event IDs, original gate/timing evidence, chained prior events and frozen output clones.
 Seven observations and 256 cumulative events are hard bounds; never silently prune.
-Future persistence requires ownership checks and atomic CAS/unique events. Execution,
-quantity/targets/capital, portfolio state and replay remain separately approved work.
+Future persistence requires ownership checks and atomic CAS/unique events. Runtime
+execution, quantity suggestions, capital, persisted portfolio state and replay remain
+separately approved work; pure position/target math is added in Phase 10D below.
+
+Phase 10D adds `positions.createPositionState` and `positions.reducePositionState`
+under `position-manual-exact-v1`, additive `contracts/src/positions.ts` and ADR 0014.
+Keep owner/portfolio/position/stock identity and frozen execution-unit/corporate-action/
+reference/calendar basis explicit. Only manually confirmed, individually evidenced
+purchases change quantity; weighted average uses executed-price notional before fees.
+Target is exact average × 53/50. New purchases create new target revisions, even when
+price is unchanged; old target touches cannot satisfy the new revision. HIGH touches
+are observations, never sales. The standard sale needs current target evidence,
+manual confirmation, the exact full quantity and an actual fill at/above the target.
+No partial/below-target/exceptional-sale path or automatic downside exit is added.
+Actual execution text remains unchanged; whole-share quantities are exact strings.
+Compare verified RAW bars only in the same actual execution units/epoch; do not
+silently compare adjusted historical prices with unadjusted fills or infer conversions.
+Use explicit session bounds/as-of instants, never assumed close times or the clock.
+All same-day evidence must agree on the session/opening frame under the frozen calendar.
+Same-day touch/transaction ordering requires independent evidence; reject unknown
+or equal ordering and backdated insertion into assessed intervals. Preserve original
+applied command payload/UUID and individual-fill evidence identity on retries. Validate
+the supplied bounded 256-event ledger; never prune or silently rewrite transactions.
+Every applied command increments position revision, purchases alone target revision.
+Frozen proposed state is not proof of ownership or actual execution. No production
+provider, API, persistence, UI, quantity recommendation, fee accounting, reinvestment
+or replay orchestration is introduced. Closing a position never resets Darvas state.
+
+Phase 10F-2 adds `replay.runReplay` under ADR 0016 and additive replay contracts.
+Keep its mode SYNTHETIC_REVISED_HISTORY and all output pointInTimeVerified/actionable/
+productionScreeningEnabled flags false. It composes existing calculators/reducers;
+never copy formulas, synthesize manual fills or manufacture READY evidence. Synthetic
+authority producers stay in excluded tests, with no runtime switch or registration.
+Pin analytical ADJUSTED and execution RAW snapshots separately, with explicit reviewed
+unit bindings; all evaluation inputs are prefixes through D, including CAR. Hashes/
+verification fields are caller-bound synthetic assertions, not real approval or identity.
+Preserve the supplied calendar completion watermark; an evaluation request must never
+advance it or make a future session complete.
+Validate initial full histories via read-only trigger/position/capital helpers. Keep
+the accepted reference, executed positions and capital separate. New events need stable
+UUIDs, increasing ordinals, monotonic event times and consumed prerequisite IDs; never
+sort, infer intraday order, auto-fix late confirmations or turn UNKNOWN into initial state.
+Preserve first-touch terminal blocking. Only explicit manual commands change holdings;
+only explicit capital outcome commands add reinvestment. Purchase/sale and capital
+synchronization must succeed together on local copies. Failures return the last
+consistent prefix plus failed/unprocessed input, without partial successful state.
+Retain closed position and capital histories; explicit new-position initialization needs
+prior full closure/accounting advancement. No automatic quantity execution or cash checks.
+Bound replay to 128 envelopes/32 weeks and the documented input/output sizes; preserve
+all existing 256/256/128 leaf limits. Stop at capacity without pruning or ID reset.
+Disposable governance fixtures have a frozen authorization clock but a real MongoDB
+TTL clock. Keep valid fixture sessions unexpired under both; do not relax production
+session lifetimes or disable TTL cleanup to avoid a test race.
+Do not persist private replay fills/fees/P&L into shared stock replay collections.
+Real point-in-time evidence, providers, persistence/API/UI, corrections, checkpoint
+compaction and production screening/trading remain separately approved work.
+
+Phase 10E-2 adds the pure `capitalAllocation` engine and additive capital contracts
+under `capital-net-third-paise-half-up-v1`; see ADR 0015. Initial positive INR targets
+are owner-defined integer-paise strings, never a hardcoded budget or broker cash.
+Reuse `positions.validatePositionAccounting` to fold real supplied ledger structure;
+neither CLOSED text nor browser identity/verification flags prove actual authority.
+Used allocation is confirmed purchase notional plus FINAL actual buy charges. Missing
+or incomplete fees are unknown, never zero. Keep negative remaining allocation and
+over-allocation warnings without erasing manual fills. Quantity uses exact floor of
+(remaining - explicit total-order charge estimate)/proposed price, clamped to zero.
+No rate/tick inference, cash solvency check or automatic trade is introduced.
+Charges bind position/individual fill evidence, policy, revision and explicit time;
+FINAL needs an actual nonnegative amount and evidence, including explicit zero.
+Net gain subtracts every actual buy/sell charge from actual full-sale gross gain.
+Only an explicit outcome command after validated full manual closure and complete
+charges applies max(net,0)/3 once per closed position. Round that increment once
+HALF_UP to paise; retain exact fractions and posted-minus-exact difference, with no
+fractional-paise pooling. Never round Phase 10D averages/6% targets by this policy.
+Outcomes bind exact charge/position/allocation revisions; applied UUID replay is
+idempotent and a fresh UUID cannot reapply a closed sequence. New sequences require
+completed accounting and explicit advancement; cumulative target persists. Charge
+corrections after application require separate reconciliation, not silent rebuilds.
+Bound capital history to 128 events and 4,194,304 JSON UTF-16 code units; never prune.
+Keep all library output non-actionable; ownership/evidence providers, persistence,
+durable CAS, APIs/UI, refunds, corporate actions and downstream rebuilds remain deferred.
 
 CAR policy `car-adjusted-exact-v1` is recorded in ADR 0007. Use completed D and the
 inclusive HIGH interval [D-364 calendar days,D], with complete verified coverage.

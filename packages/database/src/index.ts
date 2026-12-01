@@ -99,3 +99,12 @@ export async function connectDatabase(config: DatabaseConfig): Promise<Connectio
 export async function disconnectDatabase(connection: Connection): Promise<void> {
   await connection.close();
 }
+export { createPortfolioModels } from './portfolio-models.js';
+export type { PortfolioModels, PortfolioModelKey } from './portfolio-models.js';
+export { createPortfolioRepository, PortfolioError } from './portfolio-repository.js';
+export {
+  inspectPortfolioStorage,
+  verifyPortfolioStorage,
+  preparePortfolioStorage,
+  PortfolioStorageError,
+} from './portfolio-storage.js';

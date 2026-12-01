@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "portfolio:prepare": "node --env-file=.env dist/cli/portfolio-prepare.js",
     "market-data:approval-policy": "node --env-file=.env dist/cli/market-approval-policy.js",
     "market-data:inspect": "node --env-file=.env dist/cli/market-data-inspect.js",
     "market-data:references": "node --env-file=.env dist/cli/market-data-references.js",

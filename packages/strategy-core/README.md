@@ -1,7 +1,9 @@
 # Exact arithmetic, indicators, eligibility and read-only diagnostics
 
-Arithmetic, DMA, CAR, combined eligibility and pure Darvas weekly/lifecycle functions are implemented.
-Pure published-snapshot diagnostics are also implemented. Runtime Darvas integration, trading, alerts,
+Arithmetic, DMA, CAR, combined eligibility, pure Darvas weekly/lifecycle functions and
+manual position/target reducers, pure capital/charge/reinvestment accounting and bounded
+synthetic revised-history replay are implemented. Pure published-snapshot diagnostics
+are also implemented. Runtime Darvas integration, trading, alerts,
 persistence and actionable runtime screening remain unimplemented.
 The four approved specifications govern behavior; no workbook parity is claimed.
 
@@ -58,6 +60,99 @@ simultaneous completion/assessment/touch boundary, not a real provider guarantee
 Authority flags/IDs remain future server-bound assertions, never client proof or a
 production READY bypass. No production adapter can currently activate these results.
 No transaction, portfolio state, API, database, replay or runtime integration is added.
+
+## Manual position engine — Phase 10D
+
+Use `positions.createPositionState({ identity, basis })` and
+`positions.reducePositionState({ state, command })` for the Phase 10D pure ledger.
+See [ADR 0014](../../docs/adr/0014-manual-position-lifecycle.md). Confirmed purchases
+alone change quantity and weighted average; every purchase creates a new exact 6%
+target revision and invalidates prior target evidence. Target HIGH observations
+never execute sales. The standard full-sale command needs manual confirmation, exact
+full quantity, current target evidence and an actual fill at/above the exact target.
+Original execution text is retained; no charges, tick or ledger rounding is invented.
+
+Position identity/basis and chronological revisions must match. RAW observations
+must be independently bound to the same actual execution/corporate-action units;
+adjusted-data conversion is deferred. Daily HIGH cannot order same-day purchases,
+touches and sales: missing independent timing fails closed. Backdated insertion into
+assessed intervals, partial/below-target sales and incompatible corporate actions
+require later reconciliation. No loss-making price move forces an exit. Closed
+positions remain terminal and the separate Darvas reference is untouched.
+Same-day events must agree on the verified session and opening instant; contradictory
+session frames cannot bypass chronology checks under an unchanged calendar version.
+
+Applied commands retain UUID/payload/fill identity for idempotency and conflict checks.
+The bounded 256-event ledger is revalidated, not silently pruned or rewritten. Every
+applied command increments position revision; only purchases increment target revision.
+Outputs are frozen clones with exact rational amounts; optional decimal text is null
+for recurring/over-limit serialization. These are synthetic-tested library proposals,
+not real executions, an approval provider, persistence or a public API. Identity and
+verification fields must never be accepted as browser proof of authority.
+
+## Capital allocation — Phase 10E-2
+
+Use the root `capitalAllocation` namespace: `createCapitalState`, `reduceCapitalState`,
+`assessQuantity` and `assessClosedSequence`. See [ADR 0015](../../docs/adr/0015-capital-allocation-and-reinvestment.md).
+Initialize an explicit positive owner/portfolio/stock target in integer paise. Reuse
+the read-only `positions.validatePositionAccounting` helper; it runs the complete
+existing position-integrity fold without changing executions or target calculations.
+
+Used allocation includes all confirmed purchase notional plus FINAL actual buy charges.
+Unknown charges withhold complete budget assessment. Preserve signed remaining amounts
+and warn on over-allocation; manual fills survive. Whole-share suggestions floor
+(remaining - explicit total-order estimated charges)/exact proposed price, clamped at
+zero. They neither certify brokerage cash/ticks nor create transactions or fee rates.
+
+Only full manually confirmed closure with final actual charges for every execution
+can become READY_TO_FINALIZE. Assessment alone never applies capital. An explicit
+APPLY_OUTCOME adds max(exact net gain,0)/3, rounded once HALF_UP to integer paise.
+Keep exact net/increment and signed posted-minus-exact difference. Do not pool residues
+between sequences or round position averages/6% targets. Zero/negative net outcomes
+are recorded without target growth. No sale proceeds, dividends or interest are added.
+
+SYNC_POSITION requires an immutable position-prefix extension; RECORD_CHARGES requires
+matching execution evidence and monotonic revisions. Later charge revisions need a
+reason. Outcomes bind allocation/position/charge revisions and survive advancement.
+Applied-command replay is idempotent; fresh IDs cannot reinvest the same closed sequence.
+Post-application charge corrections require later reconciliation. ADVANCE_SEQUENCE is
+explicit and requires completed accounting before the next position can join the stream.
+
+All output is frozen/non-actionable. Capital history is bounded to 128 events, targets
+to 40 digits of paise and serialized input/state to 4,194,304 UTF-16 code units. Capacity
+fails closed, without pruning. Identity/evidence DTOs are not authentication. No runtime
+consumer, I/O, persistence, API/UI, real charges, broker cash or production screening is added.
+
+## Synthetic revised-history replay — Phase 10F-2
+
+Use `replay.runReplay` with the additive replay contracts and explicit reviewed input.
+See [ADR 0016](../../docs/adr/0016-synthetic-trading-replay.md). Every result is
+SYNTHETIC_REVISED_HISTORY, pointInTimeVerified=false, actionable=false and
+productionScreeningEnabled=false. No production service or authority is activated.
+
+The module composes existing DMA/CAR/eligibility, weekly/trigger, position and capital
+engines. It pins ADJUSTED analytical and RAW executed-position data separately and
+passes only evaluation prefixes to calculations. It consumes, never fabricates, supplied
+readiness and authority assertions; test-only producers live outside production builds.
+Prefixing must retain the supplied calendar completion watermark, never advance it to D.
+Neither hashes nor boolean DTOs establish authenticity. Real published diagnostics
+remain UNATTESTED/DEFERRED, with no historical publication relabeling.
+
+Input envelopes carry explicit UUIDs, ordinals, UTC event times and prerequisite IDs.
+Ordering is validated, never sorted. Exact duplicate envelopes are idempotent; changed
+IDs/payloads, incompatible snapshots and chronology conflicts stop with the last
+consistent state and original failed/unprocessed tail. Position and capital substeps
+commit together in the returned proposal. Target touches do not sell shares, finalize
+fees or apply reinvestment. Separate stream-completion, evidence and accounting states
+prevent a fully consumed run from implying complete accounting or historical authority.
+
+Use the read-only `darvas.validateTriggerState`, `positions.validatePositionAccounting`
+and `capitalAllocation.validateCapitalState` helpers rather than copying integrity folds.
+Retain all closed histories and capital outcomes. Explicit new-position initialization
+requires completed capital advancement. No pruning, runtime resume, persistence or API
+is added. Static bounds are 128 envelopes/32 weeks, 4 Mi JSON UTF-16 input code units,
+16 Mi result code units, and unchanged leaf-history/market bounds. Input is synthetic
+only; the simultaneous completion/gate/touch fixture is not executable-market evidence.
 
 ## Boundaries and input ownership
 

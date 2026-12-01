@@ -5,6 +5,7 @@ import {
   breakoutObservationSchema,
   reduceTriggerInputSchema,
   triggerTransitionSchema,
+  triggerStateSchema,
   sameIndicatorLineage,
   freezeAnalysis,
 } from '@darvas/contracts';
@@ -207,6 +208,12 @@ function eventFor(
   };
 }
 
+/** Read-only structural/history validation; never proof of ownership or source authority. */
+export function validateTriggerState(input: unknown): FrozenAnalysis<TriggerState> {
+  const state = triggerStateSchema.parse(input);
+  validateState(state);
+  return freezeAnalysis(state);
+}
 /** Start one weekly candidate. Prior terminal state is required to carry an existing stream. */
 export function createTriggerState(input: unknown): FrozenAnalysis<TriggerTransition> {
   const checked = createTriggerInputSchema.parse(input);

@@ -10,7 +10,9 @@ it('resolves implemented indicators and readiness prerequisites while keeping un
     'darvas',
     'dma',
     'eligibility',
+    'positions',
     'readiness',
+    'replay',
     'suitability',
   ]);
   expect(typeof strategy.arithmetic.mean).toBe('function');
@@ -28,7 +30,15 @@ it('resolves implemented indicators and readiness prerequisites while keeping un
   expect(typeof strategy.darvas.observeBreakout).toBe('function');
   expect(typeof strategy.darvas.createTriggerState).toBe('function');
   expect(typeof strategy.darvas.reduceTriggerState).toBe('function');
-  for (const boundary of [strategy.suitability, strategy.capitalAllocation]) {
+  expect(typeof strategy.positions.createPositionState).toBe('function');
+  expect(typeof strategy.positions.reducePositionState).toBe('function');
+  expect(strategy.capitalAllocation.status).toBe('implemented');
+  expect(strategy.replay.status).toBe('synthetic-diagnostics-only');
+  expect(typeof strategy.replay.runReplay).toBe('function');
+  expect(typeof strategy.capitalAllocation.createCapitalState).toBe('function');
+  expect(typeof strategy.capitalAllocation.assessQuantity).toBe('function');
+  expect(typeof strategy.positions.validatePositionAccounting).toBe('function');
+  for (const boundary of [strategy.suitability]) {
     expect(boundary.status).toBe('not-implemented');
     expect(Object.values(boundary).some((value) => typeof value === 'function')).toBe(false);
   }

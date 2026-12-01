@@ -30,7 +30,12 @@ import {
 } from '../math/exact.js';
 
 export const status = 'weekly-primitives-implemented' as const;
-export { createTriggerState, observeBreakout, reduceTriggerState } from './lifecycle.js';
+export {
+  createTriggerState,
+  observeBreakout,
+  reduceTriggerState,
+  validateTriggerState,
+} from './lifecycle.js';
 const dayMs = 86_400_000;
 const dayNumber = (date: string) => Date.parse(`${date}T00:00:00.000Z`);
 const shifted = (date: string, days: number) =>

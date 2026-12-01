@@ -1,13 +1,357 @@
 # Advanced Darvas Box — Project Status
 
-- **Last updated:** 30 November 2026 (Asia/Kolkata)
-- **Current milestone:** Phases 10B/10C weekly primitives and pure breakout/lifecycle complete, locally verified and delivered to `origin/dev` in source commit `61477ef`. Phase 10D requires separate approval. Production screening remains disabled and processing DEFERRED; runtime integration, execution, portfolio state and replay remain excluded
+- **Last updated:** 1 December 2026 (Asia/Kolkata)
+- **Current milestone:** Phase 11B private portfolio storage foundation complete and locally verified. Existing Phase 10D/10E-2/10F-2 work is preserved. Phase 11C requires separate approval; financial HTTP routes, posting, user-declared recording policy, reconciliation execution and UI remain deferred. Production screening is disabled
 - **Overall state:** Frontend foundation complete; business features and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
 approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md).
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
+
+## Authorized Git delivery review — 1 December 2026
+
+- Reviewed the accumulated 47-file Phase 10D/10E-2/10F-2 and Phase 11B bundle on
+  `dev`, starting at `ab48943`. GitHub `origin/dev` matches that starting commit;
+  `main` remains unchanged. User explicitly authorized commit/push after review.
+- All 37 tested pending TypeScript/TSX sources match the final Phase 11B test-start
+  fingerprints. Retained the actual 1 December results: 2,014/2,014 Vitest and
+  78/78 compiled Playwright, TypeScript, ESLint and production build passed.
+  Application suites are not rerun for this delivery-only status update.
+- Delivery diff/credential-pattern review passed. No local environment, original
+  market/workbook data, generated outputs, caches, reports or credentials are in the
+  delivery set. Approved specifications, application routes/UI and lockfile are unchanged.
+- Commit/push are pending completion of final staged formatting and scope checks.
+  No deployment, Atlas operation, email or production activation is authorized.
+
+## Phase 11B private storage foundation — 1 December 2026
+
+- Explicitly approved foundation only. Preserved all 28 pre-existing pending files on
+  `dev` at `ab48943` with an ignored local fingerprint manifest. Added private contracts,
+  ten model definitions, explicit preparation/verification and internal session-owned
+  metadata/stream-control repositories. No portfolio/trade HTTP route or financial
+  command adapter is implemented. Phase 11D user-declared recording policy remains deferred.
+- Existing metadata/BSON mapping receives optional private ID/Decimal128 mapping;
+  defaults remain unchanged. Existing transaction logic and canonical hashing are reused.
+  Earlier dated evidence below is retained separately from this phase's checks.
+- Focused verification: **125/125 tests across five files passed in 24.48s**, native
+  exit 0. The first focused run had two CLI mock failures (61/63 passed); corrected
+  the Promise-returning disconnect mock. The next had four assertion-message failures
+  (118/122 passed): existing insertMany guards correctly refused writes; aligned the
+  tests with their actual static error. No production guard was weakened. Added native
+  non-finite Decimal128 rejection. An initial tools typecheck caught two optional
+  validator accesses in tests; corrected the tests. Final workspace TypeScript and
+  zero-warning ESLint passed, native exit 0. Complete serial Vitest passed
+  **2,014/2,014 tests across 101 files in 630.30s**, native exit 0, with **zero
+  failures, skipped/pending or TODO tests**. All 125 new Phase 11B tests passed.
+  Workspace production build passed, native exit 0. Complete compiled Playwright
+  passed **78/78** (39 desktop, 39 mobile) in **318.55s / 5.3 minutes**, native exit 0,
+  with **zero failures, skips, flaky tests or retries**. Browser checks retain both
+  roles, responsive widths 360/390/768/1440, both themes, keyboard controls,
+  authentication/invitation flows and import/proxy regressions. Test servers closed
+  ports 3001/4001; generated Next declarations were restored.
+- Added ADR 0017 and database module guidance. Receipts are parent-scoped even for
+  CREATE recovery through a server-derived owner/family/key ID namespace; all other
+  private queries retain authorized parent scope. Unknown commits use durable reads
+  and retain the original UUID/intent. Only technical stream fences can advance;
+  financial revisions, allocation targets and accepted triggers are not posted.
+- Storage lifecycle is explicit/dry-run-first, with read-only metadata verification,
+  strict native validators, unique/partial indexes and no audit/receipt TTL. All
+  ordinary model writes are blocked. Synthetic fixture adapters alone insert financial
+  examples in owned disposable replica sets; no real account, trade or reconciliation
+  was created. Representation/evidence labels are not approval or broker verification.
+- No dependencies or lockfile changes. The four specifications, existing strategy
+  implementations and public/private UI remain unchanged by Phase 11B. No Atlas
+  access, real preparation/import, email, production screening activation, commit,
+  push or deployment. Real storage preparation, backup/restore, financial command
+  adapters, recording policy and reconciliation remain unverified/deferred.
+- Phase 11B is ready to close; Phase 11C metadata API implementation requires
+  separate scope approval. Production readiness is not claimed.
+- Final workspace formatting, explicit ADR formatting and Git whitespace/diff checks
+  passed, native exit 0. Scoped credential-pattern checks found no matching secrets
+  across all 47 pending paths; local environment files remain ignored/untracked.
+  All 37 tested pending TypeScript/TSX sources retain their test-start fingerprints.
+  Of the 28 prior pending files, 25 are byte-identical; only the guide, status and
+  additive contracts export changed as intended. No approved-specification, lockfile,
+  authentication/runtime composition or UI diff was introduced by this phase.
+  Nothing is staged; branch remains `dev`. No test server was left running.
+- Phase 11B inventory: **22 files** (14 created, eight modified), excluding generated
+  Next declaration noise, which is restored after compiled verification.
+  - Created `packages/contracts/src/portfolio.ts`,
+    `packages/contracts/src/portfolio.test.ts`,
+    `packages/contracts/tests/portfolio-fixtures.ts`,
+    `packages/database/src/portfolio-models.ts`,
+    `packages/database/src/portfolio-models.test.ts`,
+    `packages/database/src/portfolio-storage.ts`,
+    `packages/database/src/portfolio-repository.ts`,
+    `packages/database/README.md`, `apps/api/src/cli/portfolio-prepare.ts`,
+    `apps/api/src/cli/portfolio-prepare.test.ts`,
+    `tests/support/portfolio-fixtures.ts`,
+    `tests/integration/portfolio-storage.test.ts`,
+    `tests/integration/portfolio-repository.test.ts` and
+    `docs/adr/0017-private-portfolio-storage-foundation.md`.
+  - Modified `packages/contracts/src/index.ts`, `packages/database/src/index.ts`,
+    `packages/database/src/models/market-contract-schema.ts`,
+    `packages/database/src/market-validators.ts`, root `package.json`,
+    `apps/api/package.json`, `AGENTS.md` and this status record. Existing pending
+    strategy source/fixtures and ADRs 0014–0016 remain unchanged by Phase 11B.
+
+## Phase 10F-2 synthetic replay — 30 November–1 December 2026
+
+- Preserved the existing uncommitted Phase 10D/10E-2 bundle on `dev` at `ab48943`.
+  Added a pure single-stock multi-week/multi-sequence replay, additive browser-safe
+  contracts, excluded synthetic fixtures, narrow read-only trigger/capital validators,
+  ADR 0016 and development guidance. No dependencies, application/API/database changes
+  or approved-specification edits.
+- Results explicitly retain SYNTHETIC_REVISED_HISTORY and false point-in-time,
+  actionable and production-screening flags. Underlying algorithms/reducers are reused.
+  Each calculation receives a historical prefix, and RAW execution observations keep
+  their own lineage/unit binding. Supplied synthetic gates are mathematically checked;
+  no authority or production READY evidence is manufactured by the replay.
+- Explicit ordered envelopes and prerequisite IDs preserve idempotency and conflicts.
+  Manual position/capital synchronization is atomic in the proposed state; failed
+  steps retain the last consistent prefix and original failed/unprocessed tail.
+  Existing history bounds remain intact, with no pruning or unrestricted five-year claim.
+- First focused run: **36 passed, one failed** across 37 strategy tests in **23.51s**,
+  native exit 1. The assertion expected 105.70 instead of the existing weekly engine's
+  canonical 105.7; corrected the fixture expectation without changing financial rules.
+  Expanded run: **402 passed, one failed across seven files** in **39.91s**, native
+  exit 1. The stale fixture incorrectly had equal latest/expected sessions and was
+  correctly rejected by the existing contract; corrected the fixture. Initial TypeScript
+  passed, native exit 0. Final expanded run passed **409 with one timeout across
+  410 tests/seven files** in **144.50s**: the complete audit-catalogue scenario exceeded
+  the five-second default at 7.3s, then passed alone (one run, 49 filtered/skipped).
+  Its local deadline is now 15s, with assertions and production/history bounds unchanged.
+  The 30 November workspace TypeScript check passed, native exit 0. ESLint found two
+  unused imports; removed them and the corrected lint run passed with zero warnings.
+  Workspace formatting also passed. Complete final verification is recorded below.
+- Verification caught and fixed a replay orchestration defect: historical evaluation
+  must retain the supplied calendar completion watermark, never advance it to a
+  requested session. Added separate weekly-candidate and RAW-execution regressions;
+  failure preserves the accepted reference and synchronized position/capital prefix.
+- First complete run: **1,872 passed, four failed out of 1,876 collected tests**,
+  **90 passed/four failed files**, **two worker startup errors**, in **1,374.86s**,
+  native exit 1. All 86 new replay tests passed. Existing failures were a read-only
+  snapshot assertion, a MongoDB operation time limit and two component deadlines;
+  locked dependency reads prevented two files from loading. No skipped/TODO tests
+  were reported, but this was not a complete pass.
+- An isolated disposable diagnostic reproduced the snapshot race: two synthetic
+  sessions valid under the frozen authority clock were already expired under the
+  host clock; MongoDB TTL deleted both (2 -> 0). Corrected only the shared test
+  fixture expiry to remain valid under both clocks. This additional file is an
+  explained verification-driven deviation; application auth, TTL indexes and
+  authorization checks are unchanged. A complete rerun is underway, retaining
+  existing application-test deadlines and worker isolation.
+- Complete corrected Vitest rerun on 30 November passed **1,889/1,889 tests across
+  96 files** in **645.15s**, native exit 0: **zero failures, skips, TODOs or worker
+  errors**. All 86 new tests (50 replay, 36 contracts) and the existing 1,803 passed
+  together. The two existing component deadlines and worker isolation were unchanged;
+  previously locked files loaded and passed. Verification paused when automatic
+  approval review could not run because of a credit limit, before the next command
+  executed. Resumed on 1 December: all 22 tested TypeScript fingerprints still match.
+  TypeScript/build/lint and compiled Playwright were pending at the pause; their
+  dated completion results follow.
+- On 1 December, final workspace TypeScript, production build and ESLint passed,
+  each native exit 0, with zero lint warnings. First compiled Playwright run passed
+  **77/78**, with one mobile CSV case failing a five-second confirmation-button
+  assertion while the captured page still showed validation in progress. Duration
+  **399,123.778 ms**, native exit 1: no skips, flaky results, automatic retries or
+  global errors. No application or test changes were made for this failure; a full
+  compiled rerun used disposable 3001/4001 servers with unchanged deadlines.
+- Final compiled Playwright rerun on 1 December passed **78/78** (**39 desktop,
+  39 mobile**) in **373,607.949 ms**, native exit 0: **zero failures, skips,
+  flaky results, retries or global errors**. No application/browser-test changes
+  were needed after the transient CSV assertion timeout. Existing light/dark,
+  360/390/768/1440px, keyboard/focus/overflow, authentication, invitation and import
+  regressions passed. No new UI or separate manual visual review is claimed.
+  Both test ports were released and the generated Next declarations were restored.
+- Workspace and explicit ADR formatting, diff and scoped security/isolation checks
+  passed on 1 December, native exit 0. All **28 pending files**, including preserved
+  Phase 10D/10E-2 work, have **zero high-confidence credential matches**. All **22
+  tested TypeScript fingerprints** remain unchanged. No prohibited runtime/float
+  patterns, application replay consumers or built test-authority producers were found.
+  The four approved specifications, application/database/dependency files are unchanged;
+  backend `.env` remains ignored and untracked. No files are staged or delivered.
+  Final documentation-only status edits do not imply application suites reran afterward.
+  Phase 10F-2 is ready to close; Phase 11 requires separately approved discovery/scope.
+- Verified golden first-sequence amounts in the initial focused run: cost 408.50,
+  mean 102.125, exact target 108.2525, proceeds 436, charges seven, net 20.50,
+  increment 41/6, posted 6.83, allocation 1000 -> 1006.83. A second synthetic sequence
+  adds two to reach 1008.83. These are mathematical fiction, not real trading results.
+- No Atlas, real imports/signals/trades, emails, commit, push or deployment. Real
+  point-in-time evidence, execution/charge authority, persistence/CAS, private replay
+  storage/APIs, reconciliation, compaction and production activation remain deferred.
+- Phase 10F-2 changes 17 files (six created, 11 modified), including the explained
+  disposable-fixture correction and preserving the prior Phase 10D/10E-2 bundle:
+  - Created `packages/contracts/src/replay.ts`,
+    `packages/contracts/src/replay.test.ts`,
+    `packages/strategy-core/src/replay/index.ts`,
+    `packages/strategy-core/src/replay/index.test.ts`,
+    `packages/strategy-core/tests/replay-fixtures.ts` and
+    `docs/adr/0016-synthetic-trading-replay.md`.
+  - Modified `packages/contracts/src/index.ts`,
+    `packages/strategy-core/src/index.ts`, `packages/strategy-core/src/index.test.ts`,
+    `packages/strategy-core/src/darvas/index.ts`,
+    `packages/strategy-core/src/darvas/index.test.ts`,
+    `packages/strategy-core/src/darvas/lifecycle.ts`,
+    `packages/strategy-core/src/capital-allocation/index.ts`,
+    `tests/support/governance-fixtures.ts`, `packages/strategy-core/README.md`,
+    `AGENTS.md` and `docs/project_status.md`.
+
+## Phase 10E-2 capital accounting — 30 November 2026
+
+- Preserved the existing uncommitted Phase 10D changes on `dev` at `ab48943`.
+  Added pure capital initialization/reduction, quantity and closed-sequence assessment,
+  additive browser-safe charge/accounting contracts and ADR 0015. No dependencies,
+  application/API/database changes or approved-specification edits.
+- Reuse the existing position ledger fold through a read-only validation helper.
+  Planning allocation includes actual buy charges; missing/incomplete charges remain
+  unknown. Suggestions use exact whole-share flooring and explicit total-order charge
+  estimates, with signed remaining allocation and nonbinding over-allocation warnings.
+- Full manual closure plus final actual charges permits explicit once-per-position
+  outcome application. Exact positive net gain/3 posts HALF_UP to integer paise once,
+  retaining exact fractions and rounding differences without residual pooling.
+  Position averages/6% targets and the separate accepted trigger remain unchanged.
+- First focused run passed **284/284 across five files** in **16.00 seconds**, native
+  exit 0, covering new capital checks and existing position/contracts/export regressions.
+  Corrected/expanded focused verification passed **294/294 across five files** in
+  **15.99 seconds**, native exit 0: 114 new capital tests plus the existing 180
+  position/contracts/export checks. Evidence reuse in later first/additional fills,
+  capacity/duplicate recovery, cumulative targets and precise rounding are covered.
+- TypeScript passed, native exit 0. Final ESLint passed with zero warnings and workspace
+  formatting passed, native exit 0. One follow-up invocation accidentally put
+  worker flags after a literal `--`; it was stopped without a completion result and
+  rerun correctly. No test deadlines/configuration or application code were changed
+  to mask it.
+- Complete serial Vitest passed **1,803/1,803 across 94 files** in **670.96 seconds**,
+  native exit 0, with zero failures, skips or TODOs. All **114 new capital tests**
+  (54 strategy, 60 contracts) and the existing 1,689 tests passed together. Production
+  build and the final tools/test-configuration TypeScript check passed, native exit 0.
+  Final compiled Playwright passed **78/78** (**39 desktop, 39 mobile**) in
+  **388,272.268 ms**, native exit 0: **zero failures, skips, flaky results, retries
+  or global errors**. Existing light/dark, 360/390/768/1440px, keyboard/focus/overflow,
+  authentication, invitation and import regressions passed without test changes.
+  No new UI or separate manual visual review is claimed. Test servers released
+  ports 3001/4001, and generated Next declarations were restored.
+- Workspace formatting and explicit ADR formatting passed. Final diff and scoped
+  credential checks passed across all **18 pending files**, including preserved
+  Phase 10D work, with **zero high-confidence credential matches**. All **13 tested
+  TypeScript fingerprints** remain unchanged. Application/database/dependency files
+  and the four approved specifications are unchanged; backend `.env` stays ignored
+  and untracked. No runtime capital consumer or prohibited runtime/float patterns
+  were found. Final documentation-only status edits do not imply application checks
+  were repeated afterward. Phase 10E-2 is ready to close.
+- Phase 10E-2 changes 13 files (five created, eight modified), preserving the earlier
+  Phase 10D bundle:
+  - Created `packages/contracts/src/capital-allocation.ts`,
+    `packages/contracts/src/capital-allocation.test.ts`,
+    `packages/strategy-core/src/capital-allocation/index.test.ts`,
+    `packages/strategy-core/tests/capital-fixtures.ts` and
+    `docs/adr/0015-capital-allocation-and-reinvestment.md`.
+  - Modified `packages/contracts/src/index.ts`,
+    `packages/strategy-core/src/capital-allocation/index.ts`,
+    `packages/strategy-core/src/positions/index.ts`,
+    `packages/strategy-core/src/positions/index.test.ts`,
+    `packages/strategy-core/src/index.test.ts`, `packages/strategy-core/README.md`,
+    `AGENTS.md` and `docs/project_status.md`.
+- Original external Adani exports remain unchanged and byte-identical (SHA-256
+  `3062fa2d05476be603a556b266a53087200435c6948203a8d50da08817c002f7`).
+  Approximate fee notes establish no exact charges, source formula or accounting parity.
+- No Atlas, real transactions, email, commit, push or deployment. Real evidence authority,
+  persistence/CAS, APIs/UI, post-application reconciliation, corporate-action restatement
+  and production screening remain deferred.
+
+## Phase 10D manual position engine — 30 November 2026
+
+- Initial `dev` working tree was clean at delivered commit `ab48943`. Added pure
+  position initialization and purchase/target-observation/full-sale reduction, additive
+  browser-safe Zod contracts and exact immutable accounting. No dependency, application,
+  database or approved-specification changes. Signal/reference state remains separate.
+- Purchases use explicit manual fill evidence, exact whole-share quantities and
+  executed prices; average is total purchase notional/quantity and target is exact
+  average × 53/50. New purchases advance target revision and invalidate old touches.
+  Standard full sales require fresh position revision, current target evidence,
+  complete quantity and actual fill at/above target. Fees/net gains remain deferred.
+- Verified RAW bars must match actual execution units and the frozen corporate-action/
+  reference/calendar epoch. Same-day ordering and backdated insertion fail closed
+  unless the standard flow has independent compatible chronology. No adjusted-price
+  conversion, real evidence provider, downward exit or target-based automatic sale.
+- ADR 0014, root/module guidance and status document the bounded event ledger,
+  applied-command idempotency, evidence conflicts, exact serialization and later
+  Phase 10E requirements. First focused check passed 121/121 tests (120 new strategy
+  cases and root export regression). Expanded focused verification passed **176/176**
+  across three files: **121 new strategy + 54 new contract tests**, plus the existing
+  root-export test, in **7.21 seconds**, native exit 0. The independent 3,338 + 3,500
+  case yields average 3,419 and target 3,624.14; recurring means, strict boundaries,
+  same-day chronology and exact fractions beyond decimal-display limits pass.
+- Workspace TypeScript passed, native exit 0. Scoped credential/diff checks passed:
+  no high-confidence matches, no application consumer, no clock/environment/network
+  or floating-point price-conversion calls in the position module. Backend environment
+  is ignored/untracked and the approved specifications are unchanged. These were
+  preliminary checks; final corrected-source results are recorded below.
+- ESLint passed with zero warnings, native exit 0. First full serial Vitest attempt
+  ended with 90 passed files, one failed suite and one uncollected file: **1,658 passed,
+  18 skipped**, zero failed assertions, one unhandled worker error, native exit 1 in
+  **1,207.44 seconds**. The existing import-runner replica set missed its unchanged
+  10,000ms startup deadline, so its 18 tests did not run. The existing Login UI worker
+  missed startup, leaving nine tests uncollected; auth API also logged slow worker
+  termination. All **175 new position/contract tests passed**. No code or test-limit
+  change was made to mask these failures. Recovery and complete rerun results follow.
+  Failed reports remain under ignored `.tools`.
+- Isolated recovery passed **50/50 across three files** in **148.21 seconds**, native
+  exit 0: import runner 18, auth API 23 and Login UI 9. Their existing limits and
+  application code were unchanged for recovery.
+- Separate review reproduced a concrete position-engine chronology defect: a same-day
+  observation could contradict the purchase's session opening frame under the same
+  calendar version and incorrectly bypass the ordering guard. Added same-day session/
+  opening-frame consistency validation and four regression cases, including changed
+  closing times and equivalent UTC timestamp formatting. This is a Phase 10D defect
+  correction, separate from the test-environment recovery. Corrected-source verification
+  began with **180/180 focused tests across three files**, **125 strategy + 54 contract
+  cases** and the existing root export test, in **2.85 seconds**, native exit 0. The
+  independent compiled reproduction now rejects the inconsistent frame with
+  SESSION_EVIDENCE_CONFLICT. The earlier full run did not cover these four new cases;
+  the final complete run below includes them.
+- Corrected-source TypeScript and ESLint passed, native exit 0. Complete serial Vitest
+  passed **1,689/1,689 across 92 files**, **0 failures, skips or TODOs**, in **904.78
+  seconds**, native exit 0. All **179 new tests** (125 strategy, 54 contracts) and all
+  1,510 existing tests passed together with no unhandled errors. All eight changed
+  TypeScript source fingerprints match the versions captured for this run.
+- Phase 10D changes 12 files (six created, six modified):
+  - Created `packages/contracts/src/positions.ts`, `packages/contracts/src/positions.test.ts`,
+    `packages/strategy-core/src/positions/index.ts`,
+    `packages/strategy-core/src/positions/index.test.ts`,
+    `packages/strategy-core/tests/position-fixtures.ts` and
+    `docs/adr/0014-manual-position-lifecycle.md`.
+  - Modified `packages/contracts/src/index.ts`, `packages/strategy-core/src/index.ts`,
+    `packages/strategy-core/src/index.test.ts`, `packages/strategy-core/README.md`,
+    `AGENTS.md` and `docs/project_status.md`.
+- Production build passed, native exit 0. First complete compiled Playwright run
+  finished **76/78 passed**, **two failures**, **0 skips/flaky results/global errors**,
+  in **629,422.871 ms**, native exit 1. Desktop Member logout remained Signing out
+  when its existing 5,000ms navigation assertion expired; mobile CSV preview was
+  still validating when its existing 5,000ms review-button assertion expired. The
+  corresponding Member mobile and XLSX flows passed. Failure artifacts show pending
+  operations, not wrong-role/data responses. No auth/import/UI or test-deadline changes
+  were made. A fresh complete compiled rerun passed as recorded below. First reports and both
+  failure contexts are preserved under ignored `.tools`.
+- Final complete compiled Playwright passed **78/78** (**39 desktop, 39 mobile**) in
+  **493,932.073 ms**, native exit 0, with **zero failures, skips, flaky results,
+  retries or global errors**. Both initially timed-out flows passed in this run.
+  Existing responsive checks cover 360/390/768/1440px, both themes and keyboard/
+  focus/overflow behavior; no new UI or separate manual visual inspection is claimed.
+  Managed test servers closed ports 3001/4001 afterward. Generated Next declarations
+  were restored; the eight tested TypeScript source fingerprints remain unchanged.
+- Final workspace formatting, explicit ADR formatting and diff checks passed, native
+  exit 0. The scoped credential audit scanned all **12 changed/new files** with **zero
+  high-confidence matches**; the actual backend environment remains ignored/untracked,
+  approved specifications unchanged and all eight tested TypeScript fingerprints
+  unchanged. No runtime consumer or prohibited runtime/float calls were found in the
+  position module. Phase 10D is locally verified and ready to close; Phase 10E still
+  requires separate approval. Real broker/source/calendar authority, adjusted-unit conversion,
+  fee/tax/paise policy, capital/reinvestment, exception/correction workflows, persistence
+  and runtime/UI integration remain outside this phase.
+- No Atlas, real transactions, emails, commits, pushes or deployment.
 
 ## Phase 10B/10C delivery review — 30 November 2026
 
@@ -1100,33 +1444,33 @@ tests/support/auth-api-server.ts
 
 ## Completed work
 
-| Area                   | Current implementation                                                                                                                                                            |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Monorepo               | pnpm workspaces with `apps/web`, `apps/api`, and four shared packages                                                                                                             |
-| Frontend foundation    | Next.js App Router, strict TypeScript, Tailwind, shadcn/ui Button/Card primitives, emerald theme tokens                                                                           |
-| Public landing page    | Route `/`, responsive header and mobile menu, approved hero copy, illustrative preview, three feature cards, four-step workflow, educational footer                               |
-| Login UI               | Route `/login`, preserved design, real login with local validation, password toggle, remembered sessions, disabled recovery and static preview                                    |
-| Appearance             | Light, dark, and system themes with persistence; locally hosted Geist/Inter fonts and licenses                                                                                    |
-| Backend foundation     | Express, Zod environment validation, structured redacted logging, security middleware, request IDs, centralized errors                                                            |
-| Health endpoint        | `GET /api/v1/health`; works without MongoDB                                                                                                                                       |
-| API routing            | Same-origin Next.js rewrite from `/api/v1/*` to the local Express API                                                                                                             |
-| Contracts              | Shared Zod health/error and identity contracts, normalized email, roles/statuses and safe user DTO allowlist                                                                      |
-| Strategy-core          | Pure arithmetic, DMA, CAR, eligibility, weekly Darvas/lifecycle and non-actionable published diagnostics; runtime integration, suitability and capital allocation remain deferred |
-| Database package       | Identity plus seven market/import model definitions, explicit native validators/indexes, dry-run-first preparation and atomic bootstrap; no automatic DDL                         |
-| Market-data foundation | Browser-safe Zod price/import/API contracts, exact Decimal128, provenance, scoped metadata, durable jobs and explicit publication states; opt-in transactional price execution    |
-| Market-file parsing    | Worker-isolated CSV/XLSX reading, exact normalization, duplicate classification, bounded diagnostics and operator-approved reference assessment                                   |
-| Import preview APIs    | Admin CSV/XLSX upload, durable hashed-token staging, atomic idempotent confirmation to QUEUED, scoped job/history and shared stock lookup; runner opt-in                          |
-| Admin import UI        | Guarded upload/preview/confirmation, family history, job quality/status and eligible retry pages; final Phase 8E verification recorded above                                      |
-| Admin bootstrap        | Interactive development-only CLI; one-time Family/Admin transaction; user reports successful development workspace/Admin creation                                                 |
-| Authentication         | Login/current-user/logout/CSRF, hashed sessions, centralized active/Admin/ownership guards and protected workspace; isolated Stage 4 verification passed                          |
-| Family invitations     | Admin creation/listing/revoke/resend, 72-hour hash-only links, transactional Member acceptance and Resend adapter; development indexes prepared                                   |
-| Application shell      | Shared authenticated layout, collapsible desktop sidebar, grouped role-aware navigation, header/account controls and mobile bottom navigation/More sheet                          |
-| Main Dashboard UI      | Six unavailable metrics and five data-status panels inside the existing shell; server-rendered, responsive, themed and role-aware; no business data APIs                          |
-| Atlas diagnostic       | Explicit development-only `pnpm db:ping`; configuration guarded and credentials redacted; live ping succeeded against `advanced_darvas_dev`                                       |
-| Test fixtures          | Structure and provenance guidance for future verified golden tests; no fabricated historical market data                                                                          |
-| Quality tooling        | ESLint, Prettier, Vitest, React Testing Library, Supertest, and Playwright                                                                                                        |
-| CI                     | GitHub Actions configured for Linux/Windows checks and Linux Chromium tests; no cloud deployment                                                                                  |
-| Project guidance       | Root `AGENTS.md` and this status tracker                                                                                                                                          |
+| Area                   | Current implementation                                                                                                                                                                          |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo               | pnpm workspaces with `apps/web`, `apps/api`, and four shared packages                                                                                                                           |
+| Frontend foundation    | Next.js App Router, strict TypeScript, Tailwind, shadcn/ui Button/Card primitives, emerald theme tokens                                                                                         |
+| Public landing page    | Route `/`, responsive header and mobile menu, approved hero copy, illustrative preview, three feature cards, four-step workflow, educational footer                                             |
+| Login UI               | Route `/login`, preserved design, real login with local validation, password toggle, remembered sessions, disabled recovery and static preview                                                  |
+| Appearance             | Light, dark, and system themes with persistence; locally hosted Geist/Inter fonts and licenses                                                                                                  |
+| Backend foundation     | Express, Zod environment validation, structured redacted logging, security middleware, request IDs, centralized errors                                                                          |
+| Health endpoint        | `GET /api/v1/health`; works without MongoDB                                                                                                                                                     |
+| API routing            | Same-origin Next.js rewrite from `/api/v1/*` to the local Express API                                                                                                                           |
+| Contracts              | Shared Zod health/error and identity contracts, normalized email, roles/statuses and safe user DTO allowlist                                                                                    |
+| Strategy-core          | Pure arithmetic, DMA, CAR, eligibility, Darvas/lifecycle, manual positions/targets, capital/charges/reinvestment and read-only diagnostics; runtime integration and suitability remain deferred |
+| Database package       | Identity plus seven market/import model definitions, explicit native validators/indexes, dry-run-first preparation and atomic bootstrap; no automatic DDL                                       |
+| Market-data foundation | Browser-safe Zod price/import/API contracts, exact Decimal128, provenance, scoped metadata, durable jobs and explicit publication states; opt-in transactional price execution                  |
+| Market-file parsing    | Worker-isolated CSV/XLSX reading, exact normalization, duplicate classification, bounded diagnostics and operator-approved reference assessment                                                 |
+| Import preview APIs    | Admin CSV/XLSX upload, durable hashed-token staging, atomic idempotent confirmation to QUEUED, scoped job/history and shared stock lookup; runner opt-in                                        |
+| Admin import UI        | Guarded upload/preview/confirmation, family history, job quality/status and eligible retry pages; final Phase 8E verification recorded above                                                    |
+| Admin bootstrap        | Interactive development-only CLI; one-time Family/Admin transaction; user reports successful development workspace/Admin creation                                                               |
+| Authentication         | Login/current-user/logout/CSRF, hashed sessions, centralized active/Admin/ownership guards and protected workspace; isolated Stage 4 verification passed                                        |
+| Family invitations     | Admin creation/listing/revoke/resend, 72-hour hash-only links, transactional Member acceptance and Resend adapter; development indexes prepared                                                 |
+| Application shell      | Shared authenticated layout, collapsible desktop sidebar, grouped role-aware navigation, header/account controls and mobile bottom navigation/More sheet                                        |
+| Main Dashboard UI      | Six unavailable metrics and five data-status panels inside the existing shell; server-rendered, responsive, themed and role-aware; no business data APIs                                        |
+| Atlas diagnostic       | Explicit development-only `pnpm db:ping`; configuration guarded and credentials redacted; live ping succeeded against `advanced_darvas_dev`                                                     |
+| Test fixtures          | Structure and provenance guidance for future verified golden tests; no fabricated historical market data                                                                                        |
+| Quality tooling        | ESLint, Prettier, Vitest, React Testing Library, Supertest, and Playwright                                                                                                                      |
+| CI                     | GitHub Actions configured for Linux/Windows checks and Linux Chromium tests; no cloud deployment                                                                                                |
+| Project guidance       | Root `AGENTS.md` and this status tracker                                                                                                                                                        |
 
 Reference governance is documented in ADR 0006 and the operator runbook, with
 browser-safe reviewed manifests and synthetic validation. No reference loader,
@@ -2049,17 +2393,17 @@ secrets. Local ignored tools are optional; fresh clones should follow the README
 
 ## Pending implementation
 
-| Area                        | State                                                                                                                                                                                        |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Invite-only authentication  | Login/session/logout/CSRF, authorization and invitations implemented; recovery and actual business APIs remain pending                                                                       |
-| Persistence                 | Identity/market models and staged preview/batch/job persistence implemented; real reference provisioning and business-resource persistence remain pending                                    |
-| Market-data imports         | Contracts/parser/preview/confirmation, versioned storage, bounded runner and Admin import UI implemented and locally verified; independently reviewed reference provisioning remains pending |
-| Screening and strategies    | Pure engines and read-only published diagnostics implemented; real source/derived-readiness authority, public integration, persistence and native parity remain pending                      |
-| Private application screens | Authenticated shell and unavailable-state Dashboard UI complete; live Dashboard data, screener, watchlists, stock detail, portfolio and trades pending                                       |
-| Portfolio accounting        | No confirmed trade recording, positions, targets, allocation ledger, or corrections                                                                                                          |
-| Notifications               | Invitation-only synchronous Resend adapter implemented; trading notifications, durable outbox and scheduled digest remain pending                                                            |
-| Operations                  | No Vercel/Render deployment, production configuration, backup/restore verification, or operational monitoring                                                                                |
-| Later research              | Backtests and strategy comparisons remain deferred                                                                                                                                           |
+| Area                        | State                                                                                                                                                                                                          |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Invite-only authentication  | Login/session/logout/CSRF, authorization and invitations implemented; recovery and actual business APIs remain pending                                                                                         |
+| Persistence                 | Identity/market/import storage plus Phase 11B private portfolio contracts, models and metadata/control repositories implemented; financial posting, public APIs and real reference provisioning remain pending |
+| Market-data imports         | Contracts/parser/preview/confirmation, versioned storage, bounded runner and Admin import UI implemented and locally verified; independently reviewed reference provisioning remains pending                   |
+| Screening and strategies    | Pure engines and read-only published diagnostics implemented; real source/derived-readiness authority, public integration, persistence and native parity remain pending                                        |
+| Private application screens | Authenticated shell and unavailable-state Dashboard UI complete; live Dashboard data, screener, watchlists, stock detail, portfolio and trades pending                                                         |
+| Portfolio accounting        | Pure positions/capital/replay and private storage foundation implemented; actual financial posting, user-declared recording policy, reconciliation execution and business APIs remain pending                  |
+| Notifications               | Invitation-only synchronous Resend adapter implemented; trading notifications, durable outbox and scheduled digest remain pending                                                                              |
+| Operations                  | No Vercel/Render deployment, production configuration, backup/restore verification, or operational monitoring                                                                                                  |
+| Later research              | Bounded synthetic revised-history replay implemented; historically faithful backtests and strategy comparisons remain deferred                                                                                 |
 
 Live market-data feeds and broker order execution are not part of the current
 approved milestone. Do not introduce them implicitly.
@@ -2078,8 +2422,9 @@ approved milestone. Do not introduce them implicitly.
 - The database document's stated 25 collections versus its 26-item inventory remains
   inconsistent. Stage 2 adds no collection beyond its four named identity collections;
   the technical bootstrap marker resides on Family.
-- Reconcile older PRD partial-exit/cash passages with the later full-position-sale
-  and no-shared-cash designs before portfolio implementation.
+- Phase 10D follows the later full-position-sale and no-shared-cash designs over
+  older PRD partial-exit/cash passages. Partial/below-target executions and exceptional
+  reconciliation still require separate approved policy; the specifications are unchanged.
 - CAR ties fail closed under ADR 0007 until separately approved native evidence or
   a versioned policy change. Source adjustment provenance, monetary rounding/tick-size
   policy and exceptional sale reconciliation remain gates for dependent feature work.
@@ -2094,10 +2439,17 @@ approved milestone. Do not introduce them implicitly.
 
 ## Recommended next milestone
 
-Phase 10D requires a separately approved scope for manual transaction/position behavior,
-quantity sizing, target/charges/rounding, capital rules and any replay or live-state
-integration. Real timing/eligibility authority and persistent concurrency/retention
-need explicit decisions; Phase 10C does not activate them. Indicator persistence remains
+Phase 11A discovery and Phase 11B private storage implementation establish the
+foundation for separately approved Phase 11C owner-private portfolio metadata APIs.
+Their public DTOs, authentication/CSRF/Origin/rate limits and command/error mapping
+must be reviewed before implementation. Phase 11D must separately establish
+user-declared recording and evidence policy before financial submissions; strict
+position reducers remain unchanged. Actual position/capital posting, correction/rebuild,
+corporate-action/exceptional-sale reconciliation, audit checkpointing and production
+backup/retention remain future work. Historically faithful replay, live-state integration
+and production activation remain separate decisions. Pure financial proposals and
+storage-ready schemas do not activate these capabilities.
+Indicator persistence remains
 deferred. Native CAR parity still needs frozen
 HIGH/CLOSE cases, header/date evidence and adjusted-basis alignment; pure synthetic
 eligibility does not approve real market-data sources or calendar evidence.
@@ -2116,6 +2468,20 @@ needs a verified sender domain and a reachable HTTPS application origin. This re
 authorize starting another milestone or deploying the application.
 
 ## Recent progress
+
+Phase 11B — 1 December 2026: private storage foundation completed in 22 files with
+125 new tests; full Vitest 2,014/2,014 across 101 files and compiled Playwright 78/78
+passed without failures/skips. TypeScript, ESLint and production build passed.
+Existing pending work preserved; no financial endpoints/posting, Atlas, real email
+or Git delivery. Final formatting and scoped security results are recorded above.
+
+- **1 December 2026:** Phase 10F-2 bounded synthetic replay completed in 17 scoped
+  files, preserving prior work. Full Vitest passed 1,889/1,889 on 30 November;
+  all 22 source fingerprints still match. Final TypeScript/lint/build and compiled
+  Playwright 78/78 passed on 1 December, with formatting/diff/security checks.
+  Corrected the completion-watermark defect and disposable-fixture TTL race;
+  transient timeouts/locks cleared on complete reruns. No production activation,
+  Atlas access, real trades/imports, email, commit, push or deployment.
 
 | Date (Asia/Kolkata) | Update                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

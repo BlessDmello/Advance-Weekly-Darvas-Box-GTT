@@ -16,6 +16,9 @@ export * from './market-governance.js';
 export * from './trusted-readiness.js';
 export * from './darvas.js';
 export * from './darvas-lifecycle.js';
+export * from './positions.js';
+export * from './capital-allocation.js';
+export * from './replay.js';
 
 export const nonEmptyStringSchema = z.string().trim().min(1);
 export const portSchema = z.coerce.number().int().min(1).max(65535);
@@ -49,3 +52,4 @@ export type ApiSuccess<T> = { success: true; data: T };
 export type ApiError = z.infer<typeof apiErrorSchema>;
 export type ApiErrorCode = z.infer<typeof apiErrorCodeSchema>;
 export type HealthResponse = z.infer<typeof healthResponseSchema>;
+export * from './portfolio.js';

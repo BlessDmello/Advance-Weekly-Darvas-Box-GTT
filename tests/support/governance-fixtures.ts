@@ -213,6 +213,9 @@ export async function seedGovernanceFixture(
   await fixture.models.Session.deleteMany({});
   const proposerHash = '1'.repeat(64),
     approverHash = '2'.repeat(64);
+  // Authorization uses a frozen clock; MongoDB TTL uses the host clock.
+  // Keep valid synthetic sessions alive under both without disabling TTL cleanup.
+  const sessionExpiresAt = new Date(Math.max(now.getTime(), Date.now()) + 8 * 60 * 60 * 1000);
   for (const [user, tokenHash] of [
     [primary, proposerHash],
     [secondary, approverHash],
@@ -220,7 +223,7 @@ export async function seedGovernanceFixture(
     await fixture.models.Session.create({
       userId: user._id,
       sessionTokenHash: tokenHash,
-      expiresAt: new Date('2026-11-30T12:00:00Z'),
+      expiresAt: sessionExpiresAt,
     });
   const capability = syntheticApprovalPolicy();
   const provision = async () => {

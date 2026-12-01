@@ -1,5 +1,6 @@
 import { Schema, type SchemaDefinition } from 'mongoose';
 import { z } from 'zod';
+import { decimalField } from './market-options.js';
 
 type JsonSchema = Record<string, unknown>;
 export const objectIdFields = new Set([
@@ -14,13 +15,22 @@ export const objectIdFields = new Set([
   'changedBy',
 ]);
 
-function shape(node: JsonSchema, key: string, required: boolean): unknown {
+export interface MetadataMapping {
+  objectIds?: ReadonlySet<string>;
+  decimals?: ReadonlySet<string>;
+}
+function shape(
+  node: JsonSchema,
+  key: string,
+  required: boolean,
+  mapping: MetadataMapping,
+): unknown {
   const choices = node.anyOf as JsonSchema[] | undefined;
   if (choices) {
     const present = choices.find((entry) => entry.type !== 'null');
     if (!present || choices.length !== 2 || !choices.some((entry) => entry.type === 'null'))
       throw new Error('Unsupported market field union.');
-    const field = shape(present, key, false) as { validate?: (value: unknown) => boolean };
+    const field = shape(present, key, false, mapping) as { validate?: (value: unknown) => boolean };
     const validate = field.validate;
     return {
       ...field,
@@ -31,15 +41,25 @@ function shape(node: JsonSchema, key: string, required: boolean): unknown {
         : {}),
     };
   }
-  if (objectIdFields.has(key)) return { type: Schema.Types.ObjectId, required };
+  if ((mapping.objectIds ?? objectIdFields).has(key))
+    return { type: Schema.Types.ObjectId, required };
+  if (mapping.decimals?.has(key)) return decimalField(!required);
   if (node.format === 'date-time') return { type: Date, required };
   if (node.type === 'object')
     return {
-      type: new Schema(definition(node), { _id: false, versionKey: false, strict: 'throw' }),
+      type: new Schema(definition(node, mapping), {
+        _id: false,
+        versionKey: false,
+        strict: 'throw',
+      }),
       required,
     };
   if (node.type === 'array')
-    return { type: [shape(node.items as JsonSchema, '', true)], required, default: undefined };
+    return {
+      type: [shape(node.items as JsonSchema, '', true, mapping)],
+      required,
+      default: undefined,
+    };
   if (node.type === 'number' || node.type === 'integer')
     return {
       type: Number,
@@ -59,19 +79,19 @@ function shape(node: JsonSchema, key: string, required: boolean): unknown {
     ...(node.pattern ? { match: new RegExp(String(node.pattern)) } : {}),
   };
 }
-function definition(node: JsonSchema): SchemaDefinition {
+function definition(node: JsonSchema, mapping: MetadataMapping): SchemaDefinition {
   const properties = node.properties as Record<string, JsonSchema>;
   const required = node.required as string[] | undefined;
   return Object.fromEntries(
     Object.entries(properties).map(([key, value]) => [
       key,
-      shape(value, key, required?.includes(key) ?? false),
+      shape(value, key, required?.includes(key) ?? false, mapping),
     ]),
   ) as SchemaDefinition;
 }
 /** Metadata only: price series use explicit Decimal128 definitions, never JS Number. */
-export function metadataSchema(contract: z.ZodType): Schema {
-  return new Schema(definition(z.toJSONSchema(contract) as JsonSchema), {
+export function metadataSchema(contract: z.ZodType, mapping: MetadataMapping = {}): Schema {
+  return new Schema(definition(z.toJSONSchema(contract) as JsonSchema, mapping), {
     _id: false,
     versionKey: false,
     strict: 'throw',

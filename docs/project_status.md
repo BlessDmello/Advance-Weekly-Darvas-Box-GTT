@@ -13,7 +13,11 @@ and verification accurately rather than treating planned features as implemented
 
 The owner explicitly authorized committing and pushing all pending work to dev.
 This checkpoint includes the earlier private portfolio milestones through ADR 0032/v15.
-Delivery is being prepared; remote success is not yet confirmed in this entry.
+Implementation checkpoint `e75dc52ab8109e259b4a038a2e8cd4c9f4c62d00` was committed and successfully pushed to origin/dev.
+The remote dev head was independently verified against that exact commit. All 207
+reviewed pending project files were included; local credentials, generated files and
+ignored verification artifacts were excluded. This follow-up documentation records
+the confirmed delivery.
 The third charge-accounting closeout remains BLOCKED by the recorded full-suite
 capacity failures. No new application tests were run for this Git-only delivery.
 Read-only preparation verified dev matched origin/dev, diff whitespace, ignored local
@@ -4763,6 +4767,11 @@ needs a verified sender domain and a reachable HTTPS application origin. This re
 authorize starting another milestone or deploying the application.
 
 ## Recent progress
+
+9 December 2026: Owner-authorized GitHub checkpoint delivery committed all 207 pending
+project files and pushed implementation commit `e75dc52ab8109e259b4a038a2e8cd4c9f4c62d00` to origin/dev; remote head
+verified. No application checks were rerun for delivery. Capacity closeout remains
+BLOCKED with both failures and unrun build/browser gates preserved above.
 
 9 December 2026: Added approved third charge accounting under ADR 0032/v15. Focused
 118/118 and standalone capacity 57/57 twice passed; final TypeScript/lint passed before

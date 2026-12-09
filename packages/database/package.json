@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@darvas/contracts": "workspace:*",
+    "@darvas/strategy-core": "workspace:*",
     "mongoose": "9.13.0",
     "zod": "4.6.7"
   }

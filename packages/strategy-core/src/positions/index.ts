@@ -1,7 +1,6 @@
 import {
   POSITION_POLICY_VERSION,
   POSITION_EVENT_LIMIT,
-  EXACT_LIMITS,
   createPositionInputSchema,
   reducePositionInputSchema,
   positionStateSchema,
@@ -24,18 +23,8 @@ import type {
   TradingSession,
   FrozenAnalysis,
 } from '@darvas/contracts';
-import {
-  ArithmeticError,
-  add,
-  multiply,
-  divide,
-  compare,
-  decimalRational,
-  rational,
-  serializeRational,
-  exactDecimal,
-} from '../math/exact.js';
-import type { Rational } from '../math/exact.js';
+import { compare, decimalRational, rational } from '../math/exact.js';
+import { purchaseArithmetic, serializePortfolioAmount as amount } from '../math/portfolio.js';
 
 export const status = 'implemented' as const;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -45,23 +34,6 @@ const sessionClose = (day: TradingSession) =>
   time(`${day.sessionDate}T${day.closeTimeLocal}:00+05:30`);
 const ratio = (amount: PositionExactAmount) =>
   rational(BigInt(amount.value.numerator), BigInt(amount.value.denominator));
-function amount(value: Rational): PositionExactAmount {
-  let decimal: string | null = null;
-  try {
-    decimal = exactDecimal(value);
-  } catch (error) {
-    if (
-      !(error instanceof ArithmeticError) ||
-      !['INVALID_FORMAT', 'ARITHMETIC_LIMIT'].includes(error.code)
-    )
-      throw error;
-  }
-  return {
-    value: serializeRational(value),
-    exactDecimal:
-      decimal !== null && decimal.length <= EXACT_LIMITS.decimalCharacters ? decimal : null,
-  };
-}
 function initial(identity: PositionIdentity, basis: PositionBasis): PositionSnapshot {
   return positionSnapshotSchema.parse({
     policyVersion: POSITION_POLICY_VERSION,
@@ -185,11 +157,12 @@ function run(snapshot: PositionSnapshot, command: PositionCommand, events: Posit
         return { reasons: ['EXECUTION_BEFORE_OBSERVATION_HORIZON'] };
       const quantity = BigInt(snapshot.purchasedQuantity) + BigInt(execution.quantity);
       if (quantity.toString().length > 30) return { reasons: ['QUANTITY_LIMIT'] };
-      const notional = add(
+      const { notional, average, target } = purchaseArithmetic(
+        BigInt(snapshot.purchasedQuantity),
         ratio(snapshot.purchaseNotional),
-        multiply(rational(BigInt(execution.quantity)), decimalRational(execution.price)),
+        BigInt(execution.quantity),
+        decimalRational(execution.price),
       );
-      const average = divide(notional, rational(quantity));
       next = {
         ...next,
         status: 'OPEN',
@@ -203,7 +176,7 @@ function run(snapshot: PositionSnapshot, command: PositionCommand, events: Posit
           createdPositionRevision: next.revision,
           effectiveAt: execution.executedAt,
           quantity: quantity.toString(),
-          price: amount(multiply(average, rational(53n, 50n))),
+          price: amount(target),
         },
         activeTargetTouchId: null,
       };

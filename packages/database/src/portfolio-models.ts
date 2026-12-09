@@ -1,3 +1,19 @@
+import {
+  declaredValidator,
+  declaredContracts,
+  closureContracts,
+  accountingContracts,
+  thirdSequenceAccountingContracts,
+  successorAccountingContracts,
+  capitalContracts,
+  successorCapitalContracts,
+  sequenceContracts,
+  successorSequenceContracts,
+  successorContracts,
+  thirdSequenceContracts,
+  thirdSequenceClosureContracts,
+  successorClosureContracts,
+} from './portfolio-record-schemas.js';
 import { Schema, Types, type Connection, type Model } from 'mongoose';
 import {
   portfolioRecordSchema,
@@ -49,8 +65,23 @@ export const portfolioMapping = {
   ]),
   decimals: new Set(['executionPrice']),
 };
-export function portfolioValidator(key: PortfolioModelKey) {
+function legacyPortfolioValidator(key: PortfolioModelKey, legacy = false) {
   const validator = marketMetadataValidator(portfolioDefinitions[key][1], portfolioMapping);
+  if (legacy && (key === 'Event' || key === 'Receipt')) {
+    const restore = (value: unknown): void => {
+      if (!value || typeof value !== 'object') return;
+      const object = value as Record<string, unknown>;
+      if (Array.isArray(object.enum) && object.enum.includes('INITIALIZE_ALLOCATION'))
+        object.enum = object.enum.filter((v) => v !== 'INITIALIZE_ALLOCATION');
+      if (object.properties && typeof object.properties === 'object')
+        delete (object.properties as Record<string, unknown>).reason;
+      for (const child of Object.values(object)) {
+        if (Array.isArray(child)) child.forEach(restore);
+        else restore(child);
+      }
+    };
+    restore(validator);
+  }
   // Native cross-field guards supplement (not replace) contract validation and repository ownership.
   const expressions: unknown[] = [];
   const finitePrice = (path: string) => ({
@@ -70,6 +101,227 @@ export function portfolioValidator(key: PortfolioModelKey) {
   if (['Event', 'TradeAudit'].includes(key)) expressions.push({ $eq: ['$actorId', '$ownerId'] });
   if (key === 'Reconciliation') expressions.push({ $eq: ['$requestedBy', '$ownerId'] });
   return expressions.length ? { $and: [validator, { $expr: { $and: expressions } }] } : validator;
+}
+export function portfolioValidator(
+  key: PortfolioModelKey,
+  legacy:
+    | boolean
+    | 'planning-v2'
+    | 'declared-v3'
+    | 'declared-v4'
+    | 'declared-v5'
+    | 'declared-v6'
+    | 'declared-v7'
+    | 'declared-v8'
+    | 'declared-v9'
+    | 'declared-v10'
+    | 'declared-v11'
+    | 'declared-v12'
+    | 'declared-v13'
+    | 'declared-v14' = false,
+) {
+  if (
+    legacy &&
+    legacy !== 'declared-v3' &&
+    legacy !== 'declared-v4' &&
+    legacy !== 'declared-v5' &&
+    legacy !== 'declared-v6' &&
+    legacy !== 'declared-v7' &&
+    legacy !== 'declared-v8' &&
+    legacy !== 'declared-v9' &&
+    legacy !== 'declared-v10' &&
+    legacy !== 'declared-v11' &&
+    legacy !== 'declared-v13' &&
+    legacy !== 'declared-v14' &&
+    legacy !== 'declared-v12'
+  )
+    return legacyPortfolioValidator(key, legacy === true);
+  const strict = legacyPortfolioValidator(key);
+  const thirdSequence =
+    (legacy === false || legacy === 'declared-v13' || legacy === 'declared-v14') &&
+    Object.hasOwn(thirdSequenceContracts, key)
+      ? [
+          declaredValidator(
+            key as keyof typeof thirdSequenceContracts,
+            thirdSequenceContracts[key as keyof typeof thirdSequenceContracts],
+          ),
+        ]
+      : [];
+  const successorCapital =
+    (legacy === false ||
+      legacy === 'declared-v11' ||
+      legacy === 'declared-v12' ||
+      legacy === 'declared-v13' ||
+      legacy === 'declared-v14') &&
+    Object.hasOwn(successorCapitalContracts, key)
+      ? [
+          declaredValidator(
+            key as keyof typeof successorCapitalContracts,
+            successorCapitalContracts[key as keyof typeof successorCapitalContracts],
+            false,
+          ),
+        ]
+      : [];
+  const successorSequence =
+    (legacy === false ||
+      legacy === 'declared-v12' ||
+      legacy === 'declared-v13' ||
+      legacy === 'declared-v14') &&
+    Object.hasOwn(successorSequenceContracts, key)
+      ? [
+          declaredValidator(
+            key as keyof typeof successorSequenceContracts,
+            successorSequenceContracts[key as keyof typeof successorSequenceContracts],
+            false,
+          ),
+        ]
+      : [];
+  const capital =
+    (legacy === false ||
+      legacy === 'declared-v6' ||
+      legacy === 'declared-v7' ||
+      legacy === 'declared-v8' ||
+      legacy === 'declared-v9' ||
+      legacy === 'declared-v10' ||
+      legacy === 'declared-v11' ||
+      legacy === 'declared-v12' ||
+      legacy === 'declared-v13' ||
+      legacy === 'declared-v14') &&
+    Object.hasOwn(capitalContracts, key)
+      ? [
+          declaredValidator(
+            key as keyof typeof capitalContracts,
+            capitalContracts[key as keyof typeof capitalContracts],
+            false,
+          ),
+        ]
+      : [];
+  return Object.hasOwn(declaredContracts, key)
+    ? {
+        $or: [
+          ...(legacy === false && Object.hasOwn(thirdSequenceAccountingContracts, key)
+            ? [
+                declaredValidator(
+                  key as keyof typeof thirdSequenceAccountingContracts,
+                  thirdSequenceAccountingContracts[
+                    key as keyof typeof thirdSequenceAccountingContracts
+                  ],
+                  false,
+                ),
+              ]
+            : []),
+          ...((legacy === false || legacy === 'declared-v14') &&
+          Object.hasOwn(thirdSequenceClosureContracts, key)
+            ? [
+                declaredValidator(
+                  key as keyof typeof thirdSequenceClosureContracts,
+                  thirdSequenceClosureContracts[key as keyof typeof thirdSequenceClosureContracts],
+                ),
+              ]
+            : []),
+          ...thirdSequence,
+          ...((legacy === false ||
+            legacy === 'declared-v10' ||
+            legacy === 'declared-v11' ||
+            legacy === 'declared-v12' ||
+            legacy === 'declared-v13' ||
+            legacy === 'declared-v14') &&
+          Object.hasOwn(successorAccountingContracts, key)
+            ? [
+                declaredValidator(
+                  key as keyof typeof successorAccountingContracts,
+                  successorAccountingContracts[key as keyof typeof successorAccountingContracts],
+                  false,
+                ),
+              ]
+            : []),
+          ...((legacy === false ||
+            legacy === 'declared-v9' ||
+            legacy === 'declared-v10' ||
+            legacy === 'declared-v11' ||
+            legacy === 'declared-v12' ||
+            legacy === 'declared-v13' ||
+            legacy === 'declared-v14') &&
+          Object.hasOwn(successorClosureContracts, key)
+            ? [
+                declaredValidator(
+                  key as keyof typeof successorClosureContracts,
+                  successorClosureContracts[key as keyof typeof successorClosureContracts],
+                ),
+              ]
+            : []),
+          ...((legacy === false ||
+            legacy === 'declared-v8' ||
+            legacy === 'declared-v9' ||
+            legacy === 'declared-v10' ||
+            legacy === 'declared-v11' ||
+            legacy === 'declared-v12' ||
+            legacy === 'declared-v13' ||
+            legacy === 'declared-v14') &&
+          Object.hasOwn(successorContracts, key)
+            ? [
+                declaredValidator(
+                  key as keyof typeof successorContracts,
+                  successorContracts[key as keyof typeof successorContracts],
+                ),
+              ]
+            : []),
+          ...((legacy === false ||
+            legacy === 'declared-v7' ||
+            legacy === 'declared-v8' ||
+            legacy === 'declared-v9' ||
+            legacy === 'declared-v10' ||
+            legacy === 'declared-v11' ||
+            legacy === 'declared-v12' ||
+            legacy === 'declared-v13' ||
+            legacy === 'declared-v14') &&
+          Object.hasOwn(sequenceContracts, key)
+            ? [
+                declaredValidator(
+                  key as keyof typeof sequenceContracts,
+                  sequenceContracts[key as keyof typeof sequenceContracts],
+                  false,
+                ),
+              ]
+            : []),
+          ...successorSequence,
+          ...successorCapital,
+          ...capital,
+          ...((legacy === false ||
+            legacy === 'declared-v5' ||
+            legacy === 'declared-v6' ||
+            legacy === 'declared-v7' ||
+            legacy === 'declared-v8' ||
+            legacy === 'declared-v9' ||
+            legacy === 'declared-v10' ||
+            legacy === 'declared-v11' ||
+            legacy === 'declared-v12' ||
+            legacy === 'declared-v13' ||
+            legacy === 'declared-v14') &&
+          Object.hasOwn(accountingContracts, key)
+            ? [
+                declaredValidator(
+                  key as keyof typeof declaredContracts,
+                  accountingContracts[key as keyof typeof accountingContracts],
+                  false,
+                ),
+              ]
+            : []),
+          strict,
+          declaredValidator(key as keyof typeof declaredContracts),
+          ...(legacy === 'declared-v3'
+            ? []
+            : [
+                declaredValidator(
+                  key as keyof typeof declaredContracts,
+                  closureContracts[key as keyof typeof closureContracts],
+                ),
+              ]),
+        ],
+      }
+    : capital.length || successorCapital.length
+      ? { $or: [...successorCapital, ...capital, strict] }
+      : strict;
 }
 /** Registration only. Ordinary writes, including new document saves, are prohibited. */
 export function createPortfolioModels(
@@ -134,6 +386,64 @@ export function createPortfolioModels(
       );
       schema.index({ tradeId: 1 }, { unique: true, name: 'private_trade_id' });
     }
+    if (key === 'Trade')
+      schema.index(
+        { ownerId: 1, familyId: 1, portfolioId: 1, stockId: 1, _id: 1 },
+        { name: 'private_trade_stock_page' },
+      );
+    if (key === 'Trade')
+      schema.index(
+        { positionId: 1 },
+        {
+          name: 'private_declared_full_sale',
+          unique: true,
+          partialFilterExpression: { side: 'SELL', policyVersion: 'user-declared-bookkeeping-v1' },
+        },
+      );
+    if (key === 'Trade')
+      schema.index(
+        { positionId: 1 },
+        {
+          unique: true,
+          name: 'private_successor_full_sale',
+          partialFilterExpression: { side: 'SELL', policyVersion: 'declared-successor-closure-v1' },
+        },
+      );
+    if (key === 'Trade')
+      schema.index(
+        { positionId: 1 },
+        {
+          unique: true,
+          name: 'private_third_sequence_full_sale',
+          partialFilterExpression: {
+            side: 'SELL',
+            policyVersion: 'declared-third-sequence-closure-v1',
+          },
+        },
+      );
+    if (key === 'Event')
+      schema.index(
+        { positionId: 1 },
+        {
+          name: 'private_declared_closure',
+          unique: true,
+          partialFilterExpression: { operation: 'RECORD_DECLARED_FULL_SALE' },
+        },
+      );
+    if (key === 'TradeAudit')
+      schema.index(
+        { ownerId: 1, familyId: 1, portfolioId: 1, tradeId: 1, _id: 1 },
+        { name: 'private_audit_page' },
+      );
+    if (key === 'Event')
+      schema.index(
+        { portfolioId: 1, positionId: 1, positionRevision: 1 },
+        {
+          name: 'private_purchase_revision',
+          unique: true,
+          partialFilterExpression: { operation: 'RECORD_DECLARED_PURCHASE' },
+        },
+      );
     if (key === 'TradeAudit')
       schema.index(
         { tradeId: 1, toRevision: 1 },
@@ -141,7 +451,50 @@ export function createPortfolioModels(
       );
     if (key === 'CapitalLedger')
       schema.index({ closedPositionId: 1 }, { unique: true, name: 'private_closed_outcome' });
+    if (key === 'Event')
+      schema.index(
+        { positionId: 1 },
+        {
+          unique: true,
+          name: 'private_declared_capital_outcome',
+          partialFilterExpression: { operation: 'APPLY_DECLARED_CAPITAL_OUTCOME' },
+        },
+      );
+    if (key === 'Event')
+      schema.index(
+        { advancementEventId: 1 },
+        {
+          name: 'private_third_sequence_origin',
+          unique: true,
+          partialFilterExpression: {
+            policyVersion: 'declared-third-sequence-purchases-v1',
+            operation: 'RECORD_DECLARED_PURCHASE',
+            positionRevision: 1,
+          },
+        },
+      );
+    if (key === 'Event')
+      schema.index(
+        { advancementEventId: 1 },
+        {
+          name: 'private_successor_origin',
+          unique: true,
+          partialFilterExpression: {
+            policyVersion: 'declared-successor-purchases-v1',
+            operation: 'RECORD_DECLARED_PURCHASE',
+            positionRevision: 1,
+          },
+        },
+      );
     if (key === 'Event') {
+      schema.index(
+        { positionId: 1 },
+        {
+          unique: true,
+          name: 'private_declared_sequence_advance',
+          partialFilterExpression: { operation: 'ADVANCE_DECLARED_SEQUENCE' },
+        },
+      );
       schema.index({ eventId: 1 }, { unique: true, name: 'private_event_id' });
       schema.index({ ownerId: 1, keyHash: 1 }, { unique: true, name: 'private_command_event' });
       schema.index(
@@ -153,6 +506,33 @@ export function createPortfolioModels(
         },
       );
     }
+    if (key === 'Event') {
+      schema.index(
+        { positionId: 1, accountingRevision: 1 },
+        {
+          name: 'private_accounting_revision',
+          unique: true,
+          partialFilterExpression: { operation: 'AMEND_DECLARED_CHARGES' },
+        },
+      );
+      schema.index(
+        { tradeId: 1, chargeRevision: 1 },
+        {
+          name: 'private_charge_revision',
+          unique: true,
+          partialFilterExpression: { operation: 'AMEND_DECLARED_CHARGES' },
+        },
+      );
+      schema.index(
+        { ownerId: 1, familyId: 1, portfolioId: 1, positionId: 1, accountingRevision: 1 },
+        { name: 'private_accounting_history' },
+      );
+    }
+    if (key === 'TradeAudit')
+      schema.index(
+        { ownerId: 1, familyId: 1, portfolioId: 1, positionId: 1, action: 1 },
+        { name: 'private_position_audit' },
+      );
     if (key === 'Receipt')
       schema.index({ ownerId: 1, keyHash: 1 }, { unique: true, name: 'private_command_receipt' });
     if (key === 'Reconciliation') {

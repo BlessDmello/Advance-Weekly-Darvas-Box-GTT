@@ -3,6 +3,17 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { capitalAllocation as capital, positions } from '@darvas/strategy-core';
 import { CAPITAL_EVENT_LIMIT, CAPITAL_PAYLOAD_LIMIT } from '@darvas/contracts';
+it('initializes planning targets without inventing execution or calendar evidence', () => {
+  const result = capital.initializeCapitalTarget('900719925474099301');
+  expect(result).toEqual({
+    phase: 'ALLOCATION_INITIALIZED',
+    initialTargetPaise: '900719925474099301',
+    currentTargetPaise: '900719925474099301',
+  });
+  expect(Object.isFrozen(result)).toBe(true);
+  for (const invalid of ['0', '-1', '1.01', '01', 100])
+    expect(() => capital.initializeCapitalTarget(invalid)).toThrow();
+});
 import {
   emptyCapital,
   initialized,

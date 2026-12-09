@@ -18,10 +18,11 @@ export const capitalPaiseSchema = z
   .string()
   .max(40)
   .regex(/^(?:0|[1-9]\d*)$/);
-const positivePaise = capitalPaiseSchema.refine(
+export const positiveCapitalPaiseSchema = capitalPaiseSchema.refine(
   (v) => v !== '0',
   'Initial allocation must be positive.',
 );
+const positivePaise = positiveCapitalPaiseSchema;
 export const capitalChargeAmountSchema = exactDecimalTextSchema.refine(
   (v) => !v.startsWith('-'),
   'Charges must be nonnegative.',

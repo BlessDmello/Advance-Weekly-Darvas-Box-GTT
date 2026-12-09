@@ -35,10 +35,11 @@ it('closes its owned connection and reports counts without creating records', as
   vi.mocked(database.connectDatabase).mockResolvedValue(connection);
   vi.mocked(database.preparePortfolioStorage).mockResolvedValue({
     apply: false,
-    schemaVersion: 'private-portfolio-foundation-v1',
+    schemaVersion: 'private-portfolio-declared-third-sequence-accounting-v15',
     ready: false,
     missing: ['portfolios'],
     conflicts: [],
+    upgrades: [],
   });
   const log = vi.spyOn(console, 'info').mockImplementation(() => {});
   try {

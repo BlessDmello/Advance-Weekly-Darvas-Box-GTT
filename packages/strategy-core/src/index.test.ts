@@ -8,8 +8,22 @@ it('resolves implemented indicators and readiness prerequisites while keeping un
     'capitalAllocation',
     'car',
     'darvas',
+    'declaredAccounting',
+    'declaredCapital',
+    'declaredClosures',
+    'declaredPurchases',
+    'declaredSequences',
+    'declaredSuccessorAccounting',
+    'declaredSuccessorCapital',
+    'declaredSuccessorClosures',
+    'declaredSuccessorPurchases',
+    'declaredSuccessorSequences',
+    'declaredThirdSequenceAccounting',
+    'declaredThirdSequenceClosures',
+    'declaredThirdSequencePurchases',
     'dma',
     'eligibility',
+    'portfolioArithmetic',
     'positions',
     'readiness',
     'replay',
@@ -32,6 +46,12 @@ it('resolves implemented indicators and readiness prerequisites while keeping un
   expect(typeof strategy.darvas.reduceTriggerState).toBe('function');
   expect(typeof strategy.positions.createPositionState).toBe('function');
   expect(typeof strategy.positions.reducePositionState).toBe('function');
+  expect(typeof strategy.portfolioArithmetic.purchaseArithmetic).toBe('function');
+  expect(typeof strategy.declaredSequences.advanceSequence).toBe('function');
+  expect(typeof strategy.declaredCapital.calculateOutcome).toBe('function');
+  expect(typeof strategy.declaredThirdSequenceAccounting.foldAccounting).toBe('function');
+  expect(typeof strategy.portfolioArithmetic.closedSequenceArithmetic).toBe('function');
+  expect(typeof strategy.portfolioArithmetic.serializePortfolioAmount).toBe('function');
   expect(strategy.capitalAllocation.status).toBe('implemented');
   expect(strategy.replay.status).toBe('synthetic-diagnostics-only');
   expect(typeof strategy.replay.runReplay).toBe('function');

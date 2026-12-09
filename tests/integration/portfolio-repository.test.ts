@@ -500,14 +500,10 @@ it('stores no session hash in private audit or receipts and returns immutable pl
   );
   expect(JSON.stringify({ events, receipts, result })).not.toContain(f.actors[0]!.tokenHash);
 });
-it('leaves all portfolio/trade/charge/trigger HTTP routes unmounted', async () => {
+it('keeps financial routes unavailable and metadata access authenticated', async () => {
   const app = createApp(parseEnvironment({ NODE_ENV: 'test', LOG_LEVEL: 'silent' }));
-  for (const path of [
-    '/api/v1/portfolios',
-    '/api/v1/trades/buys',
-    '/api/v1/trades/sells',
-    '/api/v1/portfolios/example/triggers/seed',
-  ])
-    expect((await request(app).post(path).send({})).status).toBe(404);
+  for (const path of ['/api/v1/trades/sells'])
+    expect((await request(app).post(path).send({})).status).toBe(401);
+  expect((await request(app).post('/api/v1/portfolios').send({})).status).toBe(401);
   expect((await request(app).get('/api/v1/health')).status).toBe(200);
 });

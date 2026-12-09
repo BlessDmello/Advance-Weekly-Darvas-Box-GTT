@@ -8,6 +8,7 @@ import {
 } from '@darvas/database';
 import { startAuthFixture } from '../support/mongo.js';
 import { scopedPrivateRecords } from '../support/portfolio-fixtures.js';
+import { portfolioValidator } from '../../packages/database/src/portfolio-models.js';
 import { privateIds, privateUuid } from '../../packages/contracts/tests/portfolio-fixtures.js';
 
 let f: Awaited<ReturnType<typeof startAuthFixture>>;
@@ -261,3 +262,32 @@ it.each([
     'UNINTENDED_DATABASE',
   );
 });
+
+it.each([true, 'planning-v2'] as const)(
+  'requires explicit recognized %s-to-v3 preparation with unchanged records',
+  async (profile) => {
+    f.assertOwned();
+    await insert('Trade');
+    const before = await models.Trade.collection.find({}).toArray();
+    const keys = ['Position', 'Trade', 'TradeAudit', 'Event', 'Receipt'] as const;
+    for (const key of keys)
+      await f.connection.db!.command({
+        collMod: models[key].collection.collectionName,
+        validator: portfolioValidator(key, profile),
+      });
+    try {
+      const dry = await preparePortfolioStorage(f.connection);
+      expect(dry.apply).toBe(false);
+      expect(dry.upgrades).toHaveLength(5);
+      await expect(verifyPortfolioStorage(f.connection)).rejects.toThrow(
+        'PORTFOLIO_STORAGE_UNAVAILABLE',
+      );
+      expect((await inspectPortfolioStorage(f.connection)).upgrades).toHaveLength(5);
+      await preparePortfolioStorage(f.connection, true);
+      expect((await inspectPortfolioStorage(f.connection)).ready).toBe(true);
+      expect(await models.Trade.collection.find({}).toArray()).toEqual(before);
+    } finally {
+      await preparePortfolioStorage(f.connection, true);
+    }
+  },
+);

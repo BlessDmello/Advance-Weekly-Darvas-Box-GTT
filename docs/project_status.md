@@ -1,13 +1,2296 @@
 # Advanced Darvas Box — Project Status
 
-- **Last updated:** 1 December 2026 (Asia/Kolkata)
-- **Current milestone:** Phase 11B private portfolio storage foundation complete, locally verified and delivered to `origin/dev` with the approved Phase 10D/10E-2/10F-2 bundle in `706c02e`. Phase 11C requires separate approval; financial HTTP routes, posting, user-declared recording policy, reconciliation execution and UI remain deferred. Production screening is disabled
-- **Overall state:** Frontend foundation complete; business features and deployment pending
+- **Last updated:** 9 December 2026 (Asia/Kolkata)
+- **Current milestone:** Sequence-3 declared charge accounting implementation present under ADR 0032/v15; closeout BLOCKED by two full-suite capacity TRANSACTION_BUDGET failures. Await owner design review; no real storage activation.
+- **Overall state:** Frontend and owner-private declared portfolio APIs implemented; real screening, remaining financial workflows and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
 approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md).
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
+
+## GitHub checkpoint delivery - 9 December 2026
+
+The owner explicitly authorized committing and pushing all pending work to dev.
+This checkpoint includes the earlier private portfolio milestones through ADR 0032/v15.
+Delivery is being prepared; remote success is not yet confirmed in this entry.
+The third charge-accounting closeout remains BLOCKED by the recorded full-suite
+capacity failures. No new application tests were run for this Git-only delivery.
+Read-only preparation verified dev matched origin/dev, diff whitespace, ignored local
+credentials/generated artifacts, preserved approved specifications/strict baselines,
+and zero credential-pattern matches across 207 pending source/documentation files.
+No capacity workaround, real database operation, email or deployment is included.
+
+## Sequence-3 declared charge accounting - 9 December 2026
+
+**Implementation present; closeout BLOCKED on capacity verification/design review.**
+The owner-approved stop condition was reached during the complete Vitest run. No
+production optimization, timeout increase, evidence reduction or capacity workaround
+was made. Do not mark this milestone complete or proceed to third capital application.
+No Atlas, real database preparation, real records/email, commit, push or deployment.
+
+### Implemented scope
+
+ADR 0032 introduces declared-third-sequence-charge-accounting-v1 and explicit
+dry-run-first private-portfolio-declared-third-sequence-accounting-v15. Existing
+charges-only PATCH and both private current/history accounting GETs gain additive
+third-policy responses; requests, pagination and cursor formats are unchanged.
+Exact net uses only third executions and actual third fees. Any INCOMPLETE execution
+withdraws both fee totals, net and classification. All-FINAL revision zero is read-only.
+Reasoned reaffirmations consume one slot under a fresh UUID; same UUID/intent replays
+its original response without writes. Declarations remain USER_DECLARED, UNVERIFIED,
+UNASSESSED, non-actionable and screeningReady false. No rounding/capital arithmetic.
+
+Retained historical identity supports fees after current reference changes/inactivation;
+new executions and supported capital retain ACTIVE approved-reference gates. Both full
+predecessors/advancements, third immutable closure and all third audits/events/receipts
+are reconstructed in one owned snapshot. Original closure controls stay distinct from
+current fee controls. Executions, at-closure snapshots, position/target revisions,
+allocation values, accepted triggers, historical assessments and responses are retained.
+
+Live Session/User/Family, owner/family/parent, Origin/CSRF, no-store, input/rate limits,
+strong If-Match, six revisions and trade/charge/accounting fences remain. Atomic fee
+posting advances only required parent/stock counters and appends evidence. Existing
+rollback, concurrent command and durable unknown-commit recovery paths are reused.
+Explicit third capital denial does not depend on missing/incomplete accounting;
+fourth advancement remains unsupported. No UI, new route, dependency or spec change.
+
+v15 adds only concrete TradeAudit/Event/Receipt variants. Offline comparison matched
+all ten original v14 validators and all ten unchanged index sets. Explicit preparation
+is dry-run-first, recognizes exact legacy/v14 metadata, is idempotent and refuses drift
+without record rewriting. Only disposable fixtures applied it; ordinary requests,
+startup and reads perform no DDL. Real activation is separately unapproved.
+
+### Newly executed checks and limitations
+
+| Check                                                | Actual outcome                                                                                                                                                                                                                                    |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Initial contracts/pure wrapper                       | 27 passed across two files                                                                                                                                                                                                                        |
+| Corrected focused repository/API/closure regressions | 118 passed across three files; 615.30s command                                                                                                                                                                                                    |
+| Complete standalone capacity                         | 57 passed, zero failed/skipped; 243.38s command                                                                                                                                                                                                   |
+| Complete verbose/JSON capacity                       | 57 passed, zero failed/skipped; 265.41s command, measurements retained                                                                                                                                                                            |
+| Complete TypeScript after type-only lint correction  | Passed; 170.84s; before the later browser-only fixture review                                                                                                                                                                                     |
+| Complete ESLint after correction                     | Passed, zero warnings; 37.69s; before the later browser-only fixture review                                                                                                                                                                       |
+| Full Vitest attempt                                  | STOPPED for required capacity review. Capacity file: 55 passed, 2 failed. Before termination, 58 passing and 2 failing case lines were observed, including three subsequent cases. No final aggregate/skip count or completed JSON report exists. |
+| Production build                                     | NOT RUN in this task; stopped before this gate                                                                                                                                                                                                    |
+| Complete compiled Playwright                         | NOT RUN; new scenarios remain unexecuted                                                                                                                                                                                                          |
+| Post-browser-review TypeScript/ESLint                | NOT RERUN after required capacity stop                                                                                                                                                                                                            |
+| Final formatting/diff/credentials/preservation       | Passed configured whole-repository formatting (38.62s), final diff checks, zero credential-pattern matches across 207 pending files, protected-baseline/source and Git preservation checks; final documentation edits checked separately          |
+
+Historical 8 December 3,291 Vitest/102 Playwright/41 capacity results below remain dated
+prior-milestone evidence. They are not newly executed Phase 0032 checks. All new runtime
+verification used artificial fixtures and disposable loopback replica sets, mocked mail,
+and unchanged 256+1/1,024/4,194,304/input/transaction/commit/case/hook limits.
+
+### Capacity failure evidence
+
+The full-suite capacity file finished all 57 cases before the stop was observed. The
+test-only transaction diagnostic delegates unchanged and captured the underlying
+budget errors before repository sanitization. No production instrumentation/optimization.
+
+| Failed operation                                                      | Transaction elapsed | Repository boundary |                                           Case elapsed | Public error                  |
+| --------------------------------------------------------------------- | ------------------: | ------------------: | -----------------------------------------------------: | ----------------------------- |
+| Original sequence-2 sale receipt replay after third closure           |            10,671ms |            10,866ms | 17,630ms (preceding purchase replay passed in 6,740ms) | PORTFOLIO_STORAGE_UNAVAILABLE |
+| Third historical accounting audit read at all-three maximum histories |            12,956ms |            13,663ms |                                               13,676ms | PORTFOLIO_STORAGE_UNAVAILABLE |
+
+Both underlying errors were TRANSACTION_BUDGET against the existing ten-second
+cooperative limit. Retained state after the capacity file: 771 executions, 3,072 fee
+amendments and two predecessor outcomes. The 1,025th reaffirmation rejection, oversized
+replay admission, original UUID recovery and other capacity cases passed. Read/replay
+failures denied responses; counts showed no duplicate financial records/outcomes.
+
+Two standalone full-capacity runs passed, but the full-regression execution failed.
+Initial fixture construction took 119,294ms in the failing run versus 51,223ms in the
+timed passing run. This is timing variation evidence, not a proven CPU/OS/root-cause
+diagnosis. Complete synthetic acceptance is therefore not established. Preserve all
+history and limits; require owner-reviewed profiling/design before production changes.
+
+Setup and individual timings from the passing verbose run are separate from the
+failing full-suite measurements. The initial total includes setup-contained commands;
+do not add them again. Full safe operation records remain in ignored task artifacts.
+
+| Fixture segment               | Passing run ms | Failing full-suite run ms |
+| ----------------------------- | -------------: | ------------------------: |
+| databaseAndReferenceStartupMs |          4,075 |                     4,514 |
+| planningSetupMs               |            523 |                       631 |
+| sequence1PurchaseSeedingMs    |          6,394 |                     7,470 |
+| sequence1ChargeSeedingMs      |          9,174 |                    28,783 |
+| sequence2PurchaseSeedingMs    |          5,477 |                    13,507 |
+| sequence2ChargeSeedingMs      |          7,978 |                    18,052 |
+| initialFixtureTotalMs         |         51,223 |                   119,294 |
+| sequence3PurchaseSeedingMs    |          5,494 |                     6,657 |
+| sequence3ChargeSeedingMs      |          6,375 |                    14,384 |
+
+| Passing-run named operation     | Milliseconds |
+| ------------------------------- | -----------: |
+| firstPurchaseMs                 |        2,685 |
+| purchase256Ms                   |        2,991 |
+| firstReceiptMs                  |        2,862 |
+| lastReceiptMs                   |        2,909 |
+| positionsMs                     |        2,784 |
+| tradeReadMs                     |        2,924 |
+| auditReadMs                     |        2,799 |
+| firstAccountingMs               |        2,967 |
+| secondOutcomeReadMs             |        2,714 |
+| secondOutcomeReceiptMs          |        2,851 |
+| firstAdvanceReceiptMs           |        3,323 |
+| secondAdvanceReceiptMs          |        3,302 |
+| thirdFullSaleMs                 |        3,158 |
+| thirdSaleReceiptMs              |        2,964 |
+| thirdFirstReceiptAfterClosureMs |        2,920 |
+| thirdLastReceiptAfterClosureMs  |        2,956 |
+| firstAdvanceAfterClosureMs      |        3,040 |
+| secondAdvanceAfterClosureMs     |        2,595 |
+| closedPositionsMs               |        2,863 |
+| closedSaleReadMs                |        6,083 |
+| closedSaleAuditMs               |        3,517 |
+| firstBuyAfterClosureMs          |          212 |
+| firstSaleAfterClosureMs         |          209 |
+| firstFeeAfterClosureMs          |          128 |
+| firstCapitalAfterClosureMs      |          139 |
+| secondBuyAfterClosureMs         |        2,437 |
+| secondSaleAfterClosureMs        |        2,772 |
+| secondFeeAfterClosureMs         |        2,834 |
+| secondCapitalAfterClosureMs     |        3,010 |
+| thirdFee1024Ms                  |        3,987 |
+| thirdFeeReceiptMs               |        3,895 |
+| threeAccountingPositionsMs      |        3,256 |
+| thirdAccountingMs               |        3,022 |
+| thirdAccountingHistoryMs        |        2,985 |
+| thirdCurrentFeeTradeMs          |        4,145 |
+| thirdClosureAfterFeesMs         |        3,507 |
+| thirdFirstAfterFeesMs           |        3,584 |
+| thirdLastAfterFeesMs            |        5,134 |
+| firstAdvancementAfterFeesMs     |        4,890 |
+| secondAdvancementAfterFeesMs    |        3,848 |
+| firstFeeAfterThirdFeesMs        |          224 |
+| secondFeeAfterThirdFeesMs       |        5,632 |
+| firstCapitalAfterThirdFeesMs    |          168 |
+| secondCapitalAfterThirdFeesMs   |        5,612 |
+
+Expected rejections measured separately in that passing run:
+
+- enforces the third 256 purchase bound without pruning either predecessor: 2,911ms, HISTORY_CAPACITY_EXCEEDED.
+- rejects reaffirmation 1025 without mutations and retains exact full-capacity fee replay: 3,466ms, HISTORY_CAPACITY_EXCEEDED.
+
+### Earlier attempts and test-only corrections
+
+- First focused run: 61 passed/two failed. Corrected an inherited predecessor expected
+  amount (12 versus the second predecessor's 31.8) and an orphan-audit fixture colliding
+  with the unchanged native revision index. Expanded focused rerun passed 118/118.
+- Expanded tools checking found one unknown-value access in a capacity test. Replaced
+  it with typed charge-event parsing; later tools check passed (18.66s).
+- One capacity attempt was interrupted before a completed result to split grouped
+  independent reads/receipts into individual cases under the original 30-second case
+  budget. All assertions and data remain. It is not counted as passed.
+- A completed default-reporter capacity run passed 57/57 but suppressed measurements.
+  Complete verbose/JSON rerun passed 57/57 and retained them; neither overrides the
+  later full-suite failure.
+- The first final regression sequence passed TypeScript (237.92s) but lint rejected an
+  inline import() type in the test-only diagnostics. A type-only import corrected it;
+  the restarted final static checks passed. No runtime behavior changed.
+- Before first browser execution, review corrected the new fixture's independent
+  arithmetic (318 proceeds minus 300 cost) and separated capital denial into another
+  scenario so all assertions fit the existing 30/minute and 60-second limits. No
+  application/rate-limit change. These new compiled scenarios have NOT run.
+- The only modifications after the capacity failure are status/guidance and safe
+  closeout checks. No application fix, optimization or renewed capacity attempt.
+
+### Exact files and preservation
+
+Relative to the saved task baseline: 10 new and 23 modified existing project files.
+Existing 28 tracked modifications and 169 untracked files are preserved. Generated
+next-env type-path changes are restored only after matching the exact expected generator
+delta to the saved task baseline. No original financial or approved specification file
+is discarded. Final preservation/security evidence is recorded after the checks below.
+
+New:
+
+- `docs/adr/0032-declared-third-sequence-charge-accounting.md`
+- `packages/contracts/src/declared-third-sequence-accounting.test.ts`
+- `packages/contracts/src/declared-third-sequence-accounting.ts`
+- `packages/database/src/portfolio-third-sequence-accounting.ts`
+- `packages/strategy-core/src/declared-third-sequence-accounting/index.test.ts`
+- `packages/strategy-core/src/declared-third-sequence-accounting/index.ts`
+- `tests/e2e/third-sequence-accounting.spec.ts`
+- `tests/integration/declared-third-sequence-accounting.test.ts`
+- `tests/integration/third-sequence-accounting-api.test.ts`
+- `tests/support/declared-third-sequence-accounting-fixtures.ts`
+
+Modified:
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/accounting.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-accounting-api.test.ts`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-accounting.ts`
+- `packages/database/src/portfolio-capital.ts`
+- `packages/database/src/portfolio-charge-history.ts`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/database/src/portfolio-third-sequence-proof.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/integration/declared-successor-capital-capacity.test.ts`
+- `tests/integration/declared-third-sequence-closures.test.ts`
+
+### Final read-only closeout evidence
+
+Branch dev and HEAD e9dcc030e8f18d397416dbae989386e88214fcd2 are unchanged; staging
+remains empty. Before: 28 modified tracked files and 169 untracked files. After:
+28 modified tracked files and 179 untracked files. Relative to the task baseline,
+560 of 583 existing files remain byte-identical; the other 23 are the approved task
+modifications, with ten new files. No baseline files were deleted. All four approved
+specifications and the nine checked strict/arithmetic baselines are unchanged.
+All 492 final TypeScript source fingerprints match the final test-fixture review
+snapshot. The browser-only fixture correction is explicitly unexecuted above; these
+hash checks are preservation evidence, not a substitute for unrun checks.
+
+Credential-pattern scan covered 207 pending files with zero matches. Backend .env
+is ignored and untracked; no credentials or connection values were read or printed.
+The inspected Next-generated path-only change was restored to the exact task-baseline
+bytes. Only this task's verification processes were stopped; no unrelated process
+was targeted. After process checks and resolved-path/reparse validation, the owned
+DarvasThirdAccounting-20261209 temporary directory was removed. Ignored safe logs,
+baseline archive and both capacity timing reports remain for design review.
+No real preparation, Atlas access, emails, commit, push or deployment.
+
+### Required next decision
+
+Approve a separate capacity investigation/design review before further implementation
+or renewed complete verification. Review full-history read/replay work and runtime
+variation while retaining evidence, isolation, exact responses and existing budgets.
+No optimization, pruning, cache expansion or timeout increase is approved or performed.
+Only after verified closeout should third-capital discovery resume. Third capital,
+fourth advancement, reconciliation, UI, real storage and production screening stay deferred.
+
+## Sequence-3 declared full-sale closure - 8 December 2026
+
+Owner-approved implementation is complete under ADR 0031:
+declared-third-sequence-closure-v1 and explicit dry-run-first
+private-portfolio-declared-third-sequence-closure-v14. All required complete
+verification gates passed; this milestone is closed locally. It is not a
+production-readiness or real-storage-activation claim.
+No real preparation, Atlas access, real records/email, commit, push or deployment.
+
+### Implemented behavior and boundaries
+
+The existing POST /api/v1/trades/sells request and headers are unchanged. A matched
+additive 201 response and existing private trade/audit/position reads now support
+third full closure. A separate pure wrapper uses the unchanged exact full-sale
+validator: entire open quantity, at/above the unrounded current rational 6% target,
+fresh compatible units, exact identity/revisions and strictly ordered timestamps.
+Declarations remain USER_DECLARED / UNVERIFIED / UNASSESSED, screeningReady false
+and actionable false. No broker/target-touch/calendar evidence is manufactured.
+
+One owned snapshot validates complete first/second histories and advancements,
+third origin/purchases, OPEN/CLOSED projection, sale, creation audit, closure event
+and receipt. Missing, duplicate, orphaned or contradictory closure evidence fails
+closed. Current ACTIVE approved identity matching the retained fingerprint gates new
+executions; authorized original receipts preserve historical identity and responses.
+Parent/stock/position CAS and existing unique execution/command/closure indexes
+protect concurrent commands. Unknown commits use authorized durable recovery.
+
+Closure retains purchase notional/average/target, origin, target revision, allocation
+targets, sequence 3/current pointer and accepted trigger. It advances position and
+stock controls/parent mutation once. No third capital outcome is created. Initial
+charge-completeness metadata reports CLOSED_AWAITING_CHARGES or READY_TO_FINALIZE,
+capitalApplied false and netGainAvailability NOT_CALCULATED, including all-FINAL
+charges. Third charge amendments, dedicated net accounting, capital, advancement
+to 4, reconciliation, UI and production screening remain unsupported.
+
+v14 adds concrete closed/sale/creation-audit/event/receipt variants and the unique
+private_third_sequence_full_sale index. All legacy variants/indexes remain. An
+offline comparison matched all ten original pre-task v13 validators exactly.
+Explicit preparation recognizes v13, defaults to dry-run, is idempotent and rejects
+unrecognized drift without record rewriting. No request/startup/read DDL is added.
+
+### Exact verification results
+
+All verification uses explicitly artificial fixtures and owned disposable loopback
+replica sets. Application assertions, capacity, input/history/BSON, transaction,
+commit, case and hook limits were not weakened or increased.
+
+| Check                                     | Actual result                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Full workspace TypeScript                 | Passed; 139.41s                                                                                                                                                                                                                                                                                                            |
+| Final tools/test TypeScript               | Passed; 27.44s                                                                                                                                                                                                                                                                                                             |
+| Full ESLint                               | Passed, zero warnings; 30.42s                                                                                                                                                                                                                                                                                              |
+| New contracts and pure closure wrapper    | 27 passed across two files                                                                                                                                                                                                                                                                                                 |
+| Complete standalone maximum-capacity file | 41 passed, zero failed/skipped; 324.05s command                                                                                                                                                                                                                                                                            |
+| Full Vitest final rerun                   | 3,291 passed across 164 files; zero failed/skipped/todo; 2267.41s command                                                                                                                                                                                                                                                  |
+| Production build                          | Passed; 130.64s                                                                                                                                                                                                                                                                                                            |
+| Complete compiled Playwright              | 102 passed, 51 desktop + 51 mobile; zero failed/skipped/flaky, retries disabled; 961.97s command, 890.36s browser duration                                                                                                                                                                                                 |
+| Formatting/diff/credentials/preservation  | Passed: configured whole-repository formatting 16.02s; dedicated ADR check 0.31s; zero diff whitespace errors/credential-pattern matches across 197 pending files; 483 frozen TypeScript fingerprints unchanged; all four specifications and strict boundaries unchanged; final documentation-only edit checked separately |
+
+The final complete Vitest run includes all 41 capacity cases, 46 new closure
+repository cases, 12 new HTTP cases and existing strategy/authentication/invitation/
+market/private-portfolio regressions. Browser verification includes the new third
+closure and original receipt replay on both projects, existing theme/keyboard/
+responsive checks, private-owner denial and logout.
+
+### Maximum-capacity measurements
+
+The complete standalone run retained 256 buys + one sale per closed position,
+1,024 amendments on each predecessor, independent 4,194,304-code-unit limits,
+771 executions and two predecessor outcomes. No pruning, history truncation,
+cross-request proof cache, deadline increase or production optimization was used.
+These are observed local synthetic timings, not production latency guarantees.
+
+Fixture setup is reported separately from real repository operations. The inclusive
+initial fixture total contains setup-contained operations; do not add them again.
+
+| Fixture construction          | Milliseconds |
+| ----------------------------- | -----------: |
+| databaseAndReferenceStartupMs |        6,353 |
+| planningSetupMs               |          726 |
+| sequence1PurchaseSeedingMs    |       11,762 |
+| sequence1ChargeSeedingMs      |       15,485 |
+| sequence2PurchaseSeedingMs    |       10,695 |
+| sequence2ChargeSeedingMs      |       13,044 |
+| initialFixtureTotalMs         |       89,837 |
+| sequence3PurchaseSeedingMs    |        9,484 |
+
+| Named operation timer           | Milliseconds |
+| ------------------------------- | -----------: |
+| firstPurchaseMs                 |        4,393 |
+| purchase256Ms                   |        4,655 |
+| firstReceiptMs                  |        6,219 |
+| lastReceiptMs                   |        5,167 |
+| positionsMs                     |        4,331 |
+| tradeReadMs                     |        4,646 |
+| auditReadMs                     |        4,438 |
+| firstAccountingMs               |        4,341 |
+| secondOutcomeReadMs             |        4,635 |
+| secondOutcomeReceiptMs          |        4,374 |
+| firstAdvanceReceiptMs           |        4,323 |
+| secondAdvanceReceiptMs          |        4,324 |
+| thirdFullSaleMs                 |        4,625 |
+| thirdSaleReceiptMs              |        4,516 |
+| thirdFirstReceiptAfterClosureMs |        4,429 |
+| thirdLastReceiptAfterClosureMs  |        4,775 |
+| firstAdvanceAfterClosureMs      |        4,941 |
+| secondAdvanceAfterClosureMs     |        4,528 |
+| closedPositionsMs               |        4,627 |
+| closedSaleReadMs                |        4,654 |
+| closedSaleAuditMs               |        4,439 |
+| firstBuyAfterClosureMs          |          264 |
+| firstSaleAfterClosureMs         |          261 |
+| firstFeeAfterClosureMs          |          258 |
+| firstCapitalAfterClosureMs      |          296 |
+| secondBuyAfterClosureMs         |        4,444 |
+| secondSaleAfterClosureMs        |        4,438 |
+| secondFeeAfterClosureMs         |        4,932 |
+| secondCapitalAfterClosureMs     |        4,440 |
+
+The 257th-third-purchase rejection is separate: 4,355ms
+outer timer, 4,354ms repository boundary,
+HISTORY_CAPACITY_EXCEEDED. It ran before closure without extra execution/outcome.
+Every repository call, setup segment and expected denial is retained separately in
+the local ignored timing artifact. The full-suite capacity reruns also passed;
+their timings are distinct and are not merged with this standalone run.
+
+### Earlier failed attempts, retained transparently
+
+- Initial TypeScript attempts found test-only typing errors, subsequently corrected.
+  Initial lint found one type-only import issue in the fixture, corrected without
+  changing behavior. The complete successful results above are later checks.
+- First combined new repository/API run: 47 passed, four failed. New negative HTTP
+  tests omitted the existing CSRF cookie and therefore stopped at 403 before the
+  intended validation. Corrected the test client, preserved expected assertions and
+  application guards; the complete HTTP rerun passed 12/12.
+- First complete Vitest run: 3,290 assertions passed, zero assertion failures/skips;
+  163 files passed and one suite failed to load out of 164. Windows EBUSY prevented
+  opening dom-accessibility-api's is-inaccessible.mjs in node_modules (4,917.48s
+  command). This was a failed gate. The file became readable and the unchanged
+  theme suite passed 1/1 (42.34s), followed by the complete successful rerun above.
+  No dependency/application/test-budget change was used to work around the lock.
+- The earlier 7 December results below remain dated prior-milestone evidence.
+
+### Exact file list and preservation
+
+Relative to this task's saved baseline: 10 new files and 25 modified
+existing files (35 total). All unrelated existing work is preserved.
+
+New:
+
+- `docs/adr/0031-declared-third-sequence-closure.md`
+- `packages/contracts/src/declared-third-sequence-closures.test.ts`
+- `packages/contracts/src/declared-third-sequence-closures.ts`
+- `packages/contracts/tests/declared-third-sequence-closure-fixtures.ts`
+- `packages/database/src/portfolio-third-sequence-closures.ts`
+- `packages/strategy-core/src/declared-third-sequence-closures/index.test.ts`
+- `packages/strategy-core/src/declared-third-sequence-closures/index.ts`
+- `tests/e2e/third-sequence-closures.spec.ts`
+- `tests/integration/declared-third-sequence-closures.test.ts`
+- `tests/integration/third-sequence-closure-api.test.ts`
+
+Modified:
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/purchases.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/contracts/src/trade-api.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-closures.ts`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-sequences.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/database/src/portfolio-successor-proof.ts`
+- `packages/database/src/portfolio-third-sequence-proof.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/integration/declared-successor-capital-capacity.test.ts`
+- `tests/integration/declared-third-sequence-purchases.test.ts`
+- `tests/integration/third-sequence-purchase-api.test.ts`
+- `tests/support/declared-third-sequence-fixtures.ts`
+
+One additional existing implementation file beyond discovery's primary list,
+packages/database/src/portfolio-sequences.ts, was explained before editing:
+first-sequence historical reads traverse that control validator to sequence 3.
+Its closed-phase admission still requires full successor and third proof. No
+scope expansion, new endpoint or financial policy was introduced. Existing route
+code already uses the shared request/response schemas and needed no rewrite.
+
+The four approved specifications, strict verified-sale/arithmetic boundaries,
+dependencies, public/private page visuals and unrelated source remain unchanged.
+Generated Next type-reference output is restored to task-baseline bytes at closeout.
+Git remains on dev at the original HEAD, with no staged changes. Backend .env
+remains ignored and untracked; credentials and original provider files are excluded.
+
+Only the verified task-owned disposable directory was removed after all test processes finished. No unrelated process or user file was stopped or removed. Ignored local verification artifacts retain the detailed results.
+
+### Remaining limitations and next milestone
+
+No real v14 preparation or production database verification has occurred. Real
+deployment, independently approved NSE provenance/calendar/EOD evidence, production
+screening and broker verification remain outside this milestone. Declared accounting
+does not certify actual brokerage execution or market-data readiness.
+
+Recommended next step: separately approved read-only discovery for sequence-3 charge
+finalization and versioned net accounting. Do not enable third fees, capital,
+advancement to 4, reconciliation or portfolio UI as part of this closeout.
+
+## Sequence-3 verification-first closeout - 7 December 2026
+
+The owner authorized test/reporting changes and complete verification only.
+Production source, contracts, configuration, storage policies, history limits and
+transaction/test deadlines are byte-for-byte unchanged from the start of this task.
+All required complete verification gates passed. The declared third-purchase and
+private-read milestone is closed locally; this is not a production-readiness claim.
+
+The capacity test now retains both original advancement UUIDs, requests and results.
+Separate cases replay both responses exactly after the third position reaches 256
+purchases, and assert that no extra event, receipt or outcome records are created.
+The stateful file runs in full; third-history filling uses the existing scoped hook
+budget. Both closed predecessors retain 256 buys plus one sale and 1,024 amendments
+each, with independent 4,194,304-code-unit replay bounds. The final fixture retains
+770 executions, two outcomes and all three complete histories without pruning.
+
+### Complete verification results
+
+All results below were actually run on 7 December 2026 (Asia/Kolkata), using
+synthetic fixtures and owned disposable loopback MongoDB replica sets. No Atlas,
+real email, real storage preparation, commit, push or deployment was performed.
+
+| Gate                               | Actual result                                                                                                                                                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript                         | Passed, exit 0; 122.41s                                                                                                                                                                                                                           |
+| ESLint                             | Passed, zero warnings, exit 0; 93.19s                                                                                                                                                                                                             |
+| Complete unprofiled capacity suite | 33 passed, zero failed/skipped; 171.33s command                                                                                                                                                                                                   |
+| Full Vitest                        | 3,198 passed across 160 files; zero failed/skipped/todo; 2,234.30s command, 2,176.82s Vitest duration                                                                                                                                             |
+| Capacity inside full Vitest        | All 33 passed together with the complete suite                                                                                                                                                                                                    |
+| Production build                   | Passed, exit 0; 59.48s                                                                                                                                                                                                                            |
+| Complete compiled Playwright       | 100 passed (50 desktop, 50 mobile); zero failed/skipped/flaky, retries disabled; 546.14s command, 513.02s browser run                                                                                                                             |
+| Formatting                         | Whole-repository check passed, exit 0, 15.02s; explicitly edited ADR check passed, exit 0, 0.25s; final status-only update checked separately                                                                                                     |
+| Diff, credentials and preservation | Passed; zero diff whitespace errors or credential-pattern matches across 187 pending files; 568 of 573 baseline files unchanged, exactly five test/docs paths updated; all 475 TypeScript source fingerprints unchanged since full Vitest started |
+
+The browser run includes the new full third-purchase workflow on both projects,
+owner-private historical reads and exact original receipts. Existing authentication,
+invitations, role/ownership isolation, import workflows, themes, keyboard and responsive
+checks remain covered. This task adds no UI or production financial behavior.
+
+### Separately measured capacity evidence
+
+These measurements come from the complete unprofiled 33-case run, without a debugger.
+They are observed local synthetic timings, not production latency guarantees. Native
+fixture filling is separate from real repository commands. The initial setup total
+includes setup-contained operations below: do not add them again to that total.
+
+| Fixture construction                                        | Milliseconds |
+| ----------------------------------------------------------- | -----------: |
+| Disposable database and synthetic reference startup         |        4,048 |
+| Portfolio and allocation planning                           |          550 |
+| Native first purchase-history filling                       |        7,255 |
+| Native first charge-history filling                         |        9,112 |
+| Native second purchase-history filling                      |        6,025 |
+| Native second charge-history filling                        |        7,643 |
+| Initial fixture total (inclusive)                           |       51,870 |
+| Native third purchase-history filling (255 additional buys) |        5,171 |
+
+<details>
+<summary>Every measured repository call, separate from fixture construction</summary>
+
+Repeated method names below are distinct calls identified by their case. Expected
+business denials are successful test assertions, not failed tests. Milliseconds are
+measured at the repository boundary; named outer timers can include about 1ms extra.
+
+| Phase        | Case                                                                                                   | Repository method    | Milliseconds | Outcome                   |
+| ------------ | ------------------------------------------------------------------------------------------------------ | -------------------- | -----------: | ------------------------- |
+| SETUP        | initial fixture setup                                                                                  | createPortfolio      |          228 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | initializeAllocation |          320 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | recordPurchase       |          476 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | recordSale           |          676 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | amendCharges         |        1,762 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | applyCapitalOutcome  |        1,540 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | advanceSequence      |        2,019 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | recordPurchase       |        1,250 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | recordPurchase       |        2,217 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | recordSale           |        1,740 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | amendCharges         |        2,771 | FULFILLED                 |
+| SETUP        | initial fixture setup                                                                                  | applyCapitalOutcome  |        2,777 | FULFILLED                 |
+| VERIFICATION | reads both maximum-history closed positions in one owned snapshot                                      | positions            |        2,561 | FULFILLED                 |
+| VERIFICATION | replays the original first successor purchase after maximum closure                                    | recordPurchase       |        2,300 | FULFILLED                 |
+| VERIFICATION | replays the original last successor purchase after maximum closure                                     | recordPurchase       |        2,533 | FULFILLED                 |
+| VERIFICATION | replays the original maximum successor sale exactly                                                    | recordSale           |        2,191 | FULFILLED                 |
+| VERIFICATION | retains predecessor applied accounting without mixing successor proceeds                               | accounting           |        2,504 | FULFILLED                 |
+| VERIFICATION | rejects a second successor sale without creating an execution or outcome                               | recordSale           |          123 | POSITION_CLOSED           |
+| VERIFICATION | retains both 257 execution and 1024 amendment histories independently                                  | accounting           |        2,544 | FULFILLED                 |
+| VERIFICATION | retains both 257 execution and 1024 amendment histories independently                                  | accounting           |        2,233 | FULFILLED                 |
+| VERIFICATION | replays the exact 1024th successor charge receipt under maximum predecessor and successor histories    | amendCharges         |        2,613 | FULFILLED                 |
+| VERIFICATION | freezes successor fees after maximum capital application without pruning history                       | amendCharges         |        2,910 | RECONCILIATION_REQUIRED   |
+| VERIFICATION | retains the first and final successor accounting assessments at maximum capacity                       | accountingAudit      |        2,785 | FULFILLED                 |
+| VERIFICATION | replays the original successor 201 result with both full histories and rejects fresh-key reapplication | applyCapitalOutcome  |        2,806 | FULFILLED                 |
+| VERIFICATION | replays the original successor 201 result with both full histories and rejects fresh-key reapplication | applyCapitalOutcome  |        2,778 | SEQUENCE_ALREADY_APPLIED  |
+| VERIFICATION | retains original capital/charge bindings and current applied reads at maximum history                  | capitalOutcome       |        2,817 | FULFILLED                 |
+| VERIFICATION | retains original capital/charge bindings and current applied reads at maximum history                  | accountingAudit      |        2,768 | FULFILLED                 |
+| VERIFICATION | advances sequence 2 with both complete maximum histories under unchanged transaction limits            | advanceSequence      |        2,541 | FULFILLED                 |
+| VERIFICATION | replays the exact maximum successor advancement receipt and rejects fresh-key repetition               | advanceSequence      |        2,668 | FULFILLED                 |
+| VERIFICATION | replays the exact maximum successor advancement receipt and rejects fresh-key repetition               | advanceSequence      |        2,430 | SEQUENCE_ALREADY_ADVANCED |
+| VERIFICATION | keeps both maximum closed histories readable after the second pointer clearing                         | positions            |        2,767 | FULFILLED                 |
+| VERIFICATION | keeps the maximum successor applied outcome readable after advancement                                 | capitalOutcome       |        2,995 | FULFILLED                 |
+| VERIFICATION | keeps the maximum successor capital receipt exact after advancement                                    | applyCapitalOutcome  |        2,916 | FULFILLED                 |
+| VERIFICATION | keeps the maximum original successor purchase receipt exact after advancement                          | recordPurchase       |        2,769 | FULFILLED                 |
+| VERIFICATION | keeps maximum fee histories frozen and rejects stale successor purchase input                          | amendCharges         |        2,794 | RECONCILIATION_REQUIRED   |
+| VERIFICATION | keeps maximum fee histories frozen and rejects stale successor purchase input                          | recordPurchase       |        2,772 | VERSION_CONFLICT          |
+| VERIFICATION | opens third sequence after both maximum predecessor histories under existing transaction limits        | recordPurchase       |        2,633 | FULFILLED                 |
+| VERIFICATION | posts the 256th third purchase with all three histories retained and no budget increase                | recordPurchase       |        3,912 | FULFILLED                 |
+| VERIFICATION | replays the first third receipt at full three-sequence capacity                                        | recordPurchase       |        3,272 | FULFILLED                 |
+| VERIFICATION | replays the last third receipt at full three-sequence capacity                                         | recordPurchase       |        3,165 | FULFILLED                 |
+| VERIFICATION | lists all three maximum-history positions in one owned snapshot                                        | positions            |        3,027 | FULFILLED                 |
+| VERIFICATION | reads third trade and complete creation audit at full three-history capacity                           | trade                |        3,024 | FULFILLED                 |
+| VERIFICATION | reads third trade and complete creation audit at full three-history capacity                           | tradeAudit           |        2,909 | FULFILLED                 |
+| VERIFICATION | retains the maximum predecessor applied read after third purchases                                     | accounting           |        3,152 | FULFILLED                 |
+| VERIFICATION | retains maximum successor applied accounting and original outcome receipt after third purchases        | capitalOutcome       |        2,964 | FULFILLED                 |
+| VERIFICATION | retains maximum successor applied accounting and original outcome receipt after third purchases        | applyCapitalOutcome  |        2,892 | FULFILLED                 |
+| VERIFICATION | replays the original sequence-1 advancement receipt exactly after all third purchases                  | advanceSequence      |        2,671 | FULFILLED                 |
+| VERIFICATION | replays the original sequence-2 advancement receipt exactly after all third purchases                  | advanceSequence      |        2,293 | FULFILLED                 |
+
+</details>
+
+The **257th third-purchase rejection is separate**: repository call 3,302ms,
+outer assertion timer 3,303ms, expected HISTORY_CAPACITY_EXCEEDED, with all 770
+executions and both 1,024-amendment predecessor histories preserved. At full
+capacity, the 256th purchase outer timer was 3,913ms; exact first/second advancement
+replays were 2,672ms / 2,293ms. First/last third-purchase replay outer timers were
+3,273ms / 3,165ms. The complete full-suite capacity run also passed; its timings
+are retained separately and are not merged with this run.
+
+### Earlier failure and diagnostic limitations
+
+The first updated capacity attempt failed during empty-portfolio creation, before
+any trading history: createPortfolio took 13,697ms and returned sanitized
+PORTFOLIO_STORAGE_UNAVAILABLE. Database/reference startup was 29,644ms; command
+57.09s, one failed setup, all 33 cases skipped. Host CPU measured 94% in a subsequent
+sample; this is contextual evidence, not a proven cause.
+
+A disposable observational debugger rerun passed all 33 cases (334.22s) under
+unchanged limits. It captured expected classified business denials and did not
+reproduce an infrastructure failure. Some pause observations were unclassified;
+they are not relabeled as infrastructure errors. The original production wrapper
+masked the creation exception, and that exited process's underlying cause cannot
+be recovered. No production change or optimization was made. If failure recurs,
+capture the underlying classified exception and operation timing before proposing
+a separately reviewed optimization; never raise budgets or prune history.
+
+### Changes and remaining boundaries
+
+Exactly five existing task-baseline paths are updated in this verification closeout:
+
+- tests/integration/declared-successor-capital-capacity.test.ts
+- docs/project_status.md
+- AGENTS.md
+- packages/database/README.md
+- docs/adr/0030-declared-third-sequence-purchases.md
+
+The ADR's verification wording is the only additional documentation deviation from
+the four-file plan; it removes a stale blocked status without changing policy.
+The prior uncommitted implementation is preserved. Existing generated Next.js
+type-reference changes from builds are restored to the task-baseline bytes.
+Branch remains dev, HEAD unchanged, staged state remains empty.
+Backend .env remains ignored and untracked. No application source, dependency or
+limit changes were needed for this closeout. Local verification artifacts retain
+the separate successful runs and earlier failed setup without secret values.
+Only the verified task-owned disposable directory was removed after all test
+processes finished; unrelated processes and user files were left untouched.
+
+Third-sequence sales, charge amendments, dedicated accounting, capital application,
+advancement to 4, reconciliation, portfolio UI and production screening remain
+outside approval. No real v13 storage preparation is authorized. This verifies
+declared purchase recording and private reads, not broker executions or real NSE
+screening readiness. Historical failures below remain explicitly dated evidence.
+
+## Sequence-3 purchase capacity gate - 6 December 2026
+
+Historical checkpoint, superseded by the complete 7 December closeout above.
+
+The owner approved third purchases only, including the chronology and retained-unit
+scope defaults, under [ADR 0030](adr/0030-declared-third-sequence-purchases.md).
+As of that historical 6 December checkpoint, implementation was **not complete or release-ready**. Further implementation stopped
+at the explicit capacity/design-review gate; no limits, transaction budgets or
+history-retention rules were raised or weakened.
+
+The work in progress adds a separate literal-3 purchase wrapper, server-derived
+compact origin binding both retained predecessors and second advancement, additive
+201/private read DTOs and explicit dry-run-first v13 metadata/index preparation.
+The existing buys request, strict reducers, carried targets and accepted triggers
+are unchanged. Fresh compatible units and current approved frozen identity checks
+remain required for new executions. First execution is strictly after the second
+sale and may precede bookkeeping advancement, while recording must follow it.
+Declarations remain USER_DECLARED/UNVERIFIED/UNASSESSED and non-actionable.
+
+Actual diagnostic verification on 6 December 2026 (Asia/Kolkata):
+
+- Shared package build: passed after correcting a missing reader argument in the
+  new proof wiring (initial compile failed; corrected build exit 0, 111.89s).
+- First focused Vitest run: **83 passed, 1 failed across 4 files**, command 583.76s.
+  The new API test expected a different denial code for an unsupported third sale;
+  application correctly returned RECORD_POLICY_UNSUPPORTED. The assertion was
+  corrected; additional test cases and that correction have not received a complete
+  integration rerun. Do not treat this run as a passing milestone suite.
+- Maximum-history suite: **29 passed, 3 failed, zero skipped across 32 cases**,
+  command 480.78s. Full third opening, the 256th third purchase, first/last receipts,
+  three-position reads, trade/audit reads and retained accounting/outcome/advancement
+  reads passed. Maximum successor sale-receipt replay and an applied-accounting read
+  returned PORTFOLIO_STORAGE_UNAVAILABLE. The third 257th-purchase rejection case
+  exceeded the existing 30-second test deadline.
+- Unchanged confirmation run: **one failed suite during setup, 32 skipped**, command
+  248.38s. Maximum predecessor charge finalization returned
+  PORTFOLIO_STORAGE_UNAVAILABLE before the cases could run. No application code or
+  financial limit changed between capacity runs. This is not an all-green capacity
+  result; profiling is required to separate reconstruction cost from host variability.
+- Full Vitest, production build and complete compiled Playwright have **not** run
+  after these changes. Earlier 3,094/98 totals below are prior-milestone evidence,
+  not current results. Static check results are recorded separately below.
+
+Final limited verification after stopping financial implementation for review:
+
+| Check                                                         | Actual result on 6 December 2026 (Asia/Kolkata)                                                                                                       |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Full TypeScript                                               | Passed, exit 0, 222.28s                                                                                                                               |
+| Full ESLint                                                   | Passed, zero warnings, exit 0, 39.69s                                                                                                                 |
+| Targeted contracts/pure engine/exports                        | 58 passed across 5 files, zero failed/skipped, command 21.56s                                                                                         |
+| Corrected unsupported-operation API case                      | 1 passed, 15 not selected by the name filter, zero failed, command 79.00s                                                                             |
+| Formatting                                                    | Passed; whole-repository check exit 0, 23.89s; dedicated ADR check exit 0, 0.45s; final status-only edit checked separately                           |
+| Diff and preservation                                         | Passed; 38 task paths (12 new, 26 existing), other 535 baseline files and 51 other strategy paths unchanged; specs/branch/HEAD/staged state unchanged |
+| Credential/whitespace review                                  | Zero added-line credential matches or whitespace issues; backend .env ignored; no focused/skipped test directives in changed source                   |
+| Full Vitest / production build / complete compiled Playwright | Not run after capacity gate failed; full current release verification remains pending                                                                 |
+
+Static verification found and corrected only new test issues: the accounting-policy
+assertion referenced a charge view, an overloaded findOne ReturnType erased the
+fixture document identity, and one import was unused. The final TypeScript/lint rows
+refer to complete successful reruns. No financial implementation, limits or history
+rules changed after the capacity failures. The single corrected API case verifies
+continued rejection of third sales, capital and later advancement; it is not a full
+integration rerun. New additional repository cases and the compiled third-purchase
+browser test still need the planned full rerun after design review.
+
+Observed first-run test durations (not individual database statement timings):
+
+| Complete synthetic case                             | Duration                               |
+| --------------------------------------------------- | -------------------------------------- |
+| First third purchase after two maximum predecessors | 8.688s                                 |
+| Seed 255 third buys and post the 256th              | 29.912s, includes fixture construction |
+| First / last third receipt replay                   | 6.797s / 8.124s                        |
+| Three-position list                                 | 6.118s                                 |
+| Third trade plus creation-audit reads               | 14.960s combined                       |
+| First applied-accounting read after third buys      | 5.104s                                 |
+| Second outcome read plus original receipt           | 10.639s combined                       |
+| Second advancement receipt                          | 7.775s                                 |
+
+Both predecessors retained 256 buys plus one sale, 1,024 charge amendments and their
+independent 4,194,304-code-unit limits; third reached 256 buys. There were 770 total
+executions and two capital outcomes. No pruning or artificial history reduction was
+used. Individual operation benchmark values were not emitted by the first run's
+failing last case; the diagnostic now prints available timings in teardown, but the
+confirmation setup failed before third benchmarks. Do not present the table as
+complete per-operation capacity certification.
+
+Recommended next step requiring owner design review: profile complete-history proof
+reconstruction, canonical hashing, receipt validation and snapshot reuse under the
+unchanged budgets. Determine whether safe bounded same-snapshot reuse can remove
+redundant work while preserving every evidence and live-control check. Do not raise
+budgets, prune history, persist unverified checkpoints or activate v13 on real data
+without separately reviewed decisions. Then rerun the entire capacity and regression
+gates. Third sales, fee changes, dedicated accounting, capital, sequence 4, UI and
+production screening remain excluded.
+
+Exactly 38 planned files are changed relative to this task's baseline; the four
+approved specifications and all other baseline files are preserved. Full paths changed in this task:
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/purchases.ts`
+- `docs/adr/0030-declared-third-sequence-purchases.md`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-accounting-api.test.ts`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/contracts/src/declared-third-sequence-purchases.test.ts`
+- `packages/contracts/src/declared-third-sequence-purchases.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/contracts/src/trade-api.test.ts`
+- `packages/contracts/src/trade-api.ts`
+- `packages/contracts/tests/declared-third-sequence-fixtures.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-purchases.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-sequences.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/database/src/portfolio-successor-proof.ts`
+- `packages/database/src/portfolio-third-sequence-proof.ts`
+- `packages/database/src/portfolio-third-sequence-purchases.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/declared-third-sequence-purchases/index.test.ts`
+- `packages/strategy-core/src/declared-third-sequence-purchases/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/e2e/successor-sequences.spec.ts`
+- `tests/e2e/third-sequence-purchases.spec.ts`
+- `tests/integration/declared-successor-capital-capacity.test.ts`
+- `tests/integration/declared-successor-sequences.test.ts`
+- `tests/integration/declared-third-sequence-purchases.test.ts`
+- `tests/integration/third-sequence-purchase-api.test.ts`
+- `tests/support/declared-third-sequence-fixtures.ts`
+  Existing uncommitted work is preserved.
+  No Atlas connection, real storage preparation, actual email, commit, push or deploy.
+  The final status-only edit records existing check results; application checks were not
+  rerun after that documentation-only update. Task-owned disposable temporary files
+  were cleaned up after checks; ignored verification logs remain available locally.
+
+## Sequence-2-to-3 advancement - 6 December 2026
+
+Completed the owner-approved advancement-only milestone under
+[ADR 0029](adr/0029-declared-successor-sequence-advancement.md). The existing owner-private
+advance-sequence POST accepts an explicit expectedSequenceNo 2 branch under the separate
+declared-successor-sequence-advancement-v1 policy. Legacy literal-1 behavior and original
+200/201 receipts remain unchanged.
+
+- Reconstruct complete bounded initialization, sequence-1 executions/charges/outcome,
+  first advancement, successor origin/executions/closure/charges/applied outcome and
+  present controls in one live owner/family snapshot. Zero-growth outcomes qualify
+  only after their explicit capital application. New commands require current ACTIVE,
+  server-approved identity matching the retained fingerprint; unchanged frozen
+  snapshots remain usable, while changes require review.
+- Set sequence 3/NEXT_SEQUENCE_AVAILABLE and clear currentPositionId atomically.
+  Increment stock stream/financial/allocation and parent technical fences once.
+  Preserve initial/current allocation targets, accepted trigger, closed sequence-2
+  position/target/accounting revisions, original executions, assessments and receipts.
+  No new position, trade, capital event, rounding or financial calculation occurs.
+- Preserve six revision fences, UUID intent retention, exact 200 replay, live session
+  authorization, CSRF/Origin, no-store, owner isolation including Admins, rollback,
+  concurrent-command protection and durable unknown-commit recovery.
+- Explicit dry-run-first private-portfolio-declared-successor-sequences-v12 preparation
+  recognizes exact v11 metadata and adds Event/Receipt variants only. No new collection
+  or index, financial rewrite or startup/HTTP DDL. Development/Atlas storage was not
+  prepared or accessed during this task.
+- Full maximum histories passed together: each sequence retains 256 purchases plus
+  one sale and 1,024 charge amendments, independently within 4,194,304 replay code
+  units and unchanged input/BSON/transaction/commit limits. The synthetic transition
+  retains 112,734 paise, closed position revision 257, target revision 256 and
+  accounting revision 1,024; both positions remain CLOSED with 514 executions and
+  two capital outcomes.
+
+Actual final application verification on 6 December 2026 (Asia/Kolkata):
+
+| Check                                  | Final result                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Complete TypeScript                    | Passed; exit 0, 171.53s                                                               |
+| ESLint                                 | Passed; zero warnings; exit 0, 41.86s                                                 |
+| Maximum two-sequence capacity suite    | 22 passed, zero failed/skipped; 156.75s                                               |
+| Full Vitest                            | 3,094 passed across 156 files; zero failed/skipped; command 3446.78s                  |
+| Production build                       | Passed; exit 0, 63.48s                                                                |
+| Complete compiled Playwright           | 98 passed; zero failed/skipped/flaky, workers 1, retries 0; command 1055.98s          |
+| Formatting, diff and credential review | Passed; whole-repo and explicit ADR formatting, diff/whitespace and credential checks |
+
+The complete browser run includes the new full legacy-to-successor-to-sequence-3
+workflow in desktop and mobile Chromium, original receipt replay, historical private
+reads, denied sequence-3 purchases, frozen fees, foreign-Admin denial and logout.
+Existing responsive, keyboard, theme, authentication, invitation, import and financial
+regressions ran together. All prices, accounts, files and email transports were
+synthetic/disposable; no real email or external financial data was used.
+
+Verification found and fixed a frozen-fixture mutation in a new unit test, an assertion
+against allocation fields absent from the unchanged public DTO, and redundant complete
+history reconstruction/canonical hashing that exceeded the existing transaction budget
+at maximum capacity. Read batches now reuse at most four complete immutable proofs
+within the same owner/session, with live controls checked separately. Exact deep-equality
+positive matches retain canonical SHA-256 comparison as fallback; persisted hashes,
+accepted equivalences, reducers and evidence gates are unchanged. A new test performing
+four maximum reads was split into individual cases instead of increasing its timeout.
+Earlier failing/filtered diagnostic runs are not counted as final suite results.
+
+Scope deviation: packages/database/src/portfolio-charge-history.ts was additionally
+changed for the reproduced capacity defect, explained before editing. The planned API
+serializer needed no change because it already consumes the shared response union.
+The existing successor-capital browser test was an additional test-only timing fix:
+its complete mobile workflow and the new advancement workflow receive a 60-second
+case budget after late 30-second timeouts. No backend transaction, request deadline,
+rate limit, assertion or global browser timeout changed. The initial full browser
+run had 96 passes and two mobile timeouts; the table records the complete rerun.
+A subsequent attempt stopped before tests because Windows/OneDrive made an ignored
+Next.js cache artifact read-only. After verifying path/link safety and stopped servers,
+only that generated cache was removed; the clean complete run then passed. No source
+configuration or application change was needed for this environment issue.
+The task changed 36 files (11 created, 25 modified) against the preserved
+550-file pre-task baseline, retaining all 164 original pending paths.
+
+Exact task files created:
+
+- `docs/adr/0029-declared-successor-sequence-advancement.md`
+- `packages/contracts/src/declared-successor-sequences.test.ts`
+- `packages/contracts/src/declared-successor-sequences.ts`
+- `packages/database/src/portfolio-successor-sequences.ts`
+- `packages/strategy-core/src/declared-sequences/transition.ts`
+- `packages/strategy-core/src/declared-successor-sequences/index.test.ts`
+- `packages/strategy-core/src/declared-successor-sequences/index.ts`
+- `tests/e2e/successor-sequences.spec.ts`
+- `tests/integration/declared-successor-sequences.test.ts`
+- `tests/integration/successor-sequences-api.test.ts`
+- `tests/support/declared-successor-sequence-fixtures.ts`
+
+Exact existing task files modified:
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/routes/v1/portfolios.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-sequences-api.test.ts`
+- `packages/contracts/src/declared-sequences-api.ts`
+- `packages/contracts/src/declared-sequences.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-charge-history.ts`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-sequences.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/database/src/portfolio-successor-proof.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/declared-sequences/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/e2e/successor-capital.spec.ts`
+- `tests/integration/declared-successor-capital-capacity.test.ts`
+
+Limitations: actual environment v12 preparation needs separate reviewed operator
+approval. Sequence-3 purchases, sales, accounting, capital, further advancement,
+reconciliation execution, financial UI and production screening remain unsupported.
+No Atlas access, real records/email, commit, push or deployment occurred. Prior
+5 December 2,993/96 results below remain dated historical evidence.
+Final preservation review: all 550 baseline paths remain present, no task changes fall
+outside the reviewed scope and explained deviations, all four approved specification
+SHA-256 values are unchanged, and generated Next type references were restored byte
+for byte. No credential candidates or tracked secret environment files were found.
+Branch dev and original HEAD are unchanged, with 175 pending paths and zero staged
+changes. Final documentation formatting/diff checks followed the status update;
+application suites were not rerun for documentation-only edits.
+
+## Sequence-2 capital application - 5 December 2026
+
+- Completed the approved separate `declared-successor-capital-net-third-paise-half-up-v1`
+  policy and explicit dry-run-first storage v11. Existing capital-outcome POST/GET
+  routes and request remain unchanged, with additive sequence-2 response variants.
+- Validate complete bounded initialization, sequence-1 closure/charges/outcome,
+  advancement, successor origin/purchases/closure/charges and current controls in one
+  owned snapshot. New commands require current ACTIVE approved identity matching the
+  retained fingerprint; an unchanged frozen snapshot is allowed, mismatch needs review.
+- Calculate only successor net, then max(net,0)/3 exactly. Round the increment once
+  HALF_UP to integer paise and add it to the verified carried-forward target. Retain
+  exact increment and rounding difference. Exactly one outcome is recorded even for
+  zero/negative/sub-paise growth; no predecessor profit or proceeds are counted twice.
+- Preserve owner isolation, six revision fences, UUID intent retention, exact original
+  201 replay and durable unknown-commit recovery. Append outcome/event/receipt atomically;
+  increment stream/financial/allocation revisions and technical parent fence once.
+  Keep sequence 2/current-position pointer, initial allocation, accepted triggers,
+  position/target/charge revisions and all immutable historical evidence.
+- Applied accounting is a separate current view. Original closure snapshots,
+  accounting assessments and every purchase/sale/charge/capital/advancement receipt
+  remain unchanged and readable. New fee amendments require reconciliation after
+  application; historical same-key fee receipts still replay exactly.
+- Verified maximum predecessor and successor histories together: each has 256 buys
+  plus one full sale and 1,024 amendments, independently bounded by 4,194,304 replay
+  code units. Retain 1 MiB purchase input, 65,536 additional capital-context code units,
+  1,048,576 outcome code units, BSON bounds and unchanged transaction budgets.
+  The artificial maximum case carries 61,367 paise, applies only successor net 1,541,
+  posts 51,367 paise and reaches 112,734 paise. These are synthetic test values.
+
+Final application verification on 5 December 2026 (Asia/Kolkata):
+
+| Check                                | Actual final result                                                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript                           | Passed; exit 0, 89.55s                                                                                                          |
+| ESLint                               | Passed; zero warnings, exit 0, 19.70s                                                                                           |
+| Complete Vitest                      | **2,993/2,993**, **152 files**, zero failures/skips; 2383.68s Vitest / 2427.31s root                                            |
+| Production build                     | Passed; exit 0, 129.72s                                                                                                         |
+| Complete compiled Playwright         | **96/96**, **48 desktop / 48 mobile**; zero failures/skips/flaky results/retries/report errors; 556.808s browser / 596.01s root |
+| Isolated maximum histories           | **15/15**, 113.46s Vitest / 151.89s root; also passed in the complete Vitest run                                                |
+| Final formatting and delivery checks | Passed; full workspace exit 0 (13.76s), explicit ADR check exit 0 (0.28s); diff, credential and preservation checks passed      |
+
+- Added **107 Vitest tests/five test files** and **two compiled browser cases** to
+  the dated charge-accounting baseline. Full tests, build and browser checks ran
+  sequentially, without competing maximum-history transactions or relaxed limits.
+- Earlier attempts: initial shared compilation exposed a first-sequence union
+  narrowing error, corrected before testing; focused 88/89 and expanded 264/265
+  each exposed a copied expectation (400 instead of 1,060 paise; one ledger instead
+  of two). Corrected both assertions; the corrected capacity rerun and complete
+  2,993-case suite passed. First browser run was 95/96: an existing desktop accounting
+  case hit its 30-second timeout at logout. Its unchanged mobile case and the complete
+  unchanged rerun passed; no application or timeout change was used. The initial
+  workspace formatting check flagged only this status document updated during tests.
+- No new dependency, API route, index or collection. Storage v11 adds only concrete
+  successor CapitalLedger/Event/Receipt validators. Exact v10 dry-run/apply upgrades
+  are tested without financial-record rewriting; drift and ordinary old-storage use
+  fail closed. No automatic startup/read DDL or preparation against Atlas.
+- **43 task files: 12 created / 31 existing files modified.** Existing uncommitted
+  work is preserved. No four-approved-specification, public UI, application-shell,
+  authentication or strict position/capital reducer changes. The generated Next.js
+  type-reference file was restored byte-for-byte to its pre-task version.
+- Environment preparation remains a separate reviewed operator action: inspect the
+  explicit v11 dry-run before any approved --apply. No development/Atlas preparation,
+  real records/email, Git delivery or deployment occurred. Sequence 3, reconciliation
+  execution, execution corrections, UI and production screening remain excluded.
+  Declarations remain USER_DECLARED / UNVERIFIED / UNASSESSED and non-actionable.
+
+- Final delivery checks: all **538** pre-task files remain present, with zero
+  changes outside the 43 approved task paths; the original **152** pending paths
+  are preserved. Current branch `dev`, HEAD `e9dcc03`, **164 pending paths**,
+  zero staged; no commit/push. Tracked diff and task-file whitespace checks passed,
+  credential-pattern matches were zero, and environment paths remain Git-ignored.
+  Disposable browser servers stopped; loopback ports 3000/4000 are not listening.
+
+Exact files created:
+
+- `docs/adr/0028-declared-successor-capital-outcome.md`
+- `packages/contracts/src/declared-successor-capital.test.ts`
+- `packages/contracts/src/declared-successor-capital.ts`
+- `packages/database/src/portfolio-successor-capital.ts`
+- `packages/strategy-core/src/declared-capital/kernel.ts`
+- `packages/strategy-core/src/declared-successor-capital/index.test.ts`
+- `packages/strategy-core/src/declared-successor-capital/index.ts`
+- `tests/e2e/successor-capital.spec.ts`
+- `tests/integration/declared-successor-capital-capacity.test.ts`
+- `tests/integration/declared-successor-capital.test.ts`
+- `tests/integration/successor-capital-api.test.ts`
+- `tests/support/declared-successor-capital-fixtures.ts`
+
+Exact existing files modified (relative to the preserved pre-task snapshot):
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/capital.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/contracts/src/declared-capital-api.test.ts`
+- `packages/contracts/src/declared-capital-api.ts`
+- `packages/contracts/src/declared-capital.test.ts`
+- `packages/contracts/src/declared-capital.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-capital.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-sequences.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/database/src/portfolio-successor-accounting.ts`
+- `packages/database/src/portfolio-successor-proof.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/declared-capital/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/e2e/successor-accounting.spec.ts`
+- `tests/e2e/successor-closures.spec.ts`
+- `tests/integration/declared-successor-closures.test.ts`
+- `tests/integration/declared-successor-purchases.test.ts`
+- `tests/integration/successor-closure-api.test.ts`
+- `tests/integration/successor-purchase-api.test.ts`
+
+## Sequence-2 charge accounting - 5 December 2026
+
+- Completed the approved charges-only PATCH and both owner-private accounting GET
+  extensions under `declared-successor-charge-accounting-v1`. Added browser-safe
+  contracts and explicit dry-run-first storage v10; existing requests, indexes,
+  authentication and ownership protections are preserved. No dependencies added.
+- Fee amendments validate historical identity and complete predecessor/successor
+  evidence. New executions and capital operations retain current-reference checks.
+  New UUIDs allow mandatory-reason reaffirmation; the same UUID replays the exact
+  original receipt before stale fences. No original execution, closure snapshot,
+  historical assessment, capital target, trigger or receipt is rewritten.
+- Successor net uses its own executions and charges only. Any INCOMPLETE charge
+  immediately withdraws net, both fee totals and classification. Declarations remain
+  USER_DECLARED / UNVERIFIED / UNASSESSED, non-actionable and capital-unapplied.
+- Verified both complete histories: 256 purchases plus one sale and 1,024 amendments
+  per position, independent 4,194,304 serialized-code-unit bounds, bounded BSON
+  documents, exact historical replay, corruption denial, unknown commits, concurrency,
+  owner isolation and no mutation during accounting reads. Limits remain unchanged.
+
+Final application verification on 5 December 2026 (Asia/Kolkata):
+
+| Check                        | Actual final result                                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript                   | Passed; exit 0, 100.58s                                                                                                               |
+| ESLint                       | Passed; zero warnings, exit 0, 19.53s                                                                                                 |
+| Complete Vitest              | **2,886/2,886**, **147 files**, zero failures or skips; 1891.10s Vitest / 1924.84s root                                               |
+| Production build             | Passed; exit 0, 70.92s                                                                                                                |
+| Complete compiled Playwright | **94/94**, **47 desktop / 47 mobile**; zero failures, skips, flaky results, retries or report errors; 462.487s browser / 502.88s root |
+| Workspace formatting         | Passed; full workspace exit 0, 14.62s; final documentation checked                                                                    |
+| Explicit new ADR formatting  | Passed; exit 0, 0.30s                                                                                                                 |
+| Isolated maximum histories   | **12/12**; 71.70s Vitest / 73.36s root, unchanged transaction budgets                                                                 |
+
+- Added **101 Vitest tests/five test files** and **two compiled browser cases** to
+  the dated full-sale baseline. The final complete Vitest run was sequential, with no
+  competing build, and includes all new capacity and historical-receipt assertions.
+- No approved specification, public page, application shell, dependency or strict
+  position/capital reducer was changed. The existing declared accounting path shares
+  an unconditional exact kernel; separate policy validators retain their own gates.
+- Additional internal `portfolio-charge-history.ts` and shared contract predicates
+  in `declared-accounting.ts` were explained before edits. They avoid duplicated
+  validation and recursive predecessor/successor readers. No other scope deviation.
+- Development/Atlas storage was not upgraded. An operator must separately review the
+  explicit v10 preparation dry-run before applying it. Sequence-2 capital, sequence 3,
+  reconciliation execution, transaction correction, UI and production screening remain
+  deferred. No real records/email, Atlas access, commit, push or deployment occurred.
+- Final delivery checks passed: tracked diff and task-file whitespace checks, zero
+  credential-pattern matches, and Git-ignored local environment paths. All **525**
+  pre-task paths remain; all **408** out-of-scope TypeScript files, the four approved
+  specifications and dependency files match the original hashes. No unexpected new
+  or changed paths. Restored original generated Next.js file bytes and retained the
+  status document's original historical text/encoding.
+- Branch remains `dev`, HEAD `e9dcc03`: **152 pending paths**, **zero staged**.
+  Exact task scope is 13 created / 28 modified files listed below. Removed the exact
+  task-owned disposable directory after all checks ended. Ports 3000/4000 have no
+  listeners. No commit, push or deployment.
+- This charge-accounting stage is ready to close within its approved scope. Final
+  complete results are **2,886 Vitest / 94 compiled Playwright**, with zero failures
+  or skips. Synthetic local verification does not establish production readiness;
+  v10 environment preparation and later capital/sequence work need separate approval.
+
+<details>
+<summary>Exact task files: 13 created, 28 modified</summary>
+
+**Created**
+
+- `docs/adr/0027-declared-successor-charge-accounting.md`
+- `packages/contracts/src/declared-successor-accounting.test.ts`
+- `packages/contracts/src/declared-successor-accounting.ts`
+- `packages/database/src/portfolio-charge-history.ts`
+- `packages/database/src/portfolio-successor-accounting.ts`
+- `packages/strategy-core/src/declared-accounting/kernel.ts`
+- `packages/strategy-core/src/declared-successor-accounting/index.test.ts`
+- `packages/strategy-core/src/declared-successor-accounting/index.ts`
+- `tests/e2e/successor-accounting.spec.ts`
+- `tests/integration/declared-successor-accounting-capacity.test.ts`
+- `tests/integration/declared-successor-accounting.test.ts`
+- `tests/integration/successor-accounting-api.test.ts`
+- `tests/support/declared-successor-accounting-fixtures.ts`
+
+**Modified**
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/accounting.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-accounting-api.test.ts`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/contracts/src/declared-accounting.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-accounting.ts`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/database/src/portfolio-successor-proof.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/declared-accounting/index.test.ts`
+- `packages/strategy-core/src/declared-accounting/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/e2e/successor-closures.spec.ts`
+- `tests/integration/declared-successor-closures.test.ts`
+- `tests/integration/declared-successor-purchases.test.ts`
+- `tests/integration/successor-closure-api.test.ts`
+- `tests/support/declared-accounting-fixtures.ts`
+
+</details>
+
+<details>
+<summary>Implementation and verification history - 5 December 2026</summary>
+
+- Owner approved both defaults: historical validated identity for fee amendments and reasoned same-value reaffirmations under a fresh UUID. Same UUID must preserve original receipt replay.
+- Implementing separate `declared-successor-charge-accounting-v1`, additive owner-private reads and dry-run-first v10 validators. Preserve original executions, closure snapshots, independent predecessor/successor limits and all existing work.
+- Extracted common exact accounting replay and acyclic charge-history verification. No full verification has run for this milestone yet; prior dated results below are not rerun claims.
+- No Atlas, real data/email, commit, push, deployment, later capital application or sequence-3 work authorized.
+- Shared packages compiled successfully. The first focused run passed 54/65 across three files; 11 failures were synthetic setup/expectation issues (inherited FINAL charges, predecessor-inclusive counts and a test not restoring an inactive stock). Corrected those fixtures. Initial TypeScript found two fixture annotations/variable errors; initial lint found five unused imports after extraction. Corrections and focused/static reruns are in progress; no complete-suite pass is claimed.
+- Corrected focused rerun passed **199/199 across eight files** (671.83s root / 670.76s Vitest), including both maximum histories. Zero-warning ESLint passed (26.98s). Final full verification is pending, including the additional final open-history/receipt/size assertions. The second TypeScript attempt identified a test-only union annotation, now narrowed to required revision fields.
+- An initial complete run was stopped after the added orphan-audit fixture hit a duplicate trade/revision index before its intended reader assertion. Corrected the synthetic audit trade ID; the isolated case then passed (one selected test, 39 intentionally filtered). Restarting the unfiltered complete suite; no final full pass is claimed yet.
+- Final TypeScript passed (100.58s) and production build passed (70.92s). During an overlapping build, two maximum-history checks exceeded the unchanged transaction budget; that full run was stopped. With no competing check, all **12 capacity tests passed** (71.70s Vitest / 73.36s root), including both 256+1 execution / 1024 amendment histories, exact receipts, independent replay-size and BSON bounds. The two earlier failures did not reproduce in isolation. No budget or history limit was changed. Remaining checks are sequential.
+- Final zero-warning ESLint passed (19.53s). The complete compiled Playwright suite passed **94/94**, **47 desktop / 47 mobile**, with zero failures, skips, flaky results, retries or report errors. Full unfiltered Vitest is restarting alone; final formatting/diff/preservation checks remain pending.
+
+- Final unfiltered full Vitest run passed 2,886/2,886 across 147 files with zero
+  failures or skips. The earlier capacity failures during an overlapping build did
+  not recur in isolation or in the final complete run. No cause beyond this observed
+  resource sensitivity is asserted, and no application limit was relaxed.
+
+</details>
+
+## Sequence-2 full-sale stage 1 ? 5 December 2026
+
+- Implemented the unchanged POST `/api/v1/trades/sells` request with separate
+  `declared-successor-closure-v1`, additive 201/private DTOs and explicit dry-run-first
+  storage v9. Require the full open quantity at/above the exact current rational
+  target, fresh compatible declared units and matching ACTIVE approved identity.
+- Retain USER_DECLARED / UNVERIFIED / UNASSESSED and non-actionable assurance,
+  `capitalApplied: false` and `netGainAvailability: NOT_CALCULATED`. Preserve allocation,
+  target revision, accepted trigger, sequence-2 origin and the closed-position pointer.
+  Verify complete bounded predecessor/successor evidence and preserve exact original
+  receipts and owner-private historical reads.
+- Final application verification on 5 December 2026:
+
+| Check                        | Final observed result                                                                                                               |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript                   | Passed; exit 0, 208.16s                                                                                                             |
+| ESLint                       | Passed; zero warnings, exit 0, 59.20s                                                                                               |
+| Complete Vitest              | **2,785/2,785**, all **142 files**, no failures or skips; 1800.39s Vitest / 1852.17s root                                           |
+| Production build             | Passed; exit 0, 65.97s                                                                                                              |
+| Complete compiled Playwright | **92/92**, **46 desktop / 46 mobile**; no failures, skips, flaky results, retries or report errors; 389.617s browser / 425.59s root |
+| Workspace formatting         | Passed; full workspace 20.61s, with final documentation closeout also checked                                                       |
+| Explicit ADR formatting      | Passed; exit 0, 5.70s                                                                                                               |
+
+- Added 100 Vitest tests/five test files and two compiled browser cases to the dated
+  successor-purchase baseline. The final full run includes both maximum-history
+  fixtures: 256 successor purchases plus one full sale, two closed-position reads,
+  predecessor accounting and original purchase/sale receipt replay.
+- Verification found duplicate predecessor reconstruction in a maximum-history
+  position-list read. Added bounded proof reuse within one actor/session-bound read
+  snapshot, with at most four entries and fresh proof on every new request. No audit
+  truncation, cross-request cache or transaction-budget increase. Also split the
+  existing grouped capital-capacity workflow into five independent checks, retaining
+  all 19 assertions and unchanged application limits. These additional file changes
+  were explained before implementation.
+- One earlier complete run reported a failure in the unchanged parser worker's
+  post-timeout recovery test. It then passed all seven isolated tests and the final
+  complete suite. Parser source/tests remain unchanged; no root-cause fix or guaranteed
+  elimination of that transient failure is claimed. Earlier failures and corrections
+  are retained in the dated history below.
+- Existing environments need separately reviewed explicit v9 preparation; no
+  development/Atlas preparation was run. Sequence-2 charge amendments, dedicated net
+  accounting, capital application, sequence 3, reconciliation, UI and production
+  screening remain deferred. No new dependencies, real records/email, commit, push
+  or deployment. The four approved specifications remain unchanged.
+
+- Final delivery checks on 5 December: full-workspace formatting passed (20.61s),
+  explicit ADR formatting passed (5.70s), Git diff and task-file whitespace checks
+  passed, and the credential-pattern scan found zero matches. Local `.env` paths
+  remain Git-ignored. Restored the original generated Next.js file bytes after
+  confirming its only differences were production type-generation paths.
+- All **512** pre-task file paths are retained. All **394** out-of-scope TypeScript
+  files, the four specifications and dependency files match the pre-task hashes.
+  No unexpected new/modified paths. Branch remains `dev`, HEAD `e9dcc03`, with
+  **139 pending paths** (126 pre-existing plus 13 new) and **zero staged paths**.
+  Ports 3000/4000 have no listeners. No commit, push or deployment occurred.
+- Stage 1 is ready to close within its approved scope. Final counts are **2,785
+  Vitest / 92 compiled Playwright**, with zero failures or skips in those final
+  complete runs. The earlier parser-recovery failure remains an observed transient
+  limitation, not a claimed parser fix. Subsequent accounting and capital work still
+  require separate approval.
+
+<details>
+<summary>Implementation and verification history (4?5 December 2026)</summary>
+
+- Owner approved both discovery defaults: unchanged canonical sale request, separate
+  declared-successor-closure-v1, additive 201/closed reads, explicit v9 preparation.
+  Preserve all 126 pending paths and 512 pre-task file paths; ignored byte archive
+  and fingerprints retain the baseline. No Atlas, real records/mail, commit or push.
+- Added ADR 0026, contracts, shared unconditional exact-sale validation and successor
+  wrapper, owned sale transaction, closed-aware acyclic proof/read/replay and v9
+  concrete variants/index compatibility. Initial package compilation found a shared
+  helper type/dependency issue; corrected using existing contract types and an explicit
+  common closed projection. Shared packages then compiled successfully.
+- Added synthetic contract, exact-boundary, repository, API and combined capacity
+  tests. Focused and TypeScript verification are in progress; no full pass claimed.
+- First focused contract/reducer/repository run passed **86/86 across five files**.
+  Full TypeScript exposed test-only legacy result annotations and a capacity variable
+  typo; narrowed legacy fixture parsing and corrected the variable. Zero-warning
+  ESLint passed (243.70s, exit 0). Static confirmation is pending after those fixes.
+- First focused API/capacity run passed 34 tests, failed one obsolete execution-ID
+  assertion, and skipped seven capacity assertions after fixture setup failed during
+  the final allowed purchase. No capacity pass is claimed. Corrected synthetic IDs;
+  rerun is isolated from static workers under unchanged transaction/test budgets.
+- Isolated corrected API/capacity run passed **42/42 across three files**, including
+  all seven maximum-history assertions (171.36s Vitest). No limits were changed.
+- Final review added closure-local revision/fence checks and rejection of unexpected
+  successor financial events/capital records. Synthetic damaged-storage cases cover
+  these checks even when a content hash is recomputed. The first complete-suite run
+  was stopped early because these final cases landed during startup; it is not a
+  complete verification result. Stopped only the verified task pipeline/process tree.
+  Fixed-source TypeScript/lint/full Vitest/build/browser/format checks are running
+  sequentially. No further application-source changes are planned.
+- The fixed-source full run reproduced a maximum-history position-list failure in
+  the existing successor-capacity regression: the snapshot replayed the large
+  predecessor twice and exceeded the unchanged ten-second transaction budget.
+  Stopped only its verified task-owned process tree; this run is not a full pass.
+  Added portfolio-purchases.ts to scope and introduced actor/session-bound immutable
+  proof reuse only inside one read batch. All live controls and complete histories
+  are still checked; no cross-request cache or budget increase. Added a regression
+  proving a later read detects newly damaged predecessor evidence. Focused maximum
+  history rerun passed **55/55 across three files** (236.44s Vitest / 314.69s root),
+  including both maximum-history fixtures and the new snapshot-isolation regression.
+  Final-source TypeScript passed (94.75s, exit 0) and zero-warning ESLint passed
+  (23.03s, exit 0). Complete Vitest/build/browser/format checks remain in progress.
+- The complete run then exposed an existing grouped capital-capacity test exceeding
+  its unchanged 30-second test budget across several independent requests. Added
+  declared-capital-capacity.test.ts to scope and split its workflow into five tests,
+  retaining all 19 assertions, synthetic fixtures, history and application limits.
+  No capital implementation changed. The broad run finished with **2,780 passed and
+  one failed across 142 files**, no skips (3175.89s Vitest / 3212.45s root). Its sole
+  failure was that grouped test timeout. Isolated and complete verification are rerunning
+  on 5 December; no final complete-suite pass is claimed yet.
+- The corrected capital-capacity file passed **5/5**, preserving all 19 assertions
+  (68.52s Vitest / 145.03s root). Individual tests took 3.106–5.852 seconds under
+  unchanged limits. Final TypeScript/lint/full Vitest/build/browser/format verification
+  is running sequentially on the final application and corrected test source.
+- Corrected-source TypeScript passed (208.16s) and zero-warning ESLint passed
+  (59.20s). The next complete run passed **2,784/2,785 across 142 files**, no skips
+  (2091.25s Vitest / 2178.59s root). All closure, API and maximum-history cases passed;
+  its sole failure was the existing parser timeout-recovery test's second parse.
+  The unchanged parser file then passed **7/7 in isolation** (7.09s Vitest / 63.70s
+  root). No parser source/test changes or limit increases. A final complete recheck
+  and production/build/browser/format verification are running; retain this transient
+  failure as observed evidence rather than claiming it was fixed.
+
+</details>
+
+### Exact sequence-2 closure file inventory
+
+13 new and 29 modified files relative to this task's preserved workspace.
+
+<details>
+<summary>Created files</summary>
+
+- `docs/adr/0026-declared-successor-closure.md`
+- `packages/contracts/src/declared-successor-closures.ts`
+- `packages/contracts/src/declared-successor-closures.test.ts`
+- `packages/contracts/tests/declared-successor-closure-fixtures.ts`
+- `packages/strategy-core/src/declared-closures/validation.ts`
+- `packages/strategy-core/src/declared-successor-closures/index.ts`
+- `packages/strategy-core/src/declared-successor-closures/index.test.ts`
+- `packages/database/src/portfolio-successor-closures.ts`
+- `tests/support/declared-successor-closure-fixtures.ts`
+- `tests/integration/declared-successor-closures.test.ts`
+- `tests/integration/successor-closure-api.test.ts`
+- `tests/integration/declared-successor-closure-capacity.test.ts`
+- `tests/e2e/successor-closures.spec.ts`
+
+</details>
+
+<details>
+<summary>Modified files</summary>
+
+- `AGENTS.md`
+- `docs/project_status.md`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/contracts/src/trade-api.ts`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/declared-closures/index.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-closures.ts`
+- `packages/database/src/portfolio-successor-proof.ts`
+- `packages/database/src/portfolio-sequences.ts`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-purchases.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/purchases.ts`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `tests/support/declared-accounting-fixtures.ts`
+- `tests/integration/declared-accounting-capacity.test.ts`
+- `tests/integration/declared-capital-capacity.test.ts`
+- `tests/integration/declared-successor-purchases.test.ts`
+- `tests/integration/successor-purchase-api.test.ts`
+- `tests/e2e/successor-purchases.spec.ts`
+
+</details>
+
+## Phase 11D-4C stage 2 successor purchases — 4 December 2026
+
+- Approved all four defaults and recorded ADR 0025. Preserve all 112 pre-existing
+  pending paths on `dev`; task baseline hashes/archive retain prior file bytes.
+  No Atlas, actual records, mail, development preparation, commit, push or deployment.
+- Added separate successor contracts/fold, immutable predecessor/advancement proof,
+  one-snapshot transaction integration, historical receipt reconstruction, public DTO
+  variants and explicit v8 storage compatibility. Legacy policies remain strict.
+- Shared-package build passed (44.06s, exit 0). Initial focused pure run passed
+  70/72; two local-revision cases expected a reducer error after schema rejection.
+  Corrected the assertions without relaxing validation. Initial repository run passed
+  39/41: one fixture timeout and one intentional corruption rejected at BSON validation.
+  Corrected the corruption's BSON type; reruns retain unchanged limits.
+- Initial full TypeScript identified legacy test helpers annotated with sequence-1-only
+  return types. Updated structural command helpers and explicitly parsed sequence-1
+  maximum-history setup; application packages compiled. Further checks are pending.
+- Added API, combined capacity and compiled-proxy tests using synthetic declarations,
+  disposable loopback replica sets and existing mocked mail. Superseded blanket
+  second-purchase denials are replaced with fresh-command success or UNKNOWN-unit
+  denial; stale-command, owner, session and CSRF coverage remains intact.
+- Expanded focused run passed **128/130 across five files**; the two failures revealed
+  a current trade-read contract still limited to legacy policies. Added the successor
+  current-read variant in declared-accounting-api.ts. All **16/16 API tests** then
+  passed, including Admin/Member ownership, 201 replay, privacy, CSRF and later gates.
+- Combined-capacity run passed 17/19; two tests grouped multiple full-history operations
+  and timed out at the unchanged 30 seconds. Split independent read/receipt assertions
+  without removing checks. The focused capacity rerun passed **5/5** (74.83s Vitest),
+  with 257 predecessor executions, 1,024 amendments and 256 successor purchases.
+  Final permitted posting and purchase-257 denial passed; no budget was increased.
+- Latest complete TypeScript passed (219.38s, exit 0), zero-warning ESLint passed
+  (39.11s, exit 0). The earlier lint run found four import/unused-type issues, now fixed.
+  Full Vitest, production build, compiled Playwright and formatting are in progress.
+- Preservation check: **382** out-of-scope TypeScript files match the pre-task hashes;
+  only generated next-env remains to restore after builds. Four specifications and
+  dependencies are unchanged; task credential-pattern scan found zero matches.
+- Final complete Vitest passed **2,685/2,685 across all 137 files**, zero failures or
+  skips, native exit 0 (**1,448.98s Vitest / 1486.06s root**). This adds 97 tests
+  and five test files to the dated stage-1 baseline. The strengthened v7 dry-run/index
+  test, complete capacity cases and all existing authentication/invitation/import/
+  strategy/private-portfolio regressions passed together. Production build and full
+  compiled Playwright verification are running sequentially; no browser pass claimed yet.
+- Production build passed (**59.77s**, native exit 0). Complete compiled Playwright
+  passed **90/90**: **45 desktop / 45 mobile**, zero failures, skips, flaky results,
+  retries or report errors (**414.115s browser / 455.72s root**, exit 0). New successor
+  workflows passed in both projects, with exact 201 replay, predecessor receipt/read
+  preservation, private Admin denial, later-operation gates and logout. Existing
+  public/auth/invitation/import/responsive/theme regressions also passed.
+- Final verification includes unchanged strict reducers, source contracts and all four
+  specifications. Original generated next-env bytes restored after browser teardown.
+  Only synthetic declarations, disposable replica sets and mocked email were used.
+  Existing environments require separately reviewed explicit v8 preparation; no
+  development/Atlas preparation was run. No new dependencies, UI, mail, actual records,
+  screening activation, commit, push or deployment. Stage 2 is ready to close within
+  this approved scope; sequence-2 closure/accounting and later capital remain deferred.
+- Final workspace formatting and explicit ADR formatting checks passed; Git diff
+  whitespace validation is clean. Task credential-pattern scan found zero matches.
+  All **498** pre-task file paths are retained; **382** out-of-scope TypeScript files
+  and original next-env bytes match. No unexpected new/modified paths or changes to
+  dependencies/specifications. Working branch remains `dev`, **126 pending paths**
+  including 112 pre-existing paths and 14 new files; **zero staged paths**. Test ports
+  3000/4000 have no listeners. No servers were left running. No Git delivery occurred.
+- Earlier milestone results below are dated evidence, not reruns of this implementation.
+
+### Exact stage-2 file inventory
+
+14 new and 28 modified files relative to the preserved pre-task workspace, including
+prior uncommitted files modified by this stage. No dependency changes.
+
+<details>
+<summary>Files created</summary>
+
+- `docs/adr/0025-declared-successor-purchases.md`
+- `packages/contracts/src/declared-successor-purchases.ts`
+- `packages/contracts/src/declared-successor-purchases.test.ts`
+- `packages/contracts/tests/declared-successor-fixtures.ts`
+- `packages/strategy-core/src/declared-purchases/fold.ts`
+- `packages/strategy-core/src/declared-successor-purchases/index.ts`
+- `packages/strategy-core/src/declared-successor-purchases/index.test.ts`
+- `packages/database/src/portfolio-successor-proof.ts`
+- `packages/database/src/portfolio-successor-purchases.ts`
+- `tests/support/declared-successor-fixtures.ts`
+- `tests/integration/declared-successor-purchases.test.ts`
+- `tests/integration/declared-successor-capacity.test.ts`
+- `tests/integration/successor-purchase-api.test.ts`
+- `tests/e2e/successor-purchases.spec.ts`
+
+</details>
+
+<details>
+<summary>Files modified</summary>
+
+- `AGENTS.md`
+- `docs/project_status.md`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/contracts/src/trade-api.ts`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/declared-purchases/index.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-capital.ts`
+- `packages/database/src/portfolio-accounting.ts`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/database/src/portfolio-sequences.ts`
+- `packages/database/src/portfolio-purchases.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/purchases.ts`
+- `apps/api/src/modules/portfolio/service.ts`
+- `tests/support/declared-purchase-fixtures.ts`
+- `tests/support/declared-closure-fixtures.ts`
+- `tests/integration/declared-sequences.test.ts`
+- `tests/e2e/sequences.spec.ts`
+
+</details>
+
+## Phase 11D-4C-3 stage 1 advancement - 3 December 2026
+
+- Approved advancement-only scope and all six defaults. New ADR 0024 and storage v7;
+  preserve all prior uncommitted work. No Atlas, actual financial records, mail,
+  development preparation, commit, push or deployment. Disposable test preparation only.
+- Initial package build found TypeScript narrowing issues in the new fail helper;
+  corrected using an explicitly declared never-returning function. The next package
+  build succeeded. First focused contract/pure run passed **38/38 in four files**.
+- First disposable API/repository run passed **50/50 across two files**. Full TypeScript
+  passed (136.69s, exit 0); zero-warning ESLint passed (95.91s, exit 0).
+- Expanded focused run passed **101/102 across eight files**; the maximum-history
+  case exceeded its unchanged 30-second assertion limit after adding advancement and
+  historical reads. Moved only artificial maximum-history construction into beforeAll;
+  all assertions, individual-test limits and production transaction budgets remain intact.
+  Repair passed **1/1** (46.81s Vitest including fixture hooks / 95.58s root, exit 0).
+  Complete verification is running. No assertion was skipped or weakened.
+- Explicit task file formatting is used to preserve unrelated pending work. Automatic
+  approval review rejected a computed formatting list; the explicit-list alternative
+  completed safely without additional permission. Task credential scan found no sensitive
+  patterns; env files are ignored and specifications/dependencies are unchanged.
+- Final complete Vitest passed **2,588/2,588 across all 132 files**, zero failures or
+  skips, native exit 0 (1,123.25s Vitest / 1,156.16s root). This adds 91 tests and five
+  files to the dated Phase 11D-4C-2 baseline. All 405 frozen TypeScript fingerprints
+  and protected strict reducer/purchase/capital contracts match. Final static/build/
+  browser checks are pending. Earlier milestone results below remain dated evidence.
+
+- First complete-suite attempt was stopped after reproducing an obsolete closure API
+  assertion that still expected the now-implemented canonical advancement route to
+  return 404. It is not a complete pass. Explained the additional test-file change
+  before editing: require CSRF denial (403) for advancement while retaining 404 for
+  unsupported charge aliases. No application or security-assertion weakening. Only
+  the verified task-owned test process tree was stopped; unrelated processes retained.
+  Focused closure repair passed **20/20** (28.19s Vitest / 66.70s root, exit 0).
+  Complete rerun results follow.
+
+- Clean complete rerun finished **2,587 passed / one failed across all 132 files**
+  (1,188.01s Vitest / 1,225.92s root, exit 1). The only failure was a second obsolete
+  route-absence assertion in capital-api.test.ts, not an application/security defect.
+  Repository-wide search found only these two legacy advancement assertions. Explained
+  correction before editing: incomplete valid-CSRF command is 422, missing CSRF is
+  403, reverse/execution aliases stay unavailable. Focused capital API repair passed
+  **19/19** (38.29s Vitest / 77.01s root, exit 0). Final complete Vitest, TypeScript,
+  ESLint and production build are running sequentially; no full-suite pass is claimed yet.
+
+- Final static/build confirmation: complete TypeScript passed (104.92s, exit 0),
+  zero-warning ESLint passed (39.19s, exit 0), and production build passed (69.34s,
+  exit 0). No package/dependency changes. Complete compiled Playwright is running
+  sequentially after these checks; browser, formatting and final preservation results
+  are pending. No application source changed after the full Vitest pass.
+
+- Complete compiled Playwright passed **88/88**, 44 desktop Chromium and 44 mobile
+  Chromium, zero failures/skips/flaky results/retries/report errors. Browser duration
+  502.758s; root including compiled startup 547.56s, native
+  exit 0. New advancement passed in both projects, including exact 200 replay, old
+  receipts/reads, private Admin denial, no second purchase and logout. Existing auth,
+  invitations, imports, public pages, keyboard, light/dark and responsive coverage passed.
+- Final source/security review: all 405 frozen TypeScript files match; no unrelated
+  baseline changes. Four specifications, dependencies and strict reducers are intact.
+  Task-scoped credential scan found no sensitive patterns. Generated next-env bytes
+  restored exactly. Only synthetic declarations/fixtures and mocked mail were used.
+- Remaining boundaries: v6 installations require separately reviewed explicit v7
+  preparation; none was run against development/Atlas. Sequence 2 purchases, later
+  capital, reconciliation, portfolio UI and production screening remain blocked.
+  Complete workspace formatting, explicit ADR formatting and diff checks passed.
+- Cleanup/preservation: both browser ports are closed. Removed only the resolved,
+  reparse-point-checked task-owned temporary directory; ignored verification logs
+  remain. No unrelated process or file was removed. Application checks were not rerun for this documentation-only closeout.
+- Delivery: all prior work retained on `dev` at `e9dcc03`; 112 pending paths,
+  zero staged, no commit/push/deploy. Stage 1 is ready to close;
+  subsequent purchases and later-sequence capital application require separate approval.
+
+- Final closeout: complete workspace formatting, explicit ADR formatting and diff
+  checks passed. Task credential/preservation checks passed with 34 task files,
+  405 unchanged frozen TypeScript sources, zero unrelated changes and no sensitive
+  pattern findings. This final status-only entry does not imply another app rerun.
+
+### Phase 11D-4C-3 stage 1 task inventory
+
+34 task paths (13 created / 21 modified), compared with the retained
+start-of-task working tree. No dependency or four-specification changes.
+
+Created:
+
+- `apps/api/src/modules/portfolio/sequences.ts`
+- `docs/adr/0024-declared-sequence-advancement.md`
+- `packages/contracts/src/declared-sequences.ts`
+- `packages/contracts/src/declared-sequences.test.ts`
+- `packages/contracts/src/declared-sequences-api.ts`
+- `packages/contracts/src/declared-sequences-api.test.ts`
+- `packages/database/src/portfolio-sequences.ts`
+- `packages/strategy-core/src/declared-sequences/index.ts`
+- `packages/strategy-core/src/declared-sequences/index.test.ts`
+- `tests/e2e/sequences.spec.ts`
+- `tests/integration/declared-sequences.test.ts`
+- `tests/integration/sequences-api.test.ts`
+- `tests/support/declared-sequence-fixtures.ts`
+
+Modified:
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/service.ts`
+- `apps/api/src/routes/v1/portfolios.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-capital.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-purchases.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `tests/integration/declared-capital-capacity.test.ts`
+- `tests/integration/closures-api.test.ts`
+
+- `tests/integration/capital-api.test.ts`
+
+## Phase 11D-4C-2 declared capital application - 2 December 2026
+
+- **Scope:** all four discovery defaults approved. Explicit owner-private first-sequence
+  capital outcome POST/GET, ACTIVE server-approved stock identity, exact accounting and
+  six revision fences, mandatory reason/confirmation and original 201 receipt replay.
+- **Clarification:** the owner confirmed unchanged retained reference fingerprints are
+  usable; mismatch requires review. No separate operational freeze flag is introduced.
+- **Implementation:** separate declared calculator reuses complete closure/
+  charge validation and existing exact HALF_UP arithmetic; v6 extends existing guarded
+  CapitalLedger/Event/Receipt branches. Original physical trades, assessments, positions
+  and receipts remain immutable. Current accounting has a separate applied read view.
+- **Development checks:** initial TypeScript found a stock shape mismatch, then a readonly
+  DTO mismatch; both corrected. The next run passed all package/app checks but found two
+  test-helper type assumptions after introducing applied views; explicit narrowing fixes
+  are in place and the final confirmed checks passed. First focused run passed 116/121 in seven files;
+  five failures were incorrect two-share expectations, guard-message matching and an
+  invalid synthetic stock symbol. Corrected without weakening assertions or budgets.
+- **Final static/focused checks (2 December 2026):** full TypeScript passed (85.86s,
+  exit 0); zero-warning ESLint passed (102.25s, exit 0). Expanded focused checks passed
+  164/164 across ten files (131.43s Vitest / 159.56s root). Review tightened duplicate
+  handling so corrupt stored outcomes are not reported as valid applications and added
+  three edge cases. Final focused verification passed 112/112 across seven files
+  (98.42s Vitest / 123.39s root). Source is frozen at 393 TypeScript fingerprints.
+  Complete verification below supersedes these early static/focused runs.
+- **First full Vitest attempt:** 2,494 tests passed and one legacy test failed across
+  126 started files (125 passing / one failed). Its superseded capital-route-404
+  assertion was updated to require CSRF denial. Separately, dashboard.test.tsx could
+  not start because Windows locked undici/lib/web/websocket/util.js (EBUSY), producing
+  one unhandled infrastructure error. This is NOT a complete pass: exit 1, 738.06s
+  Vitest / 763.48s root. An independent Node read of the unchanged dependency succeeded
+  (9,727 bytes). No application source, isolation, timeout or worker policy changed.
+- **Repair and complete Vitest rerun (2 December 2026):** corrected closure API and
+  previously blocked Dashboard checks passed 22/22 across two files (24.86s / root
+  53.16s). Complete rerun then passed **2,497/2,497 across all 127 files**, zero
+  failures, skips or unhandled errors, native exit 0. Vitest 674.02s; root command
+  699.59s. This adds 92 tests and six files to the dated Phase 11D-4B total.
+  All application source was unchanged; the only test change was the explained
+  obsolete route assertion. All 393 current frozen TypeScript fingerprints match.
+  Native budgets/worker isolation were preserved. Final build/browser results follow.
+- **Final static/build confirmation (2 December 2026):** complete TypeScript passed
+  after the test-only correction (92.47s, exit 0), zero-warning ESLint passed (63.95s,
+  exit 0), and production build passed (54.06s, exit 0). No dependency/version changes.
+- **Complete compiled Playwright (2 December 2026):** **86/86 passed**, 43 desktop
+  Chromium and 43 mobile Chromium, zero failures, skips, flaky results, retries or
+  report errors. Browser duration 359.948s; root including compiled
+  server startup 393.16s, native exit 0. New explicit capital workflow passed in both
+  projects, including exact growth, 201 replay, current applied reads, original sale/
+  charge receipts, post-application edit denial, foreign-Admin isolation and logout.
+  Existing authentication, invitations, imports, public pages, themes, keyboard and
+  responsive layout regressions passed. Only artificial data and mocked email used.
+- **Cleanup:** both owned browser-test ports closed; generated next-env bytes restored
+  exactly. Removed only the resolved, reparse-point-checked task-owned disposable
+  temporary directory. Retained ignored verification logs/baselines.
+- **Final documentation/security/preservation:** workspace formatting passed after the
+  final status-table edit was reformatted; initial formatting check flagged only that
+  document. Explicit ADR formatting and diff checks passed. Scoped credential scan
+  found only two unchanged known placeholder matches; API/web local env files remain
+  Git-ignored. All 393 frozen TypeScript files, four specifications, dependency/package
+  files and unrelated baseline work are unchanged. Exact task scope is 36 files; the
+  accumulated working tree has 99 pending paths, zero staged, on dev at e9dcc03.
+  No commit/push/deploy or real financial/provider action. Tests/build were not rerun
+  for this final documentation-only result entry; the passing source is unchanged.
+- **Preservation/boundaries:** prior pending work retained. No Atlas, real mail/order,
+  actual storage preparation, sequence advancement, UI, commit, push or deployment.
+  The documented Phase 11D-4B results below are dated evidence, not new runs.
+
+### Phase 11D-4C-2 task inventory
+
+36 task paths (15 created / 21 modified); prior work retained. One additional shared
+synthetic contract fixture was added beyond discovery's list to avoid duplicated
+setup; this was explained before creation. Full verification also required updating
+the old closures-api route-absence assertion, explained before the edit: the new route
+requires CSRF (403), while unimplemented aliases still return 404. No application
+change or assertion weakening was needed. No dependency/authentication/UI changes.
+
+Created:
+
+- `apps/api/src/modules/portfolio/capital.ts`
+- `docs/adr/0023-declared-capital-outcome-application.md`
+- `packages/contracts/src/declared-capital-api.test.ts`
+- `packages/contracts/src/declared-capital-api.ts`
+- `packages/contracts/src/declared-capital.test.ts`
+- `packages/contracts/src/declared-capital.ts`
+- `packages/contracts/tests/declared-capital-fixtures.ts`
+- `packages/database/src/portfolio-capital.ts`
+- `packages/strategy-core/src/declared-capital/index.test.ts`
+- `packages/strategy-core/src/declared-capital/index.ts`
+- `tests/e2e/capital.spec.ts`
+- `tests/integration/capital-api.test.ts`
+- `tests/integration/declared-capital-capacity.test.ts`
+- `tests/integration/declared-capital.test.ts`
+- `tests/support/declared-capital-fixtures.ts`
+
+Modified:
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/service.ts`
+- `apps/api/src/routes/v1/portfolios.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-accounting.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-purchases.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/integration/accounting-api.test.ts`
+- `tests/integration/closures-api.test.ts`
+
+## Phase 11D-4B charge amendments and accounting - 2 December 2026
+
+- **Authorization:** all five discovery defaults approved. Closed-position charges-only
+  PATCH /api/v1/trades/:tradeId and both owner-private position accounting GET routes;
+  FINAL to INCOMPLETE is audited and immediately withdraws available current net.
+  Accounting assessments remain versioned/revisable. Capital/reinvestment application,
+  sequence advancement, financial UI and production screening remain excluded.
+- **Implementation:** pure declaredAccounting replay and shared exact net-only arithmetic;
+  per-execution original charges/revisions, current views, complete assessment lineage,
+  audit history and immutable durable receipts. Initial all-FINAL closure is assessed
+  read-only at revision zero. Positive, zero and negative net remain exact; no unknown
+  charge is substituted with zero, fee category/rate inferred or new rounding added.
+- **Persistence/security:** v5 extends guarded audit/event/receipt branches in existing
+  collections. Original physical trades, source declarations, positions, creation and
+  closure evidence and old receipts remain unchanged. Owned snapshot transactions
+  fence live identity/parent, stream/financial/allocation and current charge/accounting
+  revisions. All current reads verify complete original/charge evidence and financial
+  control consistency. Current accounting refuses authoritative applied outcomes.
+  Admin has no private bypass; shared CSRF, Origin, rate/body limits and no-store remain.
+- **History:** 256 purchases plus one sale, 1,024 amendments and 4,194,304 serialized
+  JSON UTF-16 code units for complete replay admission; no pruning. Audit pagination
+  uses a1_ accounting revisions, independent of distributed ObjectId ordering.
+- **Deviation from discovery:** immutable physical trades plus append-only current
+  projections replace proposed mutable trade documents. This preserves exact original
+  receipt replay and requires only three validator extensions. Separate synthetic
+  capacity setup is excluded from production and never populates development/Atlas.
+- **Development verification so far:** initial strict narrowing/test import errors and
+  refined-Zod DTO pick composition were corrected. First focused run stopped before
+  tests due to DTO composition; a rebuilt run passed 112/117 with five API audit
+  failures caused by a contract added after that run's package build. Fresh focused
+  verification passed 117/118 including capacity; its remaining synthetic capital
+  outcome was bound to another position. The next run passed 124/125 and exposed an
+  obsolete identifier in that fixture correction. The binding is now explicit and
+  asserted. No authorization assertion, transaction budget or timeout was weakened.
+  Early workspace TypeScript and zero-warning ESLint passed; the final complete
+  results below supersede those development checks. Older results remain dated evidence.
+- **Final focused verification:** 126/126 tests across seven files passed (85.73s
+  Vitest / 110.30s root command, exit 0), including all 257 executions at amendment
+  1024, zero-write rejection of 1025, a 100-trade page, exact net/demotion and private
+  access/recovery cases. Final ESLint passed with zero warnings (25.36s, exit 0);
+  workspace formatting and scope/credential checks passed. Source is frozen at 379
+  TypeScript files; all unrelated task-start files and four specifications match.
+- **First complete Vitest attempt:** 2,395 tests across 120 files passed, but one
+  worker failed before starting because Windows locked expect-type/dist/branding.js
+  (EBUSY). One unhandled infrastructure error, exit 1; this is NOT a complete passing
+  run. Duration 891.70s / root 923.30s. An independent Node read of the unchanged
+  dependency succeeded. The complete unchanged rerun passed as recorded below; the same
+  worker configuration, assertions and budgets were retained. No application fix or
+  skip was used for this issue.
+- **Complete Vitest rerun (2 December 2026):** **2,405/2,405 tests across 121 files**
+  passed, zero failures, skips or unhandled errors, native exit 0. Vitest duration
+  1,790.51s; root command 1,866.20s. This adds 106 tests and six files to the dated
+  first Phase 11D-4 result. All 379 frozen TypeScript fingerprints remain unchanged.
+  Existing purchase/sale, authentication, invitation, import, governance, exact-engine
+  and web regressions are included. Final static/build/browser closeout also passed.
+- **Final static/build verification (2 December 2026):** workspace TypeScript passed
+  (212.64s, exit 0), zero-warning ESLint passed (25.36s, exit 0) and the complete
+  production build passed (143.69s, exit 0). No new dependencies or package changes
+  were introduced by this task. Formatting/diff and scoped credential checks passed.
+- **Complete compiled Playwright verification (2 December 2026):** **84/84 passed**,
+  42 desktop Chromium and 42 mobile Chromium, zero failures, skips, flaky results,
+  retries or report errors. Browser duration 844.997s; root including compiled-server
+  preparation 945.73s, native exit 0. The new charge/net/demotion/receipt/private-read
+  workflow passed in both projects, alongside authentication, invitations, imports,
+  public pages and existing responsive/theme/keyboard regressions. Isolated loopback
+  replica sets, artificial records and mocked mail only; both managed ports closed.
+- **Preservation:** all 379 frozen TypeScript source fingerprints match the passing
+  checks. All unrelated task-start files, four approved specifications, dependencies
+  and package manifests are unchanged. Generated next-env bytes restored exactly.
+  Scoped credential scanning found only two unchanged pre-existing placeholders;
+  local API/web environment files remain Git-ignored. No secrets were printed.
+  Both managed test ports closed; only the resolved, reparse-point-checked task-owned
+  disposable temporary directory was removed. Prior logs/baselines remain ignored.
+- **Operational limits:** no actual private storage preparation or Atlas access.
+  Recognized v4 upgrades are explicit and dry-run-first; unknown drift and runtime
+  repair refuse. Charges remain USER_DECLARED/UNVERIFIED/UNASSESSED and non-actionable.
+  No real email/order, source import, commit, push or deployment.
+
+### Phase 11D-4B exact task inventory
+
+37 task paths (14 created / 23 modified); all prior work preserved.
+
+Created:
+
+- `apps/api/src/modules/portfolio/accounting.ts`
+- `docs/adr/0022-declared-charge-revisions-and-accounting.md`
+- `packages/contracts/src/declared-accounting-api.test.ts`
+- `packages/contracts/src/declared-accounting-api.ts`
+- `packages/contracts/src/declared-accounting.test.ts`
+- `packages/contracts/src/declared-accounting.ts`
+- `packages/database/src/portfolio-accounting.ts`
+- `packages/strategy-core/src/declared-accounting/index.test.ts`
+- `packages/strategy-core/src/declared-accounting/index.ts`
+- `tests/e2e/accounting.spec.ts`
+- `tests/integration/accounting-api.test.ts`
+- `tests/integration/declared-accounting-capacity.test.ts`
+- `tests/integration/declared-accounting.test.ts`
+- `tests/support/declared-accounting-fixtures.ts`
+
+Modified:
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/service.ts`
+- `apps/api/src/routes/v1/portfolios.ts`
+- `apps/api/src/routes/v1/trades.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/contracts/src/trade-api.ts`
+- `packages/contracts/tests/declared-fixtures.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-purchases.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `packages/strategy-core/src/math/portfolio.test.ts`
+- `packages/strategy-core/src/math/portfolio.ts`
+
+## First Phase 11D-4 stage: declared full sale - 2 December 2026
+
+- **Scope:** POST `/api/v1/trades/sells`, existing owner-private trade/audit/position
+  reads and initial closed accounting status. Complete bounded history supports 256
+  purchases plus one full sale, with no truncation or synthetic verification. All
+  records remain USER_DECLARED, UNVERIFIED, UNASSESSED and non-actionable.
+- **Calculation:** separate pure closure fold reuses purchase folding and exact
+  rational arithmetic. Full quantity, exact at/above-target price, explicit compatible
+  declared units, strictly ordered actual execution instants and six revision fences
+  are required. Strict position/capital reducers remain unchanged. No target-touch
+  evidence is fabricated; no cash solvency, tick, fee or rounding rule is added.
+- **Accounting boundary:** CLOSED_AWAITING_CHARGES or READY_TO_FINALIZE reports
+  initial per-execution completeness only. Net gain remains NOT_CALCULATED and
+  capitalApplied false. Allocation amounts, accepted trigger and sequence stay
+  unchanged. No charge mutation, outcome application or advancement route exists.
+- **Persistence/security:** storage v4 adds concrete guarded closure variants and
+  unique sale/closure constraints. Known v3 upgrades are explicit/dry-run-first;
+  ordinary reads and requests never repair storage. Transactions preserve live
+  session/active membership/owner checks, receipt-before-stale recovery, atomic
+  audit/event/receipt writes and full execution evidence validation. Admin has no
+  ownership bypass. Missing purchase trade/audit evidence fails before sale writes;
+  closed reads validate all purchases plus the sale.
+- **Complete Vitest verification (2 December 2026):** **2,299/2,299 tests across
+  115 files** passed with zero failures, skips or unhandled errors, native exit 0.
+  Vitest duration 1,447.67s; root command including package builds 1,474.49s.
+  This is 94 additional tests and five additional files compared with the dated
+  Phase 11D-3 full run. The capacity test posts a full sale after 256 complete
+  synthetic purchases and reads all 257 executions/audits without pruning or
+  capital application. Existing authentication, invitations, imports, approval,
+  strategy and purchase regressions remain covered. No assertions, transaction
+  budgets or timeouts were weakened.
+- **Development verification:** focused contract/pure/purchase regressions passed
+  76/76. Integration plus existing portfolio checks initially passed 155/156; its
+  sole failure was the superseded sales-404 assertion, corrected because this route
+  now exists. Capacity plus corrected regressions passed 78/78. Initial extraction
+  import errors were corrected before full verification. Review added pre-sale
+  complete trade/audit checks and two failure cases; the final full run includes them.
+  Final workspace TypeScript passed (79.70s, exit 0), zero-warning ESLint passed
+  (47.02s, exit 0) and the complete production build passed (46.03s, exit 0).
+  Older results below remain explicitly dated evidence.
+- **Compiled browser verification (2 December 2026):** **82/82 Playwright tests**
+  passed together (41 desktop / 41 mobile), zero failures, skips, flaky outcomes,
+  retries or top-level errors. Report duration 381.382s; root command including
+  compilation/server startup 408.49s, exit 0. New full-sale/private-accounting workflow
+  passed through compiled Next in both projects, including original purchase/sale
+  receipts, second-sale denial, foreign-Admin denial, absent charge endpoint and
+  logout. Existing authentication, invitation, import, keyboard and 360/390/768/1440px
+  light/dark regressions passed. No new UI or manual visual-review claim is made.
+- **Scope deviations:** shared declared context extraction avoids duplicate receipt,
+  history and ownership handling. Added a separate maximum-history fixture/test to
+  verify 257 retained execution/audit records under unchanged transaction budgets.
+  Existing API tests changed only superseded route-absence expectations; security
+  coverage is retained. No dependencies, frontend or approved specification changes.
+- **Operational limits:** actual private storage still requires separately reviewed
+  v4 preparation and approved stock references. No real database was prepared. Only
+  the first declared sequence is supported. Corrections, charges, capital posting,
+  new sequences, UI and production screening remain deferred. No Atlas, real email,
+  order, commit, push or deployment.
+
+- **Final closeout (2 December 2026):** repository-wide formatting, explicit ADR
+  formatting, whitespace/diff, credential and scope checks passed. All 366 verified
+  TypeScript source fingerprints, the four approved specifications and all 419
+  task-start paths outside this task remain unchanged. Generated Next declarations
+  are restored to exact task-start bytes. Two credential-pattern matches are unchanged
+  recognized example/test URI placeholders; environment files remain ignored.
+  Branch `dev` and HEAD `e9dcc03` are unchanged; 70 accumulated pending paths remain,
+  with zero staged. All prior uncommitted work is preserved. Task ports 3100/4100
+  are closed; only the resolved, verified task-owned disposable database directory
+  was removed. No Atlas, actual order, real email, commit, push or deployment.
+
+### First Phase 11D-4 stage exact task inventory
+
+37 task files (12 created / 25 modified), preserving all prior work.
+
+Created:
+
+- `docs/adr/0021-declared-full-sale-and-accounting-lifecycle.md`
+- `packages/contracts/src/declared-closures.test.ts`
+- `packages/contracts/src/declared-closures.ts`
+- `packages/database/src/portfolio-closures.ts`
+- `packages/database/src/portfolio-declared-context.ts`
+- `packages/strategy-core/src/declared-closures/index.test.ts`
+- `packages/strategy-core/src/declared-closures/index.ts`
+- `tests/e2e/closures.spec.ts`
+- `tests/integration/closures-api.test.ts`
+- `tests/integration/declared-closures-capacity.test.ts`
+- `tests/integration/declared-closures.test.ts`
+- `tests/support/declared-closure-fixtures.ts`
+
+Modified:
+
+- `AGENTS.md`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/purchases.ts`
+- `apps/api/src/modules/portfolio/service.ts`
+- `apps/api/src/routes/v1/trades.ts`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-purchases.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/contracts/src/trade-api.test.ts`
+- `packages/contracts/src/trade-api.ts`
+- `packages/contracts/tests/declared-fixtures.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-purchases.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/integration/portfolio-api.test.ts`
+- `tests/integration/portfolio-repository.test.ts`
+- `tests/integration/trades-api.test.ts`
+- `tests/support/declared-purchase-fixtures.ts`
+
+## Phase 11D-3 declared purchases and private reads - 1 December 2026
+
+- **Implementation:** separate declared-purchase fold and additive browser-safe
+  record/receipt/API contracts; owner-private POST buys plus trade/list/audit/position
+  reads. Initial and additional purchases use shared exact arithmetic; declarations
+  remain USER_DECLARED, UNVERIFIED, UNASSESSED and non-actionable. Allocation targets
+  and accepted trigger references are unchanged. UNKNOWN units fail without writes;
+  an explicit positive initialized allocation is required. Sales, charge updates,
+  capital application, financial UI and production screening remain excluded.
+- **Persistence:** explicit storage v3 supports strict and declared records in existing
+  private collections, guarded model writes, bounded full-ledger replay, live membership,
+  six revision checks, atomic receipts/audits and durable unknown-commit recovery.
+  Recognized v1/v2 upgrades remain dry-run-first/operator-controlled; no Atlas command
+  was run. ADR 0020 records canonical API additions and the supported 256-buy history.
+- **Final application verification (1 December 2026):** workspace TypeScript,
+  zero-warning ESLint and production build passed. **2,205/2,205 Vitest across
+  110 files** passed, including **77 new tests** (22 contracts, 15 pure-fold,
+  38 repository/API and two storage-upgrade cases). Zero failures, skips or unhandled
+  errors; duration 635.36s, native command exit 0. **80/80 compiled Playwright**
+  passed (40 desktop / 40 mobile), zero failures/skips/flaky outcomes/retries or
+  top-level errors; report duration 327.104s, native command duration 356.19s, exit 0.
+  The new purchase/additional-buy/receipt/private-read/audit/foreign-Admin-denial/logout
+  workflow passed through Next in both projects. Existing 360/390/768/1440px,
+  light/dark, keyboard, login, authorization, invitation and import regressions passed.
+  Full production build command duration 72.23s. No dependencies or public UI changed.
+- **Development fixes:** initial Zod DTO-composition and strict test-type errors were
+  corrected. A focused run passed 48/49; its failure attempted a Mongoose-immutable
+  family change, corrected using explicit disposable native setup. A broader run
+  passed 167/168; unimplemented sales returned 401 due to router-wide guards, fixed
+  by guarding only implemented trade routes. Initial lint's unused test import was
+  removed. No assertion, production budget or timeout was weakened.
+- **First full run:** 2,196 tests across 109 files passed, but the login-page test
+  worker failed to start because OneDrive locked the installed undici dependency
+  (`EBUSY`). Vitest reported one unhandled infrastructure error and exit 1; this
+  is not a complete passing run. The dependency is independently readable again.
+  The full unchanged rerun passed as recorded above; no assertion, timeout or budget
+  was weakened.
+- **Preservation:** prior Phase 11C/11D-2 work remains uncommitted on `dev`; four
+  specifications and strict reducers/authentication runtime/lockfile match their
+  task-start fingerprints. Credentials are not printed. Environment files remain
+  ignored; credential scan matches are only existing placeholders/synthetic test URI.
+  No Atlas access, real data, email, broker order, commit, push or deployment.
+
+- **Final closeout:** **39 task files (18 created / 21 modified)**; full workspace
+  formatting, explicit ADR formatting, whitespace/diff and credential checks passed
+  on 1 December 2026. All 355 verified TypeScript fingerprints and four approved
+  specifications match; generated Next declarations are restored exactly. Two scan
+  matches are recognized existing example/test URI placeholders; no new credentials.
+  All other task-start paths remain unchanged. Zero staged files; branch `dev` and
+  HEAD `e9dcc03` unchanged. Task ports 3100/4100 are closed and only the verified
+  task-owned disposable database directory was removed. No Atlas operation or delivery.
+- **Limitations:** real private storage still needs separately reviewed v3 preparation
+  and server-approved stock references. No actual database was prepared. Only the first
+  declared open sequence and at most 256 purchases are supported. Non-null trigger
+  links, UNKNOWN units, incompatible references/strict streams, incomplete accounting
+  or corrupt history fail closed. No purchase UI, sales, charge corrections/finalization,
+  capital application or production screening is enabled.
+
+### Phase 11D-3 exact task file inventory
+
+- `AGENTS.md`
+- `apps/api/src/app.ts`
+- `apps/api/src/cli/portfolio-prepare.test.ts`
+- `apps/api/src/middleware/error-handler.ts`
+- `apps/api/src/modules/portfolio/README.md`
+- `apps/api/src/modules/portfolio/http-security.ts`
+- `apps/api/src/modules/portfolio/purchases.ts`
+- `apps/api/src/modules/portfolio/service.ts`
+- `apps/api/src/routes/v1/portfolios.ts`
+- `apps/api/src/routes/v1/trades.ts`
+- `apps/api/tests/portfolio-fixture.ts`
+- `docs/adr/0020-declared-purchase-persistence.md`
+- `docs/project_status.md`
+- `packages/contracts/src/declared-purchases.test.ts`
+- `packages/contracts/src/declared-purchases.ts`
+- `packages/contracts/src/index.ts`
+- `packages/contracts/src/portfolio.ts`
+- `packages/contracts/src/trade-api.test.ts`
+- `packages/contracts/src/trade-api.ts`
+- `packages/contracts/tests/declared-fixtures.ts`
+- `packages/database/README.md`
+- `packages/database/src/portfolio-models.ts`
+- `packages/database/src/portfolio-purchases.ts`
+- `packages/database/src/portfolio-record-schemas.ts`
+- `packages/database/src/portfolio-repository.ts`
+- `packages/database/src/portfolio-storage.ts`
+- `packages/strategy-core/README.md`
+- `packages/strategy-core/src/declared-purchases/index.test.ts`
+- `packages/strategy-core/src/declared-purchases/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/index.ts`
+- `tests/e2e/purchases.spec.ts`
+- `tests/integration/declared-purchases.test.ts`
+- `tests/integration/portfolio-api.test.ts`
+- `tests/integration/portfolio-repository.test.ts`
+- `tests/integration/portfolio-storage.test.ts`
+- `tests/integration/trades-api.test.ts`
+- `tests/support/auth-api-server.ts`
+- `tests/support/declared-purchase-fixtures.ts`
+
+## Phase 11D-2 policy and arithmetic foundation - 1 December 2026
+
+- **Final implementation:** ADR 0019 records all eight approved defaults. Browser-safe
+  declared-recording contracts remain separate from strict/persisted schemas. Shared
+  exact purchase/target, gain/reinvestment and serialization arithmetic is reused by
+  strict reducers without changing evidence, session, chronology, target-touch or
+  closure gates. No declaration reducer, financial API, storage upgrade, trade,
+  declared closure, charge mutation or capital application is activated.
+- **Final application verification:** **2,128/2,128 Vitest across 105 files**, including
+  **55 new tests (35 contracts / 20 arithmetic and strict regressions)**; **78/78
+  compiled Playwright (39 desktop / 39 mobile)**. Both final suites have zero failures
+  or skips; browser run has zero flaky outcomes/retries. Vitest duration **1019.18s**;
+  browser report duration **369.40s**, command duration **405.05s**, native exit 0.
+  Workspace TypeScript, final strategy types, full/final scoped zero-warning ESLint
+  and production build passed. No UI, locator, timeout or production-budget change
+  was made for the earlier intermittent failures, which are retained below.
+- **Final scope:** 15 Phase 11D-2 files (five created, ten modified), within 38 pending
+  repository paths including preserved Phase 11C work. No new dependency, API route,
+  database model/index/validator or configuration change. Four approved specifications
+  are unchanged. Next.js generated declarations were restored exactly; test ports
+  are closed and the exact task-owned disposable D: directory has been removed.
+- **Closeout:** full workspace formatting, explicit ADR formatting, whitespace/diff,
+  credential-pattern and source-preservation checks passed on 1 December 2026.
+  All 28 tested TypeScript fingerprints remain unchanged; four approved specification
+  hashes match; local environment files remain ignored/untracked; zero staged paths
+  and credential-pattern matches. Branch `dev` and HEAD `e9dcc03` are unchanged.
+  No Atlas access, real records/import/email, commit, push or deployment.
+
+### Phase 11D-2 files
+
+Created:
+
+- `docs/adr/0019-user-declared-transaction-recording.md`
+- `packages/contracts/src/manual-recording.ts`
+- `packages/contracts/src/manual-recording.test.ts`
+- `packages/strategy-core/src/math/portfolio.ts`
+- `packages/strategy-core/src/math/portfolio.test.ts`
+
+Modified:
+
+- `AGENTS.md`
+- `docs/project_status.md`
+- `packages/contracts/src/index.ts`
+- `packages/strategy-core/src/index.ts`
+- `packages/strategy-core/src/index.test.ts`
+- `packages/strategy-core/src/positions/index.ts`
+- `packages/strategy-core/src/capital-allocation/index.ts`
+- `packages/strategy-core/README.md`
+- `packages/database/README.md`
+- `apps/api/src/modules/portfolio/README.md`
+
+The export-inventory test is an explained verification-driven addition: it retains
+an exact expected namespace list and reserved-strategy checks, adding only the
+approved arithmetic namespace and function assertions. Module guides were updated
+to remove stale policy-approval blockers; their financial implementations stay deferred.
+
+### Verification chronology (including earlier unsuccessful attempts)
+
+- Owner explicitly approved all eight Phase 11D-1 recommended defaults. ADR 0019
+  documents the separate user-declared bookkeeping policy, exact units/evidence
+  boundaries, declared full-closure policy and later explicit capital outcome.
+- Implementation scope is additive browser-safe contracts, shared pure arithmetic
+  extraction and regression tests. No APIs, financial state transitions, storage
+  upgrade, declarations, closures or capital application are implemented here.
+- Existing 29 pending Phase 11C paths were fingerprinted before edits and preserved.
+  Verification was pending at the implementation start; older Phase 11C results
+  below remain dated evidence, separate from this phase's actual results.
+- Initial focused verification passed 349/349 tests across six files. Workspace
+  TypeScript and zero-warning ESLint passed; formatting, explicit ADR and diff checks
+  passed. A local log-wrapper Unicode output issue was corrected; native TypeScript
+  itself exited 0. Windows newline conversion in edited Markdown was also corrected.
+- First full Vitest run: **1,837 passed / 28 failed / 263 skipped out of 2,128**,
+  **89 passed / 16 failed files out of 105**, 853.88s test duration, native exit 1.
+  All 55 new tests passed. Fourteen integration files encountered MongoDB's explicit
+  524,288,000-byte minimum-disk-space check on C:. An existing replay permission
+  subprocess exceeded its unchanged 10s test budget. The explicit root export inventory
+  also needed the newly approved portfolioArithmetic namespace; its exact list and
+  function assertions were updated without removing reserved-module checks.
+- Complete recovery uses the same application code and assertions with the corrected
+  export inventory and task-owned D: fixture temporary storage. No transaction/parser/
+  test budgets or production configuration changed. Only two verified regenerable
+  Next.js cache directories were removed to recover system-drive build space;
+  all source/specifications and existing project changes were preserved.
+  Full recovery, production build and compiled Playwright were pending at that point.
+- First D: recovery completed **2,127 passed / one failed / zero skipped out of
+  2,128**, **104 passed / one failed files out of 105**, 897.09s test duration,
+  native exit 1. Disk-space setup failures cleared; all 55 new tests, the corrected
+  export catalog and the unchanged replay permission test passed. The only failure
+  was the existing import-runner preview setup returning 503 instead of 200.
+- That exact runner case passed unchanged in an isolated diagnostic (one passed,
+  17 intentionally filtered tests, 8.10s). A final complete, unfiltered D: run now
+  uses the same 28 fingerprinted TypeScript sources and already-built packages;
+  no application change or limit increase was made for the intermittent 503.
+- Final complete unfiltered Vitest passed **2,128/2,128 tests across 105 files**,
+  **zero failures/skips/pending/TODO**, **1019.18s** test duration, native exit 0.
+  All 55 new tests and all prior failures passed together. The final run used the
+  unchanged 28 TypeScript source fingerprints, including the exact export inventory
+  correction, on disposable D: storage. No application code, timeout, assertion or
+  production budget was altered to clear environmental failures. Final targeted
+  types/lint, production build, compiled browser verification and closeout checks
+  are now running/pending; earlier failed attempts remain recorded above.
+- Final strategy-package TypeScript and scoped zero-warning ESLint passed after
+  the export-test correction (12.39s and 28.28s). Complete workspace production build
+  passed, native exit 0, 99.17s. It retains the existing route inventory and no new
+  financial HTTP route. Full compiled Playwright is now running with retries disabled,
+  cached Chromium, mocked email and disposable D: fixtures.
+- First complete compiled Playwright run: **76 passed / two failed / zero skipped**,
+  retries disabled, native exit 1 (833.61s command duration; browser summary 13.3m).
+  Both failures were existing desktop import tests: the mocked blocked-preview
+  assertion found a request still in progress before its button rendered, and an
+  anonymous page navigation exceeded the unchanged 30s test limit. Their mobile
+  counterparts and the direct import/proxy/authorization cases passed. No UI, locator,
+  application code or timeout changes were made. A second complete compiled run is
+  being executed unchanged; first-run diagnostics are retained under ignored tooling.
+- No Atlas access, real records/import/email, commit, push or deployment.
+
+## Phase 11C private planning APIs — 1 December 2026
+
+- **Final outcome:** Seven private planning/metadata routes implemented with explicit
+  DTOs, live server-owned identity, owner/family/parent isolation, CSRF/Origin/no-store,
+  revision fencing and durable UUID receipts. Exact initial targets reuse the pure
+  initializer, require approved ACTIVE stock references, and create no trades,
+  positions, capital outcomes or accepted triggers. Storage preparation stays explicit.
+- **Final verification:** 2,073/2,073 Vitest across 103 files and **78/78 compiled
+  Playwright** (39 desktop/39 mobile) passed. Playwright duration **428.19s / 7.1m**,
+  native exit 0, with zero failures/skips/flaky tests/retries. Existing four widths
+  (360/390/768/1440), both themes, keyboard and auth/invitation/import proxy flows
+  remain verified. Workspace production build, TypeScript, post-harness tools check,
+  zero-warning ESLint, workspace/ADR formatting and whitespace checks passed.
+  Prior failed/incomplete attempts and the startup-only fixture fix are retained below.
+- Both task-owned browser ports closed; generated Next declarations restored.
+  Final audit confirms all 21 tested source fingerprints unchanged, exactly 29 pending
+  paths, no staged paths, no credential-pattern matches, and no approved-specification
+  or frontend diffs. Local environment files remain ignored/untracked. The two
+  explicitly verified task-owned temporary test directories were cleaned after all
+  their database processes stopped; unrelated processes/files were preserved.
+  No Atlas access, real preparation/records/import/email, commit, push or deployment.
+  No frontend/source-specification edits or new external dependencies. Only the internal
+  database-to-strategy workspace link was added. This is locally verified planning
+  infrastructure, not production trading readiness.
+
+- Started from clean `dev` at `e9dcc03`. Implementing owner-private portfolio
+  create/list/detail/rename and initial stock-allocation APIs. No destructive lifecycle,
+  portfolio UI, transaction recording or production screening activation.
+- Reusing existing session/CSRF/Origin and owned database runtime, transactional
+  fences/receipts and exact capital policy. Extracted the existing pure initial-target
+  projection so planning needs no invented execution/calendar basis. Added one
+  internal database-to-strategy workspace dependency; pnpm reused installed packages
+  (zero downloads). No external dependency/version changes.
+- Stock initialization requires ACTIVE metadata and an exact server-owned approved
+  reference fingerprint. No synthetic reference seeding or screening requirement.
+  Native audit validators gain a recognized explicit v1-to-v2 preparation upgrade;
+  ordinary requests fail closed until storage is prepared. No Atlas command was run.
+- Verification is in progress; earlier Phase 11B results below are dated evidence,
+  not a claim that this implementation has passed those checks.
+- First focused run passed **222/222 across seven files in 214.67s**, native exit 0.
+  First TypeScript run failed on the CLI test's old storage-version literal; updated
+  the fixture for v2 and the additive upgrades report. Additional live-revocation,
+  uncertainty, empty-stream and pagination tests were added after this focused run;
+  their final verification is still pending.
+- Second TypeScript run passed all package/application checks but found two
+  integration-helper type errors (unknown request body and inferred UUID-literal key).
+  Corrected only those helper annotations. Final complete `pnpm typecheck` and
+  zero-warning `pnpm lint` passed, native exit 0. Full serial Vitest is now running.
+- Scope is 28 files (seven created, 21 modified), excluding generated Next declaration
+  noise, which will be restored after compiled verification. Preliminary scoped
+  credential-pattern review found no matches; four approved specifications and all
+  frontend source are unchanged. This is not a production readiness claim.
+- First complete serial Vitest run: **2,066 passed / three failed out of 2,069
+  collected tests**, **99 passed / four failed files out of 103**, **1,098.28s**,
+  native exit 1. A workspace component file failed to load with an EBUSY dependency
+  read, omitting its four tests. Existing import/generation preview requests returned
+  503 in two tests; an existing reference idempotency test hit a MongoDB commit time
+  limit. All **59 new Phase 11C tests passed**, including 39 API tests. Investigating
+  unchanged affected files before a full rerun; no guards/budgets/assertions weakened.
+- Unchanged four-file diagnostic: **68 passed / one failed out of 69 tests**, three
+  passed/one failed files, **320.00s**, native exit 1. All original failures passed;
+  a different existing generation-reader case exceeded its unchanged 30s test budget.
+  No application/security/assertion change was justified by these non-repeating
+  failures. Complete unchanged Vitest rerun now uses task-owned D: temporary storage
+  for disposable fixtures; already-built packages and all source fingerprints remain
+  identical. No test is filtered/skipped and no time/resource limit is increased.
+- The D: rerun passed all generation tests, but the next replica-set process failed
+  its default 10s launch deadline (loopback ECONNREFUSED), preventing 33 import tests
+  from starting. Interrupted that already-invalid task-owned run; it is not a passing
+  result. Installed library declarations confirm `instanceOpts.launchTimeout` is the
+  process-start allowance. Added an explicit **60s disposable test-process startup**
+  allowance in `tests/support/mongo.ts`; this is an explained extra test-harness file.
+  Production transaction/commit, parser and 30s individual-test budgets are unchanged.
+  Full verification must rerun after this test-only change.
+- Final complete serial Vitest passed **2,073/2,073 tests across 103 files in
+  678.99s**, native exit 0, with **zero failures, skipped/pending or TODO tests**.
+  All 59 new Phase 11C tests passed: 39 API, 18 contract, one pure initialization
+  and one shared-runtime lifecycle case. All earlier failures passed together in
+  this complete run. No production code, assertion or production budget was changed
+  to address those environmental failures; only disposable process startup changed.
+  Complete workspace production build passed, native exit 0. Browser and final audit
+  results were still pending at that point and are now recorded in the final outcome.
+- Final application/package TypeScript remains passed; post-harness `tsc -p
+tsconfig.tools.json --noEmit` and full zero-warning ESLint also passed, native exit 0.
+  The new full run fingerprints all 21 changed TypeScript/TSX files. Final scope is
+  **29 files (seven created, 22 modified)** including the explained startup fixture.
+  - Created `apps/api/src/modules/portfolio/service.ts`,
+    `apps/api/src/modules/portfolio/README.md`, `apps/api/src/routes/v1/portfolios.ts`,
+    `packages/contracts/src/portfolio-api.ts`, `packages/contracts/src/portfolio-api.test.ts`,
+    `tests/integration/portfolio-api.test.ts` and
+    `docs/adr/0018-private-portfolio-and-allocation-apis.md`.
+  - Modified `AGENTS.md`, `docs/project_status.md`, `apps/api/src/app.ts`,
+    `apps/api/src/server.ts`, `apps/api/src/middleware/error-handler.ts`,
+    `apps/api/src/modules/README.md`, `apps/api/src/modules/auth/runtime.ts`,
+    `apps/api/src/modules/auth/runtime.test.ts`, `apps/api/src/cli/portfolio-prepare.test.ts`,
+    `packages/contracts/src/capital-allocation.ts`, `packages/contracts/src/portfolio.ts`,
+    `packages/contracts/src/index.ts`, `packages/database/README.md`,
+    `packages/database/package.json`, `packages/database/src/portfolio-models.ts`,
+    `packages/database/src/portfolio-repository.ts`, `packages/database/src/portfolio-storage.ts`,
+    `packages/strategy-core/src/capital-allocation/index.ts`,
+    `packages/strategy-core/src/capital-allocation/index.test.ts`, `pnpm-lock.yaml`,
+    `tests/integration/portfolio-repository.test.ts` and `tests/support/mongo.ts`.
 
 ## Git delivery — 1 December 2026
 
@@ -2363,7 +4646,8 @@ application tests were not rerun solely for committing and pushing this work.
 
 ## Repository and delivery snapshot
 
-- Working branch: `dev`, tracking `origin/dev`.
+- Working branch: `dev`, tracking `origin/dev`. Phase 11C/11D-2/11D-3 work remains
+  uncommitted; Phase 11D-3 made no Git delivery and left HEAD `e9dcc03` unchanged.
 - Latest implementation delivery: Phase 10D/10E-2/10F-2 and Phase 11B in `706c02e`,
   pushed to `origin/dev` on 1 December 2026; exact remote hash verified. Local
   2,014 Vitest and 78 compiled Playwright results are retained as dated evidence;
@@ -2402,17 +4686,17 @@ secrets. Local ignored tools are optional; fresh clones should follow the README
 
 ## Pending implementation
 
-| Area                        | State                                                                                                                                                                                                          |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Invite-only authentication  | Login/session/logout/CSRF, authorization and invitations implemented; recovery and actual business APIs remain pending                                                                                         |
-| Persistence                 | Identity/market/import storage plus Phase 11B private portfolio contracts, models and metadata/control repositories implemented; financial posting, public APIs and real reference provisioning remain pending |
-| Market-data imports         | Contracts/parser/preview/confirmation, versioned storage, bounded runner and Admin import UI implemented and locally verified; independently reviewed reference provisioning remains pending                   |
-| Screening and strategies    | Pure engines and read-only published diagnostics implemented; real source/derived-readiness authority, public integration, persistence and native parity remain pending                                        |
-| Private application screens | Authenticated shell and unavailable-state Dashboard UI complete; live Dashboard data, screener, watchlists, stock detail, portfolio and trades pending                                                         |
-| Portfolio accounting        | Pure positions/capital/replay and private storage foundation implemented; actual financial posting, user-declared recording policy, reconciliation execution and business APIs remain pending                  |
-| Notifications               | Invitation-only synchronous Resend adapter implemented; trading notifications, durable outbox and scheduled digest remain pending                                                                              |
-| Operations                  | No Vercel/Render deployment, production configuration, backup/restore verification, or operational monitoring                                                                                                  |
-| Later research              | Bounded synthetic revised-history replay implemented; historically faithful backtests and strategy comparisons remain deferred                                                                                 |
+| Area                        | State                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Invite-only authentication  | Login/session/logout/CSRF, authorization and invitations implemented; recovery and actual business APIs remain pending                                                                                                                                                                                                                                                                                                                                                                                |
+| Persistence                 | Identity/market/import and private portfolio storage plus owner-private metadata/initial-allocation APIs implemented; declared purchases/full sales, audited closed-charge amendments, private versioned net-accounting reads and explicit sequence-1 and sequence-2 capital application implemented; first-to-second and second-to-third advancement implemented; sequence-3 purchases/full closure implemented; third charges/net accounting/capital, later APIs and real references remain pending |
+| Market-data imports         | Contracts/parser/preview/confirmation, versioned storage, bounded runner and Admin import UI implemented and locally verified; independently reviewed reference provisioning remains pending                                                                                                                                                                                                                                                                                                          |
+| Screening and strategies    | Pure engines and read-only published diagnostics implemented; real source/derived-readiness authority, public integration, persistence and native parity remain pending                                                                                                                                                                                                                                                                                                                               |
+| Private application screens | Authenticated shell and unavailable-state Dashboard UI complete; live Dashboard data, screener, watchlists, stock detail, portfolio and trades pending                                                                                                                                                                                                                                                                                                                                                |
+| Portfolio accounting        | Pure positions/capital/replay, private storage and initial planning-allocation APIs implemented; declared purchases/full sales and revisable exact net accounting with audited charges and sequence-1/sequence-2 capital application implemented; first-to-second and second-to-third advancement implemented; sequence-3 purchases/full closure implemented; third charges/net accounting/capital, reconciliation and UI remain pending                                                              |
+| Notifications               | Invitation-only synchronous Resend adapter implemented; trading notifications, durable outbox and scheduled digest remain pending                                                                                                                                                                                                                                                                                                                                                                     |
+| Operations                  | No Vercel/Render deployment, production configuration, backup/restore verification, or operational monitoring                                                                                                                                                                                                                                                                                                                                                                                         |
+| Later research              | Bounded synthetic revised-history replay implemented; historically faithful backtests and strategy comparisons remain deferred                                                                                                                                                                                                                                                                                                                                                                        |
 
 Live market-data feeds and broker order execution are not part of the current
 approved milestone. Do not introduce them implicitly.
@@ -2448,12 +4732,14 @@ approved milestone. Do not introduce them implicitly.
 
 ## Recommended next milestone
 
-Phase 11A discovery and Phase 11B private storage implementation establish the
-foundation for separately approved Phase 11C owner-private portfolio metadata APIs.
-Their public DTOs, authentication/CSRF/Origin/rate limits and command/error mapping
-must be reviewed before implementation. Phase 11D must separately establish
-user-declared recording and evidence policy before financial submissions; strict
-position reducers remain unchanged. Actual position/capital posting, correction/rebuild,
+Capacity investigation/design review for the third charge-accounting closeout is required
+before further implementation or renewed verification. Two complete standalone capacity
+runs passed, but the full-suite capacity run failed two ten-second transaction budgets.
+Preserve all evidence and limits. Third capital application is not the current next
+implementation step until this blocker is resolved and all gates actually pass.
+
+Strict position/capital
+reducers retain their original independent evidence requirements. Correction/rebuild,
 corporate-action/exceptional-sale reconciliation, audit checkpointing and production
 backup/retention remain future work. Historically faithful replay, live-state integration
 and production activation remain separate decisions. Pure financial proposals and
@@ -2477,6 +4763,81 @@ needs a verified sender domain and a reachable HTTPS application origin. This re
 authorize starting another milestone or deploying the application.
 
 ## Recent progress
+
+9 December 2026: Added approved third charge accounting under ADR 0032/v15. Focused
+118/118 and standalone capacity 57/57 twice passed; final TypeScript/lint passed before
+browser-only fixture review. Full Vitest was stopped for mandatory capacity review:
+55/57 capacity cases passed, two TRANSACTION_BUDGET failures. Build/compiled browser
+gates did not run. No performance workaround, real storage, Atlas, email or Git delivery.
+See the current section for exact evidence, limitations and required owner decision.
+
+8 December 2026: Completed owner-approved declared third full-sale closure and
+private reads under ADR 0031/v14. Final complete Vitest 3,291/164 files, compiled
+Playwright 102/102 and capacity 41/41 passed with unchanged limits. Initial Windows
+EBUSY full-gate failure is retained above; unchanged full rerun passed. TypeScript,
+lint, build, format, diff, credentials and preservation checks passed. No real DB
+preparation, Atlas, real email, Git delivery or deployment. Next: separately approved
+read-only discovery for third-sequence charge finalization and net accounting.
+
+5 December 2026 sequence-2 capital: 43 task files (12 created / 31 modified) add
+explicit successor-only one-third/HALF_UP application, v11 preparation, applied views
+and complete historical receipt recovery. Full Vitest 2,993/2,993 across 152 files and
+compiled Playwright 96/96 passed with zero failures/skips/retries; maximum histories
+passed with unchanged budgets. TypeScript, zero-warning lint and production build
+passed. Final formatting/diff, credential and preservation checks passed. No Atlas, non-test writes,
+real email, sequence 3, reconciliation execution, UI, commit, push or deployment.
+
+2 December 2026 Phase 11D-4C-2: 36 task files (15 created / 21 modified) add
+owner-private explicit capital POST/GET, declared exact one-third/HALF_UP outcome
+calculation, guarded v6 storage, applied accounting and immutable audit/receipt recovery.
+Full Vitest 2,497/2,497 across 127 files and compiled Playwright 86/86 passed with zero
+failures/skips; browser retries/flaky results/report errors were zero. Final TypeScript,
+zero-warning ESLint, production build, formatting/diff and scoped credential/preservation
+checks passed. First full attempt exposed an obsolete
+route-absence assertion and Windows dependency EBUSY; targeted repair and the complete
+rerun passed without application or budget/isolation changes. The shared synthetic
+fixture and legacy test update are documented deviations. Prior work/specifications
+remain preserved. First sequence only; all declarations remain USER_DECLARED/UNVERIFIED.
+Actual v6 preparation requires separate operator approval. No Atlas, real email/order,
+sequence advancement, reconciliation execution, UI, commit, push or deployment.
+
+2 December 2026 Phase 11D-4B: 37 task files (14 created / 23 modified) add
+charges-only PATCH, both private accounting GETs, immutable audited charge history,
+exact revisable net, FINAL-to-INCOMPLETE withdrawal and both hard history bounds.
+Full Vitest 2,405/2,405 across 121 files and compiled Playwright 84/84 passed with
+zero failures/skips; Playwright had no retries/flaky results/report errors. TypeScript,
+zero-warning ESLint, production build, formatting/diff and scoped credential/preservation
+checks passed. An initial full Vitest attempt hit a Windows dependency EBUSY lock;
+the complete unchanged rerun passed. Previous work and all four specifications are
+preserved. Storage v5 requires separate explicit operator preparation; none was run.
+All declarations remain USER_DECLARED/UNVERIFIED/UNASSESSED and non-actionable.
+Capital application, reinvestment, sequence advancement, UI and production screening
+remain deferred. No Atlas, real mail/order, commit, push or deployment.
+
+2 December 2026 first Phase 11D-4 stage: declared full-sale posting and private
+closed/accounting-status reads completed in 37 task files (12 created / 25 modified),
+preserving prior work. Full Vitest 2,299/2,299 across 115 files and compiled
+Playwright 82/82 passed with zero failures/skips/retries; TypeScript, zero-warning
+ESLint, production build, formatting/diff and scoped credential/preservation checks
+passed. Complete 256-buy-plus-sale history is supported. Declarations remain
+USER_DECLARED/UNVERIFIED; net accounting, charge editing, capital application,
+sequence advancement, UI and screening remain deferred. Actual storage needs separate
+v4 preparation. No Atlas, real email/order, commit, push or deployment.
+
+1 December 2026 Phase 11D-3: 39-file declared purchase/private-read milestone
+completed with prior work preserved. Full Vitest 2,205/2,205 (77 new) and compiled
+Playwright 80/80 passed; TypeScript, zero-warning lint, build, formatting/diff,
+credential and source-preservation checks passed. Initial OneDrive EBUSY worker
+failure cleared on a complete unchanged rerun. All declarations remain USER_DECLARED
+and UNVERIFIED; sales, charge corrections and capital application remain deferred.
+No Atlas, real email/order, screening activation, commit, push or deployment.
+
+1 December 2026 Phase 11C: 29-file private planning API milestone completed; 59 new
+tests, final full Vitest 2,073/2,073 across 103 files and compiled Playwright 78/78
+passed with zero failures/skips. TypeScript, ESLint, build, formatting/diff and scoped
+security checks passed. Earlier resource failures and the explicit test-only 60s
+MongoDB startup allowance are documented above. No actual transaction recording,
+Atlas, real email/import, production screening, commit, push or deployment.
 
 1 December 2026 delivery: reviewed and committed the 47-file trading-engine/replay
 and private-storage bundle as `706c02e`, pushed to `origin/dev`, and verified its
@@ -2555,3 +4916,10 @@ or claim approval, test success, commits, pushes, or deployments without evidenc
 | 29 November 2026 | Phase 9E-3B approval/audit foundation completed in 24 files: 76 new tests, 1218/1218 full Vitest and 78/78 compiled Playwright passed, with typecheck/lint/build/format/diff/security checks. Exact-package global capabilities default to none; immutable evidence, audit policy snapshots, transactional fencing and revocation/idempotency are implemented. Diagnostics remain UNATTESTED/DEFERRED/non-actionable. No real approval, Atlas access, email, import, commit, push or deployment. |
 
 | 30 November 2026 | Phase 9E-3C internal trusted-readiness foundation completed in 19 scoped files, preserving 9E-3B work: 72 new tests; final serial Vitest 1290/1290 across 85 files and compiled Playwright 78/78 passed with zero failures/skips. Typecheck/lint/build/format/diff/security checks passed. Initial export assertion corrected and one worker-start failure cleared on complete rerun. Real completion authority remains unimplemented; production READY/ELIGIBLE is disabled, diagnostics unchanged and persistence DEFERRED. No Atlas, real grants/imports, email, commit, push or deployment. |
+
+6 December 2026 sequence-2-to-3 advancement: 36 task files (11 created / 25 modified),
+explicit v12, complete retained-history proof and exact legacy/successor receipts.
+Final verification: 3,094 Vitest tests/156 files, 98 compiled browser tests and 22
+maximum-capacity tests passed, plus TypeScript, ESLint and production build. No new
+financial operation, Atlas access, email, Git delivery or deployment. Formatting and
+final preservation review are recorded in the current milestone section.

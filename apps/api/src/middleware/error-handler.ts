@@ -4,6 +4,7 @@ import { ZodError } from 'zod';
 import { AuthError } from '../modules/auth/service.js';
 import { InvitationError } from '../modules/invitations/types.js';
 import { ImportError } from '../modules/imports/service.js';
+import { PortfolioApiError } from '../modules/portfolio/service.js';
 
 export function sendError(response: Response, status: number, code: ApiErrorCode, message: string) {
   const requestId = String(response.getHeader('x-request-id'));
@@ -11,7 +12,9 @@ export function sendError(response: Response, status: number, code: ApiErrorCode
   response
     .status(status)
     .json(
-      /^\/api\/v1\/(auth|invitations|imports|stocks)(\/|\?|$)/.test(response.req.originalUrl)
+      /^\/api\/v1\/(auth|invitations|imports|stocks|portfolios|trades)(\/|\?|$)/.test(
+        response.req.originalUrl,
+      )
         ? { error: body.error }
         : body,
     );
@@ -30,18 +33,24 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, request, respo
   if (
     error instanceof AuthError ||
     error instanceof InvitationError ||
-    error instanceof ImportError
+    error instanceof ImportError ||
+    error instanceof PortfolioApiError
   ) {
     response.status(error.status).json({
       error: {
         code: error.code,
         message: error.message,
         requestId: String(response.getHeader('x-request-id')),
+        ...(error instanceof PortfolioApiError && error.details ? { details: error.details } : {}),
       },
     });
     return;
   }
-  if (/^\/api\/v1\/(auth|invitations|imports|stocks)(\/|\?|$)/.test(request.originalUrl)) {
+  if (
+    /^\/api\/v1\/(auth|invitations|imports|stocks|portfolios|trades)(\/|\?|$)/.test(
+      request.originalUrl,
+    )
+  ) {
     const oversized = error instanceof Error && 'status' in error && error.status === 413;
     const status = oversized
       ? 413
@@ -55,17 +64,21 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, request, respo
         code:
           status === 422 || status === 400 || status === 413
             ? 'VALIDATION_ERROR'
-            : /^\/api\/v1\/(imports|stocks)(\/|\?|$)/.test(request.originalUrl)
-              ? 'MARKET_STORAGE_UNAVAILABLE'
-              : request.originalUrl.startsWith('/api/v1/invitations')
-                ? 'INVITATION_UNAVAILABLE'
-                : 'AUTH_UNAVAILABLE',
+            : /^\/api\/v1\/(portfolios|trades)(\/|\?|$)/.test(request.originalUrl)
+              ? 'PORTFOLIO_STORAGE_UNAVAILABLE'
+              : /^\/api\/v1\/(imports|stocks)(\/|\?|$)/.test(request.originalUrl)
+                ? 'MARKET_STORAGE_UNAVAILABLE'
+                : request.originalUrl.startsWith('/api/v1/invitations')
+                  ? 'INVITATION_UNAVAILABLE'
+                  : 'AUTH_UNAVAILABLE',
         message:
           status === 422 || status === 400 || status === 413
             ? 'Request validation failed.'
-            : /^\/api\/v1\/(imports|stocks)(\/|\?|$)/.test(request.originalUrl)
-              ? 'Market operations are temporarily unavailable.'
-              : 'Sign-in is temporarily unavailable.',
+            : /^\/api\/v1\/(portfolios|trades)(\/|\?|$)/.test(request.originalUrl)
+              ? 'Private portfolio operations are temporarily unavailable.'
+              : /^\/api\/v1\/(imports|stocks)(\/|\?|$)/.test(request.originalUrl)
+                ? 'Market operations are temporarily unavailable.'
+                : 'Sign-in is temporarily unavailable.',
         requestId: String(response.getHeader('x-request-id')),
       },
     });

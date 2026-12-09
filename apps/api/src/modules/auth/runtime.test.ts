@@ -4,6 +4,8 @@ import {
   createAuthRepository,
   disconnectDatabase,
   verifyAuthStorage,
+  createPortfolioRepository,
+  preparePortfolioStorage,
 } from '@darvas/database';
 import type { DatabaseConnection } from '@darvas/database';
 import type * as Database from '@darvas/database';
@@ -15,6 +17,8 @@ vi.mock('@darvas/database', async (original) => ({
   createAuthRepository: vi.fn(),
   disconnectDatabase: vi.fn(),
   verifyAuthStorage: vi.fn(),
+  createPortfolioRepository: vi.fn(),
+  preparePortfolioStorage: vi.fn(),
 }));
 const connection = {} as DatabaseConnection;
 const config = { MONGODB_URI: 'mongodb://example.invalid/fixture', MONGODB_DB_NAME: 'fixture' };
@@ -25,6 +29,18 @@ beforeEach(() => {
   vi.mocked(disconnectDatabase).mockResolvedValue(undefined);
 });
 describe('explicit auth runtime lifecycle', () => {
+  it('reuses one lazy connection for portfolio repositories without preparing private storage', async () => {
+    const runtime = createAuthRuntime(config);
+    await runtime.repository();
+    await runtime.portfolioRepository();
+    await runtime.portfolioRepository();
+    expect(connectDatabase).toHaveBeenCalledOnce();
+    expect(createPortfolioRepository).toHaveBeenCalledTimes(2);
+    expect(createPortfolioRepository).toHaveBeenCalledWith(connection);
+    expect(preparePortfolioStorage).not.toHaveBeenCalled();
+    await runtime.close();
+    expect(disconnectDatabase).toHaveBeenCalledOnce();
+  });
   it('connects lazily once, verifies existing indexes without provisioning, and closes its connection', async () => {
     const runtime = createAuthRuntime(config);
     expect(connectDatabase).not.toHaveBeenCalled();

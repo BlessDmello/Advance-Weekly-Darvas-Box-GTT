@@ -22,7 +22,8 @@ import {
 import { indicatorLineageSchema } from './eligibility.js';
 import { DARVAS_LIFECYCLE_POLICY_VERSION } from './darvas-lifecycle.js';
 
-export const PORTFOLIO_STORAGE_VERSION = 'private-portfolio-foundation-v1' as const;
+export const PORTFOLIO_STORAGE_VERSION =
+  'private-portfolio-declared-third-sequence-accounting-v15' as const;
 export const PORTFOLIO_REVISION_LIMIT = 1_000_000_000;
 export const portfolioRevisionSchema = z.number().int().min(0).max(PORTFOLIO_REVISION_LIMIT);
 const positiveRevision = portfolioRevisionSchema.min(1);
@@ -282,6 +283,7 @@ export const portfolioFoundationOperationSchema = z.enum([
   'RENAME_PORTFOLIO',
   'CREATE_STOCK_STREAM',
   'FENCE_STOCK_STREAM',
+  'INITIALIZE_ALLOCATION',
 ]);
 export const portfolioExpectedRevisionsSchema = z
   .object({
@@ -299,6 +301,7 @@ export const portfolioEventRecordSchema = z
     intentHash: hash,
     operation: portfolioFoundationOperationSchema,
     actorId: id,
+    reason: reason.optional(),
     portfolioVersion: positiveRevision,
     mutationFence: portfolioRevisionSchema,
     streamRevision: portfolioRevisionSchema.nullable(),
@@ -390,6 +393,12 @@ export const portfolioFenceIntentSchema = portfolioStreamIntentSchema
   .extend({
     expectedStreamRevision: portfolioRevisionSchema,
     expectedFinancialCommandRevision: portfolioRevisionSchema,
+  })
+  .strict();
+export const portfolioAllocationIntentSchema = portfolioFenceIntentSchema
+  .extend({
+    initialTargetPaise: capitalPaiseSchema.refine((v) => v !== '0'),
+    reason,
   })
   .strict();
 export const portfolioPageSchema = z

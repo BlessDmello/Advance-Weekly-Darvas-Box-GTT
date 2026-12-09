@@ -30,6 +30,7 @@ export async function inspectPortfolioStorage(connection: Connection) {
   assertPortfolioTarget(connection);
   const missing: string[] = [],
     conflicts: string[] = [];
+  const upgrades: string[] = [];
   for (const [key, model] of Object.entries(createPortfolioModels(connection))) {
     const name = model.collection.collectionName;
     const info = await connection.db!.listCollections({ name }, { nameOnly: false }).next();
@@ -40,6 +41,34 @@ export async function inspectPortfolioStorage(connection: Connection) {
     const options = 'options' in info ? info.options : undefined;
     const validator = portfolioValidator(key as PortfolioModelKey);
     if (
+      ['Position', 'Trade', 'TradeAudit', 'Event', 'Receipt', 'CapitalLedger'].includes(key) &&
+      options?.validationLevel === 'strict' &&
+      options.validationAction === 'error' &&
+      options.collation === undefined &&
+      marketFingerprint(options.validator) !== marketFingerprint(validator) &&
+      [
+        true,
+        'planning-v2' as const,
+        'declared-v3' as const,
+        'declared-v4' as const,
+        'declared-v5' as const,
+        'declared-v6' as const,
+        'declared-v7' as const,
+        'declared-v8' as const,
+        'declared-v9' as const,
+        'declared-v10' as const,
+        'declared-v11' as const,
+        'declared-v12' as const,
+        'declared-v13' as const,
+        'declared-v14' as const,
+      ].some(
+        (profile) =>
+          marketFingerprint(options.validator) ===
+          marketFingerprint(portfolioValidator(key as PortfolioModelKey, profile)),
+      )
+    )
+      upgrades.push(name);
+    else if (
       options?.validationLevel !== 'strict' ||
       options.validationAction !== 'error' ||
       options.collation !== undefined ||
@@ -76,9 +105,10 @@ export async function inspectPortfolioStorage(connection: Connection) {
   }
   return {
     schemaVersion: PORTFOLIO_STORAGE_VERSION,
-    ready: !missing.length && !conflicts.length,
+    ready: !missing.length && !conflicts.length && !upgrades.length,
     missing,
     conflicts,
+    upgrades,
   };
 }
 export async function verifyPortfolioStorage(connection: Connection) {
@@ -93,6 +123,14 @@ export async function preparePortfolioStorage(connection: Connection, apply = fa
   await assertTransactionSupport(connection);
   for (const [key, model] of Object.entries(createPortfolioModels(connection))) {
     const name = portfolioDefinitions[key as PortfolioModelKey][0];
+    if (report.upgrades.includes(name))
+      await connection.db!.command({
+        collMod: name,
+        validator: portfolioValidator(key as PortfolioModelKey),
+        validationLevel: 'strict',
+        validationAction: 'error',
+        writeConcern: { w: 'majority' },
+      });
     if (report.missing.includes(name))
       await model.createCollection({
         validator: portfolioValidator(key as PortfolioModelKey),

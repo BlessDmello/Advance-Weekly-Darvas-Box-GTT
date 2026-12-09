@@ -35,6 +35,10 @@ const server = createApp(
     policy: () => readMarketReferencePolicy(process.env),
     runner,
   },
+  {
+    repository: () => auth.portfolioRepository(),
+    policy: () => readMarketReferencePolicy(process.env),
+  },
 ).listen(environment.PORT, environment.HOST, () => {
   logger.info({ port: environment.PORT, host: environment.HOST }, 'API listening');
   void runner.start();

@@ -16,6 +16,10 @@ import { createInvitationSender } from './modules/invitations/email.js';
 import { createCsrf } from './middleware/csrf.js';
 import { marketRouters } from './routes/v1/imports.js';
 import type { MarketDependencies } from './modules/imports/service.js';
+import { tradesRouter } from './routes/v1/trades.js';
+import { createPrivateMutationLimit } from './modules/portfolio/http-security.js';
+import { portfoliosRouter } from './routes/v1/portfolios.js';
+import type { PortfolioDependencies } from './modules/portfolio/service.js';
 
 export function createApp(
   environment: ApiEnvironment,
@@ -34,6 +38,12 @@ export function createApp(
   market: MarketDependencies = {
     repository: async () => {
       throw new Error('Market storage unavailable.');
+    },
+    policy: () => ({ stocks: [], calendars: [], priceSources: [] }),
+  },
+  portfolios: PortfolioDependencies = {
+    repository: async () => {
+      throw new Error('Private storage unavailable.');
     },
     policy: () => ({ stocks: [], calendars: [], priceSources: [] }),
   },
@@ -83,6 +93,12 @@ export function createApp(
   const marketRoutes = marketRouters(environment, auth, market, security);
   app.use('/api/v1/imports', marketRoutes.imports);
   app.use('/api/v1/stocks', marketRoutes.stocks);
+  const privateLimit = createPrivateMutationLimit(secret);
+  app.use(
+    '/api/v1/portfolios',
+    portfoliosRouter(environment, auth, portfolios, security, privateLimit),
+  );
+  app.use('/api/v1/trades', tradesRouter(environment, auth, portfolios, security, privateLimit));
   app.use(notFoundHandler);
   app.use(errorHandler);
   return app;

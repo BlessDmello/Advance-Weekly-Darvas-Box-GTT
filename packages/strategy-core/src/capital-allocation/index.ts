@@ -2,7 +2,7 @@ import {
   CAPITAL_POLICY_VERSION,
   CAPITAL_EVENT_LIMIT,
   CAPITAL_PAYLOAD_LIMIT,
-  EXACT_LIMITS,
+  positiveCapitalPaiseSchema,
   createCapitalInputSchema,
   reduceCapitalInputSchema,
   capitalStateSchema,
@@ -31,7 +31,6 @@ import type {
 } from '@darvas/contracts';
 import { validatePositionAccounting } from '../positions/index.js';
 import {
-  ArithmeticError,
   rational,
   decimalRational,
   add,
@@ -39,34 +38,26 @@ import {
   multiply,
   divide,
   compare,
-  exactDecimal,
-  serializeRational,
 } from '../math/exact.js';
 import type { Rational } from '../math/exact.js';
+import { closedSequenceArithmetic, serializePortfolioAmount as amount } from '../math/portfolio.js';
 
 export const status = 'implemented' as const;
+/** Planning-only initialization. No execution/calendar evidence or default budget is invented. */
+export function initializeCapitalTarget(input: unknown) {
+  const initialTargetPaise = positiveCapitalPaiseSchema.parse(input);
+  return freezeAnalysis({
+    phase: 'ALLOCATION_INITIALIZED' as const,
+    initialTargetPaise,
+    currentTargetPaise: initialTargetPaise,
+  });
+}
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const instant = (at: string) => Date.parse(at);
 const zero = () => rational(0n);
 function bounded(input: unknown): void {
   if (JSON.stringify(input).length > CAPITAL_PAYLOAD_LIMIT)
     throw new Error('Capital input capacity exceeded.');
-}
-function amount(value: Rational): PositionExactAmount {
-  let text: string | null = null;
-  try {
-    text = exactDecimal(value);
-  } catch (error) {
-    if (
-      !(error instanceof ArithmeticError) ||
-      !['INVALID_FORMAT', 'ARITHMETIC_LIMIT'].includes(error.code)
-    )
-      throw error;
-  }
-  return {
-    value: serializeRational(value),
-    exactDecimal: text !== null && text.length <= EXACT_LIMITS.decimalCharacters ? text : null,
-  };
 }
 const ratio = (value: PositionExactAmount) =>
   rational(BigInt(value.value.numerator), BigInt(value.value.denominator));
@@ -143,19 +134,13 @@ function accounting(snapshot: CapitalSnapshot): {
   const sellCharges = chargeTotal(
     charges.records.filter((record) => record.executionId === sale.id),
   );
-  const proceeds = multiply(
-    rational(BigInt(sale.command.execution.quantity)),
+  const calculated = closedSequenceArithmetic(
+    ratio(position.purchaseNotional),
+    BigInt(sale.command.execution.quantity),
     decimalRational(sale.command.execution.price),
+    buyCharges,
+    sellCharges,
   );
-  const gross = subtract(proceeds, ratio(position.purchaseNotional));
-  const net = subtract(subtract(gross, buyCharges), sellCharges);
-  const positive = compare(net, zero());
-  const increment = positive > 0 ? divide(net, rational(3n)) : zero();
-  // Approved ledger HALF_UP; display formatting never supplies a posting.
-  const scaled = increment.numerator * 100n;
-  const posted =
-    scaled / increment.denominator +
-    ((scaled % increment.denominator) * 2n >= increment.denominator ? 1n : 0n);
   return {
     reasons: [],
     accounting: closedSequenceAccountingSchema.parse({
@@ -172,15 +157,15 @@ function accounting(snapshot: CapitalSnapshot): {
         })),
       },
       purchaseNotional: position.purchaseNotional,
-      saleProceeds: amount(proceeds),
+      saleProceeds: amount(calculated.proceeds),
       buyCharges: amount(buyCharges),
       sellCharges: amount(sellCharges),
-      grossGain: amount(gross),
-      netRealizedGain: amount(net),
-      exactIncrement: amount(increment),
-      postedIncrementPaise: posted.toString(),
-      roundingDifference: amount(subtract(rational(posted, 100n), increment)),
-      gainClassification: positive > 0 ? 'POSITIVE' : positive < 0 ? 'NEGATIVE' : 'ZERO',
+      grossGain: amount(calculated.gross),
+      netRealizedGain: amount(calculated.net),
+      exactIncrement: amount(calculated.increment),
+      postedIncrementPaise: calculated.postedIncrementPaise,
+      roundingDifference: amount(calculated.roundingDifference),
+      gainClassification: calculated.gainClassification,
     }),
   };
 }
@@ -215,9 +200,7 @@ function run(snapshot: CapitalSnapshot, command: CapitalCommand): Step {
     if (snapshot.phase !== 'UNINITIALIZED') return { reasons: ['ALREADY_INITIALIZED'] };
     next = {
       ...next,
-      phase: 'ALLOCATION_INITIALIZED',
-      initialTargetPaise: command.initialTargetPaise,
-      currentTargetPaise: command.initialTargetPaise,
+      ...initializeCapitalTarget(command.initialTargetPaise),
     };
   } else {
     if (snapshot.phase === 'UNINITIALIZED') return { reasons: ['ALLOCATION_UNINITIALIZED'] };

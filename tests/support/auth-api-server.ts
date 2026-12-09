@@ -1,5 +1,6 @@
 import { createApp as sourceApp } from '../../apps/api/src/app.js';
 import { parseEnvironment } from '../../apps/api/src/config/env.js';
+import { portfolioTestDependencies } from '../../apps/api/tests/portfolio-fixture.js';
 import { startAuthFixture } from './mongo.js';
 import { createAuthorizationTestApp } from '../../apps/api/tests/authorization-fixture.js';
 import { importTestDependencies } from '../../apps/api/tests/import-fixture.js';
@@ -14,6 +15,7 @@ import {
 // Deliberately no --env-file or application MongoDB environment loading.
 const fixture = await startAuthFixture();
 const market = await importTestDependencies(fixture);
+const portfolios = await portfolioTestDependencies(fixture, market.policy);
 const runnerModule: typeof sourceRunner =
   process.env.E2E_PRODUCTION === '1'
     ? await import(new URL('../../apps/api/dist/modules/imports/runner.js', import.meta.url).href)
@@ -44,7 +46,13 @@ const environment = parseEnvironment({
 });
 const { app } = await createAuthorizationTestApp(
   isolatedTestApplications(() =>
-    createApp(environment, fixture.runtime, invitationTestDependencies(fixture), market),
+    createApp(
+      environment,
+      fixture.runtime,
+      invitationTestDependencies(fixture),
+      market,
+      portfolios,
+    ),
   ),
   environment,
   fixture,

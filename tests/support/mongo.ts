@@ -14,6 +14,9 @@ import { testCredentials } from './credentials.js';
 export async function startAuthFixture() {
   const name = `advanced_darvas_test_${randomUUID().replaceAll('-', '')}`;
   const mongo = await MongoMemoryReplSet.create({
+    // Process startup only: Windows resource contention can exceed the library's
+    // 10s default. Transaction, parser and individual-test budgets are unchanged.
+    instanceOpts: [{ launchTimeout: 60_000 }],
     binary: {
       version: '8.2.6',
       checkMD5: true,

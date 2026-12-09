@@ -1,0 +1,497 @@
+import { randomUUID } from 'node:crypto';
+import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
+import {
+  marketFingerprint,
+  preparePortfolioStorage,
+  verifyPortfolioStorage,
+  inspectPortfolioStorage,
+} from '@darvas/database';
+import { portfolioValidator } from '../../packages/database/src/portfolio-models.js';
+import { createDeclaredAccountingModels } from '../../packages/database/src/portfolio-record-schemas.js';
+import { scopedPrivateRecords } from '../support/portfolio-fixtures.js';
+import { startPortfolioFixture } from '../support/portfolio-fixtures.js';
+import { closedAccountingFixture, chargeRequest } from '../support/declared-accounting-fixtures.js';
+import { purchasePolicy, initializePurchase } from '../support/declared-purchase-fixtures.js';
+let f: Awaited<ReturnType<typeof startPortfolioFixture>>;
+beforeAll(async () => {
+  f = await startPortfolioFixture();
+});
+beforeEach(async () => {
+  await f.reset();
+});
+afterAll(async () => {
+  vi.restoreAllMocks();
+  await f?.close();
+});
+async function snapshot() {
+  const rows = [];
+  for (const [k, m] of Object.entries(f.privateModels))
+    rows.push([k, await m.collection.find({}).sort({ _id: 1 }).toArray()]);
+  return marketFingerprint(rows);
+}
+it.each([0, 1])('records exact private declared accounting for owner role %s', async (actor) => {
+  const x = await closedAccountingFixture(f, actor),
+    beforeTrade = await f.privateModels.Trade.collection.find({}).sort({ _id: 1 }).toArray(),
+    beforePosition = await f.privateModels.Position.collection.findOne({});
+  const a = await f.repository.amendCharges(
+    x.token,
+    x.buy.trade.tradeId,
+    randomUUID(),
+    chargeRequest(x.closed, x.buy.trade.tradeId, '1.00'),
+  );
+  expect(a.accounting.netRealizedGain).toBeNull();
+  const b = await f.repository.amendCharges(
+    x.token,
+    x.closed.trade.tradeId,
+    randomUUID(),
+    chargeRequest(a, x.closed.trade.tradeId, '2.00'),
+  );
+  expect(b.accounting).toMatchObject({
+    availability: 'AVAILABLE',
+    netRealizedGain: { exactDecimal: '9' },
+    capitalApplied: false,
+    accountingRevision: 2,
+  });
+  const read = await f.repository.accounting(x.token, x.portfolioId, x.closed.position.positionId);
+  expect(read.accounting).toEqual(b.accounting);
+  expect(await f.repository.trade(x.token, x.buy.trade.tradeId)).toMatchObject({
+    revision: 2,
+    chargeRevision: 2,
+    currentCharges: { amount: '1.00' },
+    source: { charges: { amount: null } },
+  });
+  expect(
+    (await f.repository.tradeAudit(x.token, x.buy.trade.tradeId)).map((r) => r.record.action),
+  ).toEqual(['CREATED', 'CHARGES_REVISED']);
+  expect(await f.privateModels.Trade.collection.find({}).sort({ _id: 1 }).toArray()).toEqual(
+    beforeTrade,
+  );
+  expect(await f.privateModels.Position.collection.findOne({})).toEqual(beforePosition);
+  expect(await f.privateModels.CapitalLedger.countDocuments({})).toBe(0);
+  expect(
+    (await f.repository.listRecords(x.token, x.portfolioId, 'Allocation'))[0]!.record,
+  ).toMatchObject({ currentTargetPaise: '10000', sequenceNo: 1 });
+});
+it('computes revision-zero accounting with no writes for initially FINAL charges', async () => {
+  const x = await closedAccountingFixture(f, 0, true),
+    before = await snapshot();
+  expect(
+    (await f.repository.accounting(x.token, x.portfolioId, x.closed.position.positionId))
+      .accounting,
+  ).toMatchObject({ accountingRevision: 0, netRealizedGain: { exactDecimal: '12' } });
+  expect(await snapshot()).toBe(before);
+});
+it('preserves original purchase and sale receipts through multiple charge corrections', async () => {
+  const x = await closedAccountingFixture(f);
+  const a = await f.repository.amendCharges(
+    x.token,
+    x.buy.trade.tradeId,
+    randomUUID(),
+    chargeRequest(x.closed, x.buy.trade.tradeId, '1'),
+  );
+  const key = randomUUID(),
+    body = chargeRequest(a, x.closed.trade.tradeId, '2'),
+    b = await f.repository.amendCharges(x.token, x.closed.trade.tradeId, key, body);
+  const c = await f.repository.amendCharges(
+    x.token,
+    x.closed.trade.tradeId,
+    randomUUID(),
+    chargeRequest(b, x.closed.trade.tradeId, null, false),
+  );
+  expect(c.accounting).toMatchObject({ availability: 'INCOMPLETE', netRealizedGain: null });
+  expect(await f.repository.amendCharges(x.token, x.closed.trade.tradeId, key, body)).toEqual(b);
+  expect(
+    (await f.repository.accounting(x.token, x.portfolioId, x.closed.position.positionId)).accounting
+      .netRealizedGain,
+  ).toBeNull();
+  expect(await f.repository.recordPurchase(x.token, x.buyKey, x.input, purchasePolicy())).toEqual(
+    x.buy,
+  );
+  expect(await f.repository.recordSale(x.token, x.saleKey, x.sale, purchasePolicy())).toEqual(
+    x.closed,
+  );
+  const h = await f.repository.accountingAudit(
+    x.token,
+    x.portfolioId,
+    x.closed.position.positionId,
+  );
+  expect(h.rows.map((e) => e.accounting.availability)).toEqual([
+    'INCOMPLETE',
+    'AVAILABLE',
+    'INCOMPLETE',
+  ]);
+  expect(h.rows[1]!.accounting.netRealizedGain!.exactDecimal).toBe('9');
+});
+it.each(['zero', 'negative', 'fractional'] as const)(
+  'supports %s net without applying capital',
+  async (mode) => {
+    const x = await closedAccountingFixture(f, 0, true);
+    const fees = mode === 'zero' ? '12' : mode === 'negative' ? '13' : '11.99999';
+    const r = await f.repository.amendCharges(
+      x.token,
+      x.buy.trade.tradeId,
+      randomUUID(),
+      chargeRequest(x.closed, x.buy.trade.tradeId, fees),
+    );
+    expect(r.accounting.netRealizedGain!.exactDecimal).toBe(
+      mode === 'zero' ? '0' : mode === 'negative' ? '-1' : '0.00001',
+    );
+    expect(await f.privateModels.CapitalLedger.countDocuments()).toBe(0);
+  },
+);
+it('checks matching receipt before stale revisions and rejects altered intent', async () => {
+  const x = await closedAccountingFixture(f),
+    key = randomUUID(),
+    body = chargeRequest(x.closed, x.buy.trade.tradeId, '0');
+  const r = await f.repository.amendCharges(x.token, x.buy.trade.tradeId, key, body);
+  expect(
+    await f.repository.amendCharges(x.token, x.buy.trade.tradeId, key.toUpperCase(), body),
+  ).toEqual(r);
+  await expect(
+    f.repository.amendCharges(x.token, x.buy.trade.tradeId, key, { ...body, reason: 'Different' }),
+  ).rejects.toMatchObject({ code: 'IDEMPOTENCY_CONFLICT' });
+});
+it.each(['trade', 'charge', 'accounting', 'financial', 'position', 'target'] as const)(
+  'rejects stale %s without writes',
+  async (mode) => {
+    const x = await closedAccountingFixture(f),
+      r = chargeRequest(x.closed, x.buy.trade.tradeId);
+    if (mode === 'trade') r.expectedTradeRevision++;
+    if (mode === 'charge') r.expectedChargeRevision++;
+    if (mode === 'accounting') r.expectedAccountingRevision++;
+    if (mode === 'financial') r.expectedRevisions.financialCommandRevision++;
+    if (mode === 'position') r.expectedRevisions.positionRevision++;
+    if (mode === 'target') r.expectedRevisions.targetRevision++;
+    const before = await snapshot();
+    await expect(
+      f.repository.amendCharges(x.token, x.buy.trade.tradeId, randomUUID(), r),
+    ).rejects.toMatchObject({ code: 'VERSION_CONFLICT' });
+    expect(await snapshot()).toBe(before);
+  },
+);
+it.each([
+  [0, 1],
+  [0, 2],
+  [1, 0],
+])('denies foreign owner %s including Admin access to charges/accounting', async (owner, actor) => {
+  const x = await closedAccountingFixture(f, owner);
+  const token = f.actors[actor]!.tokenHash;
+  const before = await snapshot();
+  await expect(
+    f.repository.amendCharges(
+      token,
+      x.buy.trade.tradeId,
+      randomUUID(),
+      chargeRequest(x.closed, x.buy.trade.tradeId),
+    ),
+  ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  await expect(
+    f.repository.accounting(token, x.portfolioId, x.closed.position.positionId),
+  ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  await expect(
+    f.repository.accountingAudit(token, x.portfolioId, x.closed.position.positionId),
+  ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  expect(await snapshot()).toBe(before);
+});
+it('rejects open positions without disrupting future purchases', async () => {
+  const x = await initializePurchase(f),
+    buy = await f.repository.recordPurchase(x.token, randomUUID(), x.input, purchasePolicy());
+  const body = {
+    reason: 'Actual charges',
+    changes: { charges: { completeness: 'FINAL', amount: '0', evidenceReference: 'Synthetic' } },
+    expectedRevisions: {
+      ...x.input.expectedRevisions,
+      streamRevision: buy.stream.streamRevision,
+      financialCommandRevision: buy.stream.financialCommandRevision,
+      allocationRevision: buy.stream.allocationRevision,
+      positionRevision: 1,
+      targetRevision: 1,
+    },
+    expectedTradeRevision: 1,
+    expectedChargeRevision: 1,
+    expectedAccountingRevision: 0,
+  };
+  await expect(
+    f.repository.amendCharges(x.token, buy.trade.tradeId, randomUUID(), body),
+  ).rejects.toMatchObject({ code: 'POSITION_NOT_CLOSED' });
+});
+it('serializes different-trade amendments and rejects stale concurrent accounting', async () => {
+  const x = await closedAccountingFixture(f);
+  const r = await Promise.allSettled([
+    f.repository.amendCharges(
+      x.token,
+      x.buy.trade.tradeId,
+      randomUUID(),
+      chargeRequest(x.closed, x.buy.trade.tradeId),
+    ),
+    f.repository.amendCharges(
+      x.token,
+      x.closed.trade.tradeId,
+      randomUUID(),
+      chargeRequest(x.closed, x.closed.trade.tradeId),
+    ),
+  ]);
+  expect(r.filter((v) => v.status === 'fulfilled')).toHaveLength(1);
+  expect(r.filter((v) => v.status === 'rejected')).toHaveLength(1);
+  expect(await f.privateModels.Event.countDocuments({ operation: 'AMEND_DECLARED_CHARGES' })).toBe(
+    1,
+  );
+});
+it('deduplicates concurrent identical keys', async () => {
+  const x = await closedAccountingFixture(f),
+    key = randomUUID(),
+    body = chargeRequest(x.closed, x.buy.trade.tradeId);
+  const [a, b] = await Promise.all([
+    f.repository.amendCharges(x.token, x.buy.trade.tradeId, key, body),
+    f.repository.amendCharges(x.token, x.buy.trade.tradeId, key, body),
+  ]);
+  expect(a).toEqual(b);
+  expect(await f.privateModels.TradeAudit.countDocuments({ action: 'CHARGES_REVISED' })).toBe(1);
+});
+it('rolls back all changes on late receipt insertion failure', async () => {
+  const x = await closedAccountingFixture(f),
+    before = await snapshot(),
+    m = createDeclaredAccountingModels(f.connection);
+  const spy = vi
+    .spyOn(m.Receipt.collection, 'insertOne')
+    .mockRejectedValueOnce(new Error('Synthetic storage failure'));
+  try {
+    await expect(
+      f.repository.amendCharges(
+        x.token,
+        x.buy.trade.tradeId,
+        randomUUID(),
+        chargeRequest(x.closed, x.buy.trade.tradeId),
+      ),
+    ).rejects.toMatchObject({ code: 'PORTFOLIO_STORAGE_UNAVAILABLE' });
+  } finally {
+    spy.mockRestore();
+  }
+  expect(await snapshot()).toBe(before);
+});
+it('fails closed if an amendment audit or assessment is missing or inconsistent', async () => {
+  const x = await closedAccountingFixture(f);
+  await f.repository.amendCharges(
+    x.token,
+    x.buy.trade.tradeId,
+    randomUUID(),
+    chargeRequest(x.closed, x.buy.trade.tradeId),
+  );
+  await f.privateModels.TradeAudit.collection.deleteOne({ action: 'CHARGES_REVISED' });
+  await expect(
+    f.repository.accounting(x.token, x.portfolioId, x.closed.position.positionId),
+  ).rejects.toMatchObject({ code: 'POSITION_HISTORY_UNAVAILABLE' });
+  await expect(f.repository.positions(x.token, x.portfolioId)).rejects.toMatchObject({
+    code: 'POSITION_HISTORY_UNAVAILABLE',
+  });
+});
+it('requires explicit exact v4 upgrade with zero record rewrites', async () => {
+  const x = await closedAccountingFixture(f),
+    before = await snapshot();
+  for (const key of ['TradeAudit', 'Event', 'Receipt'] as const)
+    await f.connection.db!.command({
+      collMod: f.privateModels[key].collection.collectionName,
+      validator: portfolioValidator(key, 'declared-v4'),
+    });
+  try {
+    const dry = await preparePortfolioStorage(f.connection);
+    expect(dry.upgrades).toHaveLength(3);
+    await expect(verifyPortfolioStorage(f.connection)).rejects.toThrow(
+      'PORTFOLIO_STORAGE_UNAVAILABLE',
+    );
+    expect((await inspectPortfolioStorage(f.connection)).upgrades).toHaveLength(3);
+    expect(await snapshot()).toBe(before);
+  } finally {
+    await preparePortfolioStorage(f.connection, true);
+  }
+  expect(await snapshot()).toBe(before);
+  expect(
+    (await f.repository.accounting(x.token, x.portfolioId, x.closed.position.positionId)).accounting
+      .accountingRevision,
+  ).toBe(0);
+});
+
+it.each([true, false])(
+  'recovers unknown commit with committed=%s without blind mutation replay',
+  async (committed) => {
+    const x = await closedAccountingFixture(f),
+      before = await snapshot(),
+      start = f.connection.startSession.bind(f.connection);
+    const spy = vi.spyOn(f.connection, 'startSession').mockImplementationOnce(async (...args) => {
+      const session = await start(...args),
+        commit = session.commitTransaction.bind(session);
+      let done = false;
+      session.commitTransaction = async () => {
+        if (committed && !done) {
+          await commit();
+          done = true;
+        }
+        throw Object.assign(new Error('Synthetic lost ack'), {
+          hasErrorLabel: (l: string) => l === 'UnknownTransactionCommitResult',
+        });
+      };
+      return session;
+    });
+    try {
+      const promise = f.repository.amendCharges(
+        x.token,
+        x.buy.trade.tradeId,
+        randomUUID(),
+        chargeRequest(x.closed, x.buy.trade.tradeId),
+      );
+      if (committed) {
+        expect((await promise).accounting.accountingRevision).toBe(1);
+        expect(
+          await f.privateModels.Event.countDocuments({ operation: 'AMEND_DECLARED_CHARGES' }),
+        ).toBe(1);
+      } else {
+        await expect(promise).rejects.toMatchObject({ code: 'COMMAND_OUTCOME_UNCERTAIN' });
+        expect(await snapshot()).toBe(before);
+      }
+    } finally {
+      spy.mockRestore();
+    }
+  },
+);
+it.each(['expired', 'revoked', 'disabled-user', 'disabled-family'] as const)(
+  'revalidates %s before charge receipt recovery',
+  async (mode) => {
+    const x = await closedAccountingFixture(f),
+      key = randomUUID(),
+      r = chargeRequest(x.closed, x.buy.trade.tradeId);
+    await f.repository.amendCharges(x.token, x.buy.trade.tradeId, key, r);
+    if (mode === 'expired')
+      await f.models.Session.updateOne(
+        { sessionTokenHash: x.token },
+        { $set: { expiresAt: new Date(0) } },
+      );
+    if (mode === 'revoked')
+      await f.models.Session.updateOne(
+        { sessionTokenHash: x.token },
+        { $set: { revokedAt: new Date() } },
+      );
+    if (mode === 'disabled-user')
+      await f.models.User.updateOne(
+        { _id: f.actors[0]!.ownerId },
+        { $set: { status: 'DISABLED' } },
+      );
+    if (mode === 'disabled-family')
+      await f.models.Family.updateOne(
+        { _id: f.actors[0]!.familyId },
+        { $set: { status: 'DISABLED' } },
+      );
+    await expect(
+      f.repository.amendCharges(x.token, x.buy.trade.tradeId, key, r),
+    ).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
+  },
+);
+it('paginates accounting by its fenced revision, independent of MongoDB insertion IDs', async () => {
+  const x = await closedAccountingFixture(f);
+  const a = await f.repository.amendCharges(
+    x.token,
+    x.buy.trade.tradeId,
+    randomUUID(),
+    chargeRequest(x.closed, x.buy.trade.tradeId),
+  );
+  await f.repository.amendCharges(
+    x.token,
+    x.closed.trade.tradeId,
+    randomUUID(),
+    chargeRequest(a, x.closed.trade.tradeId),
+  );
+  const page = await f.repository.accountingAudit(
+    x.token,
+    x.portfolioId,
+    x.closed.position.positionId,
+    { limit: 1, afterRevision: 1 },
+  );
+  expect(page.rows).toHaveLength(1);
+  expect(page.rows[0]!.accounting.accountingRevision).toBe(2);
+});
+
+it('blocks amendments and current accounting when an authoritative capital outcome exists', async () => {
+  const x = await closedAccountingFixture(f, 0, true),
+    a = f.actors[0]!;
+  const original = scopedPrivateRecords({
+    ownerId: a.ownerId,
+    familyId: a.familyId,
+    portfolioId: x.portfolioId,
+  }).CapitalLedger;
+  const replace = (v: unknown): unknown =>
+    typeof v === 'string'
+      ? v === String(original.closedPositionId)
+        ? x.closed.position.positionId
+        : v
+      : Array.isArray(v)
+        ? v.map(replace)
+        : v && typeof v === 'object'
+          ? Object.fromEntries(Object.entries(v).map(([k, e]) => [k, replace(e)]))
+          : v;
+  const doc = new f.privateModels.CapitalLedger(replace(original));
+  await doc.validate();
+  f.assertOwned();
+  await f.privateModels.CapitalLedger.collection.insertOne({
+    ...doc.toObject({ transform: false }),
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  expect(
+    await f.privateModels.CapitalLedger.exists({
+      closedPositionId: new f.connection.base.Types.ObjectId(x.closed.position.positionId),
+      ownerId: new f.connection.base.Types.ObjectId(a.ownerId),
+    }),
+  ).not.toBeNull();
+  const before = await snapshot();
+  await expect(
+    f.repository.amendCharges(
+      x.token,
+      x.buy.trade.tradeId,
+      randomUUID(),
+      chargeRequest(x.closed, x.buy.trade.tradeId),
+    ),
+  ).rejects.toMatchObject({ code: 'RECONCILIATION_REQUIRED' });
+  await expect(
+    f.repository.accounting(x.token, x.portfolioId, x.closed.position.positionId),
+  ).rejects.toMatchObject({ code: 'RECONCILIATION_REQUIRED' });
+  expect(await snapshot()).toBe(before);
+});
+it('retains model guards and unique charge/accounting revisions', async () => {
+  const x = await closedAccountingFixture(f),
+    r = await f.repository.amendCharges(
+      x.token,
+      x.buy.trade.tradeId,
+      randomUUID(),
+      chargeRequest(x.closed, x.buy.trade.tradeId),
+    ),
+    m = createDeclaredAccountingModels(f.connection);
+  await expect(m.Event.updateOne({}, { $set: { accountingRevision: 9 } })).rejects.toThrow();
+  const raw = await m.Event.collection.findOne({ eventId: r.eventId });
+  await expect(
+    m.Event.collection.insertOne({
+      ...raw!,
+      _id: new f.connection.base.Types.ObjectId(),
+      eventId: randomUUID(),
+      keyHash: 'a'.repeat(64),
+    }),
+  ).rejects.toMatchObject({ code: 11000 });
+});
+
+it('fails closed when the financial control advances without corresponding charge evidence', async () => {
+  const x = await closedAccountingFixture(f);
+  await f.repository.amendCharges(
+    x.token,
+    x.buy.trade.tradeId,
+    randomUUID(),
+    chargeRequest(x.closed, x.buy.trade.tradeId),
+  );
+  await f.privateModels.Allocation.collection.updateOne(
+    { portfolioId: new f.connection.base.Types.ObjectId(x.portfolioId) },
+    { $inc: { financialCommandRevision: 1 } },
+  );
+  for (const read of [
+    () => f.repository.trade(x.token, x.buy.trade.tradeId),
+    () => f.repository.positions(x.token, x.portfolioId),
+    () => f.repository.accounting(x.token, x.portfolioId, x.closed.position.positionId),
+  ])
+    await expect(read()).rejects.toMatchObject({ code: 'POSITION_HISTORY_UNAVAILABLE' });
+});

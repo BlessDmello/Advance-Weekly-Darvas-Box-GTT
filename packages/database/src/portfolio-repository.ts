@@ -1,6 +1,22 @@
+import { DECLARED_THIRD_SEQUENCE_PURCHASE_POLICY_VERSION } from '@darvas/contracts';
+import { DECLARED_SUCCESSOR_CLOSURE_POLICY_VERSION } from '@darvas/contracts';
+import { purchaseOperations } from './portfolio-purchases.js';
+import { declaredRecord } from './portfolio-record-schemas.js';
+import { validationValue } from './models/market-options.js';
+import {
+  MANUAL_RECORDING_POLICY_VERSION,
+  DECLARED_ACCOUNTING_POLICY_VERSION,
+  DECLARED_SUCCESSOR_ACCOUNTING_POLICY_VERSION,
+  DECLARED_CAPITAL_POLICY_VERSION,
+  DECLARED_SUCCESSOR_CAPITAL_POLICY_VERSION,
+  DECLARED_SEQUENCE_POLICY_VERSION,
+  DECLARED_SUCCESSOR_SEQUENCE_POLICY_VERSION,
+  DECLARED_SUCCESSOR_PURCHASE_POLICY_VERSION,
+} from '@darvas/contracts';
 import { randomUUID } from 'node:crypto';
 import type { ClientSession, Connection } from 'mongoose';
 import { z } from 'zod';
+import { capitalAllocation } from '@darvas/strategy-core';
 import {
   marketHashSchema,
   marketObjectIdSchema,
@@ -19,7 +35,11 @@ import {
   portfolioCommittedResultSchema,
   PORTFOLIO_REVISION_LIMIT,
   DARVAS_LIFECYCLE_POLICY_VERSION,
+  portfolioAllocationIntentSchema,
+  marketReferencePolicySchema,
+  stockRecordSchema,
 } from '@darvas/contracts';
+import type { MarketReferencePolicy } from '@darvas/contracts';
 import type {
   PortfolioRecord,
   AllocationTargetRecord,
@@ -37,10 +57,24 @@ import {
 import { recordInput } from './models/market-options.js';
 import { verifyPortfolioStorage, PortfolioStorageError } from './portfolio-storage.js';
 import { marketTransaction, transactionLabel } from './market-transaction.js';
-import { marketFingerprint } from './market-content.js';
+import { marketFingerprint, stockReferenceFingerprint } from './market-content.js';
+import { createMarketModels } from './market-models.js';
 
 export class PortfolioError extends Error {
-  constructor(readonly code: string) {
+  constructor(
+    readonly code: string,
+    readonly versions?: {
+      portfolioVersion: number;
+      streamRevision?: number;
+      financialCommandRevision?: number;
+      allocationRevision?: number;
+      positionRevision?: number;
+      targetRevision?: number;
+      tradeRevision?: number;
+      chargeRevision?: number;
+      accountingRevision?: number;
+    },
+  ) {
     super(code);
   }
 }
@@ -143,12 +177,16 @@ export function createPortfolioRepository(
     intentHash: string,
     session: ClientSession,
   ) {
-    const document = await models.Receipt.findOne({
-      ...scope(actor, portfolioId),
-      keyHash,
-    }).session(session);
+    const document = await models.Receipt.collection.findOne(
+      {
+        ...scope(actor, portfolioId),
+        keyHash,
+      },
+      { session },
+    );
     if (!document) return null;
-    const value = portfolioCommandReceiptRecordSchema.parse(recordInput(document));
+    if (document.intentHash !== intentHash) return fail('IDEMPOTENCY_CONFLICT');
+    const value = portfolioCommandReceiptRecordSchema.parse(validationValue(document));
     if (value.intentHash !== intentHash) return fail('IDEMPOTENCY_CONFLICT');
     await parent(actor, value.portfolioId, session);
     const event = await models.Event.findOne({
@@ -166,6 +204,7 @@ export function createPortfolioRepository(
     tokenHash: string,
     rawKey: unknown,
     rawIntent: unknown,
+    policy?: MarketReferencePolicy,
   ) {
     const key = checked(z.uuid(), rawKey).toLowerCase();
     const intent =
@@ -175,7 +214,9 @@ export function createPortfolioRepository(
           ? checked(portfolioRenameIntentSchema, rawIntent)
           : operation === 'CREATE_STOCK_STREAM'
             ? checked(portfolioStreamIntentSchema, rawIntent)
-            : checked(portfolioFenceIntentSchema, rawIntent);
+            : operation === 'INITIALIZE_ALLOCATION'
+              ? checked(portfolioAllocationIntentSchema, rawIntent)
+              : checked(portfolioFenceIntentSchema, rawIntent);
     const keyHash = marketFingerprint({ key }),
       intentHash = marketFingerprint({ operation, intent });
     const eventId = randomUUID(),
@@ -222,10 +263,13 @@ export function createPortfolioRepository(
               name: z.string().optional(),
               expectedStreamRevision: z.number().optional(),
               expectedFinancialCommandRevision: z.number().optional(),
+              initialTargetPaise: z.string().optional(),
+              reason: z.string().optional(),
             })
             .parse(intent);
           portfolio = await parent(actor, input.portfolioId, session);
-          if (portfolio.version !== input.expectedPortfolioVersion) fail('VERSION_CONFLICT');
+          if (portfolio.version !== input.expectedPortfolioVersion)
+            throw new PortfolioError('VERSION_CONFLICT', { portfolioVersion: portfolio.version });
           if (portfolio.status !== 'ACTIVE') fail('PORTFOLIO_NOT_ACTIVE');
           expected.portfolioVersion = input.expectedPortfolioVersion;
           const before = portfolio;
@@ -252,7 +296,98 @@ export function createPortfolioRepository(
           if (operation !== 'RENAME_PORTFOLIO') {
             stockId = input.stockId!;
             const streamScope = { ...scope(actor, portfolio.portfolioId), stockId: oid(stockId) };
-            if (operation === 'CREATE_STOCK_STREAM') {
+            if (operation === 'INITIALIZE_ALLOCATION') {
+              const allocationInput = portfolioAllocationIntentSchema.parse(intent);
+              const approvals = marketReferencePolicySchema.parse(policy);
+              const stockDoc = await createMarketModels(connection)
+                .Stock.findById(stockId)
+                .session(session);
+              const stock = stockDoc && stockRecordSchema.safeParse(recordInput(stockDoc));
+              if (
+                !stock ||
+                !stock.success ||
+                stock.data.status !== 'ACTIVE' ||
+                !approvals.stocks.some(
+                  (entry) =>
+                    entry.stockId === stockId &&
+                    entry.fingerprint === stockReferenceFingerprint(stock.data),
+                )
+              )
+                return fail('STOCK_REFERENCE_UNAVAILABLE');
+              const doc = await models.Allocation.findOne(streamScope).session(session);
+              const before = doc ? allocationTargetRecordSchema.parse(recordInput(doc)) : null;
+              expected.streamRevision = allocationInput.expectedStreamRevision;
+              expected.financialCommandRevision = allocationInput.expectedFinancialCommandRevision;
+              if (
+                (before?.streamRevision ?? 0) !== expected.streamRevision ||
+                (before?.financialCommandRevision ?? 0) !== expected.financialCommandRevision
+              )
+                throw new PortfolioError('VERSION_CONFLICT', {
+                  portfolioVersion: portfolio.version,
+                  streamRevision: before?.streamRevision ?? 0,
+                  financialCommandRevision: before?.financialCommandRevision ?? 0,
+                });
+              if (before && before.capitalPhase !== 'UNINITIALIZED')
+                return fail('ALREADY_INITIALIZED');
+              if (before) {
+                const reference = await models.Trigger.findOne({
+                  ...streamScope,
+                  ruleVersion: DARVAS_LIFECYCLE_POLICY_VERSION,
+                }).session(session);
+                if (!reference) return fail('PORTFOLIO_STORAGE_UNAVAILABLE');
+                triggerStateRecordSchema.parse(recordInput(reference));
+              }
+              const initialized = capitalAllocation.initializeCapitalTarget(
+                allocationInput.initialTargetPaise,
+              );
+              stream = allocationTargetRecordSchema.parse({
+                ...actor,
+                portfolioId: portfolio.portfolioId,
+                stockId,
+                initialTargetPaise: initialized.initialTargetPaise,
+                currentTargetPaise: initialized.currentTargetPaise,
+                capitalPhase: initialized.phase,
+                allocationRevision: 1,
+                financialCommandRevision: before?.financialCommandRevision ?? 0,
+                streamRevision: before ? increment(before.streamRevision) : 1,
+                currentPositionId: null,
+                sequenceNo: 0,
+              });
+              if (before)
+                await replace(
+                  models.Allocation,
+                  {
+                    ...streamScope,
+                    streamRevision: before.streamRevision,
+                    financialCommandRevision: before.financialCommandRevision,
+                  },
+                  stream,
+                  session,
+                  at,
+                );
+              else {
+                await insert(models.Allocation, stream, session, undefined, at);
+                await insert(
+                  models.Trigger,
+                  triggerStateRecordSchema.parse({
+                    ...actor,
+                    portfolioId: portfolio.portfolioId,
+                    stockId,
+                    ruleVersion: DARVAS_LIFECYCLE_POLICY_VERSION,
+                    revision: 0,
+                    referenceState: 'UNKNOWN',
+                    lastAcceptedTrigger: null,
+                    lastAcceptedSession: null,
+                    acceptedEventId: null,
+                    lineage: null,
+                    seedSource: 'UNKNOWN',
+                  }),
+                  session,
+                  undefined,
+                  at,
+                );
+              }
+            } else if (operation === 'CREATE_STOCK_STREAM') {
               const stock = await connection
                 .db!.collection('stocks')
                 .findOne(
@@ -345,6 +480,9 @@ export function createPortfolioRepository(
             intentHash,
             operation,
             actorId: actor.ownerId,
+            ...(operation === 'INITIALIZE_ALLOCATION'
+              ? { reason: portfolioAllocationIntentSchema.parse(intent).reason }
+              : {}),
             portfolioVersion: portfolio.version,
             mutationFence: portfolio.mutationFence,
             streamRevision: stream?.streamRevision ?? null,
@@ -426,7 +564,70 @@ export function createPortfolioRepository(
   }
   const keyFor = (key: PortfolioModelKey) =>
     Object.hasOwn(portfolioDefinitions, key) ? key : fail('PORTFOLIO_VALIDATION_FAILED');
+  const purchases = purchaseOperations({
+    connection,
+    clock,
+    models,
+    ready,
+    actorFor,
+    parent,
+    scope,
+    read,
+    insert,
+    replace,
+  });
+  const parseRecord = (key: PortfolioModelKey, raw: unknown) => {
+    const value = validationValue(raw) as Record<string, unknown>;
+    return value.policyVersion === DECLARED_SUCCESSOR_CLOSURE_POLICY_VERSION ||
+      value.policyVersion === MANUAL_RECORDING_POLICY_VERSION ||
+      value.policyVersion === DECLARED_ACCOUNTING_POLICY_VERSION ||
+      value.policyVersion === DECLARED_SUCCESSOR_ACCOUNTING_POLICY_VERSION ||
+      value.policyVersion === DECLARED_CAPITAL_POLICY_VERSION ||
+      value.policyVersion === DECLARED_SUCCESSOR_CAPITAL_POLICY_VERSION ||
+      value.policyVersion === DECLARED_SEQUENCE_POLICY_VERSION ||
+      value.policyVersion === DECLARED_SUCCESSOR_SEQUENCE_POLICY_VERSION ||
+      value.policyVersion === DECLARED_THIRD_SEQUENCE_PURCHASE_POLICY_VERSION ||
+      value.policyVersion === DECLARED_SUCCESSOR_PURCHASE_POLICY_VERSION
+      ? declaredRecord(key, raw)
+      : portfolioDefinitions[key][1].parse(value);
+  };
   return {
+    ...purchases,
+    initializeAllocation: (
+      tokenHash: string,
+      key: unknown,
+      intent: unknown,
+      policy: MarketReferencePolicy,
+    ) => mutate('INITIALIZE_ALLOCATION', tokenHash, key, intent, policy),
+    async allocations(
+      tokenHash: string,
+      portfolioId: unknown,
+      page: unknown = {},
+      stockId?: unknown,
+    ) {
+      const id = checked(marketObjectIdSchema, portfolioId),
+        query = checked(portfolioPageSchema, page);
+      const stock = stockId === undefined ? undefined : checked(marketObjectIdSchema, stockId);
+      return read(tokenHash, async (actor, session) => {
+        const portfolio = await parent(actor, id, session);
+        const docs = await models.Allocation.find({
+          ...scope(actor, id),
+          ...(stock ? { stockId: oid(stock) } : {}),
+          ...(query.afterId ? { _id: { $gt: oid(query.afterId) } } : {}),
+        })
+          .sort({ _id: 1 })
+          .limit(query.limit)
+          .session(session);
+        if (stock && !docs.length) return fail('NOT_FOUND');
+        return freezeAnalysis({
+          portfolio,
+          records: docs.map((doc) => ({
+            id: doc._id.toHexString(),
+            record: allocationTargetRecordSchema.parse(recordInput(doc)),
+          })),
+        });
+      });
+    },
     createPortfolio: (tokenHash: string, key: unknown, intent: unknown) =>
       mutate('CREATE_PORTFOLIO', tokenHash, key, intent),
     renamePortfolio: (tokenHash: string, key: unknown, intent: unknown) =>
@@ -465,18 +666,21 @@ export function createPortfolioRepository(
         key = keyFor(modelKey);
       return read(tokenHash, async (actor, session) => {
         await parent(actor, id, session);
-        const docs = await models[key]
-          .find({
-            ...scope(actor, id),
-            ...(query.afterId ? { _id: { $gt: oid(query.afterId) } } : {}),
-          })
+        const docs = await models[key].collection
+          .find(
+            {
+              ...scope(actor, id),
+              ...(query.afterId ? { _id: { $gt: oid(query.afterId) } } : {}),
+            },
+            { session },
+          )
           .sort({ _id: 1 })
           .limit(query.limit)
-          .session(session);
+          .toArray();
         return freezeAnalysis(
           docs.map((doc) => ({
             id: doc._id.toHexString(),
-            record: portfolioDefinitions[key][1].parse(recordInput(doc)),
+            record: parseRecord(key, doc),
           })),
         );
       });
@@ -492,12 +696,11 @@ export function createPortfolioRepository(
         record = checked(marketObjectIdSchema, recordId);
       return read(tokenHash, async (actor, session) => {
         await parent(actor, id, session);
-        const doc = await models[key]
-          .findOne({ ...scope(actor, id), _id: oid(record) })
-          .session(session);
-        return doc
-          ? freezeAnalysis(portfolioDefinitions[key][1].parse(recordInput(doc)))
-          : fail('NOT_FOUND');
+        const doc = await models[key].collection.findOne(
+          { ...scope(actor, id), _id: oid(record) },
+          { session },
+        );
+        return doc ? freezeAnalysis(parseRecord(key, doc)) : fail('NOT_FOUND');
       });
     },
   };

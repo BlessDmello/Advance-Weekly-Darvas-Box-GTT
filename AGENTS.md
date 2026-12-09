@@ -1,4 +1,4 @@
-# Advanced Darvas Box — Agent Guide
+# Advanced Darvas Box â€” Agent Guide
 
 This file applies to the entire repository. Keep it aligned with the implementation
 when project boundaries, commands, or workflows change. Record durable instructions
@@ -38,8 +38,11 @@ shared packages, tests, and CI are established. Identity models and a developmen
 first-Admin CLI exist. Real email/password login, MongoDB sessions, logout, CSRF
 and a protected `/dashboard` UI with unavailable business data are connected. Central active-account,
 Admin and private-ownership guards exist. Family invitations, Member registration,
-verification, revocation and fresh-token resend are implemented; actual business-resource
-APIs remain deferred. Do not describe this release
+verification, revocation and fresh-token resend are implemented. Phase 11C adds owner-private
+portfolio metadata and initial allocation planning APIs; Phase 11D-3 adds declared
+purchase posting and owner-private trade/audit/position reads. The first Phase 11D-4
+stage adds declared full sales and closed/initial-accounting reads; Phase 11D-4B
+adds audited closed-position charges and revisable net accounting. Phase 11D-4C-2 adds explicit first-sequence declared capital outcomes. Phase 11D-4C-3 adds explicit first-to-second sequence advancement; stage 2 adds separately validated second-sequence purchases and private reads. ADRs 0026 and 0027 add successor full closure and charge accounting. ADR 0028 adds sequence-2 capital application. ADR 0029 adds explicit advancement from sequence 2 to 3. ADR 0030 adds separately validated third-sequence purchases and private reads; ADR 0031 adds declared third full sales and initial charge-completeness reads; third charge accounting is the approved current implementation milestone; capital and advancement to 4 remain deferred. Do not describe this release
 as production-ready or the workspace shell as a completed trading dashboard.
 
 The authenticated application shell lives in `apps/web/app/(private)/layout.tsx`
@@ -59,7 +62,7 @@ portfolio switching, market-status badges, prototype controls or engine claims.
 The Main Dashboard UI lives in `components/dashboard/main-dashboard.tsx`, rendered
 by the guarded `/dashboard` Server Component inside the existing shell. Its six
 metrics and portfolio, eligible-stock, target, activity and freshness panels use
-explicit unavailable states until business APIs exist. Use `—`, Not connected and
+explicit unavailable states until business APIs exist. Use `â€”`, Not connected and
 Unknown; missing integration is not evidence of zero holdings or no eligible stocks.
 Do not add illustrative financial values, performance curves, fake events or refresh
 timestamps. Preserve both layout- and page-level session guards. Future financial
@@ -68,7 +71,7 @@ transactions must remain distinct. No business API or calculation is implemented
 by this UI milestone. Reuse the existing shell and avoid nested main elements.
 
 The public landing and login pages may show fixed mock stock values only inside an explicitly
-labeled "Illustrative Preview — Not Live Market Data" illustration. These values are
+labeled "Illustrative Preview â€” Not Live Market Data" illustration. These values are
 presentation examples, never golden-test inputs, current prices, performance claims,
 or computed signals. The landing page must not fetch API or market data. Login may
 call only the same-origin authentication endpoints; previews never fetch data. Landing Sign In
@@ -197,7 +200,7 @@ Phase 8F-1 adds browser-safe reference manifests in packages/contracts/src/marke
 ADR 0006 and docs/runbooks/market-data-operations.md. Manifest shape validation is
 not artifact hash verification, authenticated reviewer approval or runtime activation.
 Preserve original bytes and independently review official source/use evidence. Keep
-runtime observations separate from signed-off metadata. The pilot is 1–3 stable active
+runtime observations separate from signed-off metadata. The pilot is 1â€“3 stable active
 EQ snapshot members, unknown membership outside verified periods, a frozen complete
 calendar and explicitly reviewed RAW prices. Never infer aliases, holidays or prices.
 Existing stock/session models and runtime fingerprint definitions remain unchanged.
@@ -319,6 +322,45 @@ Do not invent a trading rule or block unrelated scaffold maintenance over it.
 
 ## Architecture and dependency boundaries
 
+Phase 11D-2 documents the approved user-declared recording policy in ADR 0019.
+`contracts/src/manual-recording.ts` is an additive browser-safe contract foundation,
+not active posting, closure or outcome APIs. USER_DECLARED remains UNVERIFIED;
+confirmation, unit declarations and shape validation grant no independent authority.
+Unknown units block consolidation; independent calendar/epoch versions stay null.
+Use the shared pure `portfolioArithmetic` helpers for exact financial math only.
+Strict position/capital reducers retain all evidence, chronology and target-touch
+checks; never add a verification-off flag or synthesize proof to reuse them.
+Declared full closure, per-execution final charges and explicit exactly-once outcome
+policy are approved for later implementation, not enabled by these contracts.
+Phase 11D-3 adds the separate purchase fold and explicit storage v3 described below.
+
+Phase 11C adds only owner-private portfolio metadata and initial allocation APIs
+under ADR 0018, `contracts/src/portfolio-api.ts` and `apps/api/src/modules/portfolio`.
+POST/list/detail/PATCH portfolios and allocation list/detail/initial PUT are implemented.
+PATCH renames only; no type/status/archive/delete or financial execution workflows.
+All mutations retain UUID receipts and same-origin session-bound CSRF; PATCH/PUT
+require strong quoted integer If-Match. PUT also names stream/financial revisions.
+Never submit a new UUID to hide an uncertain response or retry a stale new command.
+Expose only explicit public DTOs; foreign parents return 404 without versions.
+Reuse the live Session/User/Family repository checks; Admin has no owner bypass.
+
+Allocation planning uses exact positive owner-defined INR text (two fractional
+digits maximum) and integer-paise serialization, with no default budget/rebase.
+Reuse `capitalAllocation.initializeCapitalTarget`; the database has an internal
+workspace strategy-core dependency. Do not invent execution/calendar basis or weaken
+position reducers just to initialize planning. Stock identity must be ACTIVE and
+match the server-owned approved reference fingerprint. Missing approvals fail closed;
+no price/screening readiness is needed or granted. Planning creates no trade, position,
+capital outcome or accepted reference; new reference controls stay UNKNOWN.
+
+Storage `private-portfolio-planning-v2` adds only the allocation operation/reason to
+audit validators. Ordinary requests refuse known v1 validators without repair.
+Explicit dry-run-first portfolio preparation may upgrade only their exact recognized
+shapes with separately reviewed --apply; arbitrary drift still fails. No automatic
+startup DDL, cache bypass or Atlas preparation is authorized by allocation planning.
+ADR 0019 records the approved Phase 11D policy; Phase 11D-3 implements purchases
+only. Sales, charge changes, capital posting, UI and reconciliation remain deferred. Earlier Phase 11B restrictions below describe its foundation.
+
 Phase 11B adds private portfolio storage under ADR 0017. Reuse browser-safe
 `contracts/src/portfolio.ts` and the database package's explicit models/storage/repository
 foundation. All private records bind owner/family/parent. Repositories derive identity
@@ -326,11 +368,11 @@ from live Session/User/Family records inside each transaction; Admin has no priv
 ownership bypass. Existing-resource, audit and receipt reads require the authorized
 parent. CREATE derives its parent ID from the live owner/family/key namespace for
 scoped recovery; IDs and evidence labels are never authentication.
-Only metadata create/rename and empty stock-stream/control fences are implemented;
+The original foundation implements metadata create/rename and empty control fences;
 streams start with null allocation and UNKNOWN trigger history. No financial posting,
 real accepted trigger, public route or user-declared recording policy is authorized
-by this foundation. Phase 11D must separately establish manual-record evidence rules;
-do not weaken position reducers or manufacture broker verification.
+by this foundation. ADR 0019 establishes manual-record evidence rules; future posting
+adapters must preserve strict position reducers and never manufacture broker verification.
 
 `pnpm portfolio:prepare` is development-only and dry-run by default; `--apply` needs
 explicit operator review. Never run it against Atlas in automated work. Registration
@@ -370,6 +412,125 @@ financial routes and UI remain separately approved work. See `packages/database/
 - Retain the modular monolith. No Docker, Redis, Kafka, microservices, or additional
   infrastructure without a specific requirement.
 
+## Declared purchase posting (Phase 11D-3)
+
+Reuse ADR 0020 and the separate `declaredPurchases.foldPurchases` path. Declarations
+remain USER_DECLARED, UNVERIFIED, UNASSESSED and non-actionable; strict reducers keep
+their original evidence gates. Positive initialized allocation and compatible owner
+declared execution units are required. UNKNOWN units fail without writes. No default
+budget or shared-cash check; purchases do not change allocation targets or accepted
+trigger references. Non-null trigger links fail closed until server authority exists.
+
+Private `recordPurchase` derives live actor/parent inside transactions, checks original
+receipts before stale fences, and atomically writes the declaration/projection/audit/
+event/receipt. Preserve six revisions and owner isolation including Admins. Additional
+purchases require the complete bounded (256 maximum) canonical history, frozen stock
+reference and exact shared arithmetic. Never truncate history or round target values.
+Retain original price/time strings and null/incomplete charge evidence. Normalize UUIDs
+and UTC instants separately. Uncertain outcomes need same-key durable receipt recovery.
+
+Storage v3 uses explicit strict/declared validators in existing private collections;
+ordinary requests refuse old storage. `portfolio:prepare` dry-run/apply is the only
+recognized upgrade path, never automatic DDL or implicit Atlas authorization. Private
+trade/audit/position DTOs omit internal receipts, hashes and family scope. Shared
+owner mutation budget, Origin/CSRF and no-store remain required. Sales, closures,
+charge corrections, capital application, sequence advancement, financial UI and
+production screening stay outside this phase. Test setup is disposable loopback only.
+
+## Declared full sales (first Phase 11D-4 stage)
+
+ADR 0021 adds POST `/api/v1/trades/sells` and private SELL/audit/CLOSED-position
+reads through existing endpoints. Reuse `declaredClosures.closePosition` and shared
+`portfolio-declared-context` verification; never manufacture target-touch, calendar,
+corporate-action or broker evidence to call strict reducers. Keep USER_DECLARED,
+UNVERIFIED, UNASSESSED and all screening/actionability flags false.
+
+Require the exact full quantity, price at least the exact rational target, compatible
+declared units, current stock-reference approval and six matching revisions. Execution
+times must strictly follow purchases and not exceed recordedAt. Same-instant offsets
+remain ambiguous; never infer session hours or chronology from OHLC. Preserve original
+price/time strings, nullable initial charges and all historical purchase receipts.
+
+Allow 256 buys plus one separate sale. CLOSED has zero open quantity and one more
+position revision, but retains the purchase target revision and exact financial values.
+Complete closed reads verify all purchase events, the closure, every trade and creation
+audit in one owned snapshot. No truncated history or old receipt reinterpretation.
+
+Closure atomically updates the current position, initial charge-completeness phase,
+stock/portfolio fences, sale, audit, event and durable receipt. Allocation amounts,
+sequence pointer and accepted Darvas reference stay unchanged. READY_TO_FINALIZE
+means initial charges are FINAL, never capital or screening activation. capitalApplied
+stays false and netGainAvailability NOT_CALCULATED. No capital-ledger write, charge
+edit, new sequence, standalone accounting endpoint or financial UI is authorized.
+
+Storage v4 retains strict/v3 variants and adds concrete guarded closure variants;
+known v3 preparation remains explicit/dry-run-first. Never feed arbitrary unions to
+the concrete Mongoose mapper, repair storage from requests, prepare Atlas implicitly,
+prune audit data or introduce TTL. Maximum-capacity fixtures are schema-validated,
+loopback-owned test setup only and excluded from production composition.
+
+## Declared charge accounting (Phase 11D-4B)
+
+ADR 0022 governs charges-only PATCH /api/v1/trades/:tradeId and both owner-private
+position/accounting GET routes. Allow only CLOSED declared positions before any
+applied outcome; FINAL to INCOMPLETE requires a reason and withdraws current net.
+Reuse declaredAccounting.foldAccounting and shared net-only portfolioArithmetic.
+All results remain USER_DECLARED, UNVERIFIED and non-actionable. Never call strict
+capital reducers with fabricated evidence or post reinvestment in this stage.
+
+Keep physical trades, source charges, creation/closure evidence and original receipts
+immutable. Current trade/charge read revisions derive from append-only amendments;
+position/target execution revisions remain frozen. Current net lives in the separate
+accounting DTO, not the at-closure position.accounting snapshot. Check complete original
+and charge audit chains; original receipt replay is historical, not current readiness.
+Each mutation fences live ownership, stream/financial/allocation and charge/accounting
+revisions. Keep same UUID/payload after uncertainty. Admin has no private bypass.
+
+Storage v5 adds guarded audit/event/receipt variants only; known v4 upgrades are explicit
+and dry-run-first. No runtime DDL or Atlas test writes. Retain 256 buys plus one sale,
+1024 amendments and a 4194304-code-unit complete replay admission bound. Never prune.
+Accounting audit cursors use fenced a1_ revisions. Capital outcomes, sequence advancement,
+execution corrections, reconciliation, UI and production screening remain deferred.
+
+## Declared first-sequence capital outcomes (Phase 11D-4C-2)
+
+ADR 0023 governs owner-private POST/GET at
+`/api/v1/portfolios/:portfolioId/positions/:positionId/capital-outcome`. Require
+explicit confirmed true, nonempty reason, retained UUID, strong portfolio If-Match,
+six revisions and exact accounting revision. Revalidate live Session/User/Family,
+owned parent, complete closure/charge history and initialization event/receipt proof.
+Current ACTIVE Stock must match server approvals and the retained reference fingerprint;
+an unchanged frozen snapshot is valid, mismatch requires review. Do not introduce a
+new freeze flag, market freshness/calendar prerequisite or broker verification.
+
+Reuse declaredCapital.calculateOutcome and portfolioArithmetic.closedSequenceArithmetic.
+Strict capital/position reducers retain all gates and limits. Only sequence 1 applies;
+FINAL charges on every execution are required. Preserve exact net, positive-net third,
+once-per-outcome HALF_UP paise posting and signed rounding difference. Record zero-growth
+outcomes for zero/negative gain or a rounded-zero increment. No residual pooling.
+
+Atomically append the concrete declared CapitalLedger, audit Event and original Receipt,
+CAS parent/stream/financial/allocation controls and update current planning target/phase.
+Unique closed-position application and live fences prevent double posting. Preserve
+position/target/charge revisions, sequence/current-position pointer and accepted trigger.
+Matching original receipts precede stale/reference/state checks; uncertainty uses fresh
+owned durable reads, never blind mutation replay or a fresh UUID.
+
+Current accounting has an explicit APPLIED view; original assessments, closure snapshots
+and receipts remain historical and immutable. Read-only applied proof validates retained
+history, calculation, ledger/event/receipt bindings and current controls. It grants no
+amendment permission. New fee amendments after application require reconciliation;
+old committed amendment receipts remain readable. Never add a verification-off switch.
+
+Storage v6 admits guarded declared capital/event/receipt variants while preserving strict
+and v1-v5 records. Exact recognized preparation is explicit/dry-run-first, never HTTP,
+startup or Atlas testing. Charge replay retains 257 executions, 1024 amendments and
+4194304 code units; command/control context is separately bounded by 65536 code units,
+and compact outcome by 1048576. Do not duplicate whole histories into every outcome or
+prune old evidence. Advancement-only behavior is defined below under ADR 0024. Later
+purchases/capital, reconciliation execution, UI and production screening remain deferred.
+All declarations remain UNVERIFIED/non-actionable.
+
 ## Domain invariants for future work
 
 Phases 9A/9C/9D implement `strategy-core` exact arithmetic, `dma.calculateDma`,
@@ -390,13 +551,13 @@ publication's DEFERRED/false flags or authorize real NSE calculations. See
 
 Phase 10B implements Darvas weekly primitives under ADR 0012 and
 `darvas-weekly-adjusted-exact-v1`. Reuse indicator context validation, exact arithmetic
-and additive `contracts/src/darvas.ts` schemas. Weeks are Monday–Sunday; Friday is
+and additive `contracts/src/darvas.ts` schemas. Weeks are Mondayâ€“Sunday; Friday is
 only a display label. Explicit verified weekend sessions belong to their actual
 bucket. Require complete calendar classifications and completed HIGH observations;
 never infer sessions, completion or source approval from dates, flags or quotes.
 Candidate is the immediate prior bucket's HIGH, never the current or an older fallback
 week. Empty/incomplete/unknown weeks expose no candidate. Future rows remain inert.
-Ignore bounds use last accepted trigger × 389/400 and × 411/400 inclusively, with
+Ignore bounds use last accepted trigger Ã— 389/400 and Ã— 411/400 inclusively, with
 exact fractions/decimal text. Explicit UNINITIALIZED differs from UNKNOWN/missing
 history. Preserve reference lineage across normal generations; incompatible adjustment/
 reference/calendar evidence requires review. No primitive accepts a signal, mutates
@@ -427,7 +588,7 @@ under `position-manual-exact-v1`, additive `contracts/src/positions.ts` and ADR 
 Keep owner/portfolio/position/stock identity and frozen execution-unit/corporate-action/
 reference/calendar basis explicit. Only manually confirmed, individually evidenced
 purchases change quantity; weighted average uses executed-price notional before fees.
-Target is exact average × 53/50. New purchases create new target revisions, even when
+Target is exact average Ã— 53/50. New purchases create new target revisions, even when
 price is unchanged; old target touches cannot satisfy the new revision. HIGH touches
 are observations, never sales. The standard sale needs current target evidence,
 manual confirmation, the exact full quantity and an actual fill at/above the target.
@@ -546,7 +707,7 @@ These are design constraints, not permission to implement deferred features:
 - New-entry eligibility requires valid/fresh data AND Bull Run AND CAR Buy/Average
   Out. Legacy 52-week suitability is an independent optional filter.
 - Weekly candidates use the prior completed NSE trading week's high. The ignore
-  band around the last accepted trigger is inclusive at both ±2.75% boundaries.
+  band around the last accepted trigger is inclusive at both Â±2.75% boundaries.
 - A qualifying trigger touch is a signal, not an executed trade. Accepted reference
   advances on the signal and persists across completed position sequences.
 - Purchases and sales are manually confirmed. No broker execution, compulsory
@@ -740,13 +901,19 @@ Frontend uses port 3000; Express uses port 4000. Browser calls use relative
   compiled Playwright sequentially. `pnpm test --maxWorkers=1` and
   `pnpm test:e2e --workers=1` reduce concurrent load. Do not weaken production
   transaction budgets or silently skip security tests to hide resource failures.
+- Resolve insufficient fixture disk space with a spacious task-owned local temporary
+  directory and task-local TEMP/TMP settings. Preserve test/production budgets and
+  application database configuration. Verify owned paths before cleanup; preserve
+  unrelated temporary files and processes.
 - Add or update meaningful tests for changed behavior. Do not create dummy checks,
   empty success scripts, invented golden data, or unnecessary implementation mirrors.
 - Database integration tests start a test-owned loopback MongoDB replica set using
   `mongodb-memory-server-core` and pinned MongoDB 8.2.6. First use downloads and
   checksum-verifies a binary under ignored `node_modules/.cache/mongodb-binaries`.
   They generate `advanced_darvas_test_<uuid>` databases and never read app `.env`
-  or Atlas settings. Keep ownership/loopback guards before cleanup; do not replace
+  or Atlas settings. Disposable process launch allows 60s for Windows startup;
+  this is separate from unchanged transaction, parser and individual-test budgets.
+  Keep ownership/loopback guards before cleanup; do not replace
   the harness URI with a development/production URI or silently skip security tests.
 - Playwright uses `test:auth-server`, a disposable replica set and synthetic account.
   Its helper never loads app `.env` and must not be used for manual development
@@ -794,3 +961,278 @@ Frontend uses port 3000; Express uses port 4000. Browser calls use relative
 - Update this guide with relevant workflow/architecture changes in the same task.
   Remove obsolete instructions as features arrive. Do not turn it into a work log,
   copy transient test counts, or record credentials and machine-specific state.
+
+## Declared sequence advancement (Phase 11D-4C-3 stage 1)
+
+Reuse ADR 0024 and `declaredSequences.advanceSequence`. The owner-private advance-sequence
+POST returns 200 with exact original receipt replay. Revalidate applied declared
+capital from retained sequence evidence; newer control sequence/pointer values are
+not historical financial proof. Current controls require the exact original applied
+state or one verified advancement event/receipt. Keep all old reads and receipts usable.
+The legacy policy advances sequence 1 to 2 only; the successor extension is defined
+below under ADR 0029. Legacy advancement clears currentPositionId, preserves both target
+amounts and trigger state, and increments only stock stream/financial/allocation
+revisions plus the technical parent mutation fence. Zero-growth applied outcomes qualify.
+Require ACTIVE server-approved identity matching the retained fingerprint; unchanged
+frozen snapshots are allowed and mismatches require review. No trade/position/outcome
+is created. Stage 2 permits separately validated second-sequence purchases; ADR 0028 separately
+adds successor capital, and ADR 0029 separately adds advancement to sequence 3.
+Storage v7 adds guarded Event/Receipt variants and one unique prior-position advance
+index; v6-to-v7 preparation is explicit dry-run/apply only. No automatic DDL, Atlas writes,
+pruning, new cash rules, trigger acceptance or strict-reducer evidence bypass.
+
+## Declared successor purchases (Phase 11D-4C stage 2)
+
+Reuse ADR 0025, `declaredSuccessorPurchases.foldSuccessorPurchases` and storage v8.
+The separate OPEN-only sequence-2 policy reuses the private exact purchase kernel;
+legacy schemas and strict evidence reducers stay unchanged. Keep the canonical
+purchase request and return the matched successor 201 DTO variant. New origins are
+server-derived from complete predecessor closure/charge/capital and advancement
+proof. Require fresh compatible declared units and current ACTIVE approved identity
+matching the retained fingerprint. Unknown units and changed identity fail closed.
+
+Historical reads validate immutable predecessor evidence before current controls;
+never recurse from predecessor control into a successor and back into that same
+predecessor. Validate all bounded execution/audit histories in the owned snapshot.
+Original receipts reconstruct the historical event prefix and return the original
+response before checking current revisions/reference approvals. Retain UUID/intent
+on uncertain outcomes. Admin has no owner bypass; no client origin or role is trusted.
+
+The first new execution is strictly after the prior sale, possibly before bookkeeping
+advancement; recording cannot precede advancement. Local position/target counters
+start at zero; stock counters continue from advancement. Targets, allocation and
+accepted-trigger references do not change on purchases. No cash-solvency assumption,
+synthetic verification or fee estimate is introduced. Keep all existing history,
+1 MiB purchase admission, charge replay and transaction budgets without pruning.
+
+Only explicit dry-run-first portfolio preparation recognizes the exact v7-to-v8
+validator/index upgrade. Ordinary requests never perform DDL. No preparation against
+Atlas is authorized. Sequence-2 charge amendments, dedicated accounting/capital application,
+sequence-3 financial operations, reconciliation, UI and screening remain deferred.
+Advancement itself is separately governed by ADR 0029. All
+new records remain USER_DECLARED, UNVERIFIED, UNASSESSED and non-actionable.
+
+## Declared successor full sales (stage 1)
+
+ADR 0026 adds the separate declared-successor-closure-v1 policy, additive sale/read
+DTOs and explicit storage v9. Keep the existing POST /api/v1/trades/sells request.
+Require the full quantity at/above the exact current rational target, fresh compatible
+declared units, current ACTIVE approved identity matching its retained fingerprint,
+and six current revision fences. Preserve original time/price text and every receipt.
+
+The common full-sale validator is unconditional; separate legacy and successor
+wrappers retain their own schema/policy boundaries. Never weaken strict evidence
+reducers or invent target-touch, calendar, corporate-action or broker verification.
+Retain USER_DECLARED, UNVERIFIED, UNASSESSED and false actionability/screening flags.
+
+Closed successor proofs validate predecessor financial evidence, advancement,
+successor purchases and one closure/sale/audit before current controls. Pass verified
+immutable predecessor evidence forward within the same owned snapshot; do not recurse
+or cache across requests. Original purchase receipts reconstruct their OPEN prefixes
+rather than being rewritten as CLOSED. Preserve all sequence-1 historical reads.
+
+Closure keeps sequence 2/current-position pointer, allocation amounts, target revision
+and accepted trigger. Position, stock stream/financial/allocation and parent mutation
+advance atomically with SELL/audit/event/receipt. At-closure accounting stays immutable,
+capitalApplied false and netGainAvailability NOT_CALCULATED even when every charge
+is FINAL. Sequence-2 charge PATCH, dedicated accounting GETs, capital application,
+sequence-3 financial operations, reconciliation, UI and production screening remain blocked.
+Advancement itself is separately governed by ADR 0029.
+
+Only reviewed dry-run/apply portfolio preparation may upgrade exact v8 validators
+and add the successor single-sale constraint. No automatic DDL, Atlas operation,
+record rewriting, TTL, pruning, new dependency or budget increase. Preserve 256 buys
+plus one sale per position, 1024 amendments/4194304 charge replay code units, existing
+purchase/HTTP bounds and transaction budgets. Use disposable loopback fixtures only.
+
+## Sequence-2 charge accounting
+
+ADR 0027 adds `declared-successor-charge-accounting-v1` for closed sequence-2
+charges-only amendments and owner-private current/history accounting. Reuse the
+separate successor closure validator, exact common kernel and acyclic complete
+charge-history proof. Historical validated identity is sufficient for fees; current
+reference checks remain required for new executions and capital operations. A fresh
+UUID permits reasoned reaffirmation; the same UUID replays its original response.
+Any incomplete charge immediately nulls net gain and both fee totals. Preserve
+original executions, closure snapshots and receipts; never include predecessor fees
+in successor net. Storage v10 is explicit dry-run-first; no startup/HTTP DDL or
+implicit Atlas permission. Retain independent 256+1 execution, 1024 amendment and
+4194304 serialized-code-unit bounds for both positions, with unchanged transaction
+budgets. Successor capital and advancement are separately governed by ADRs 0028-0029;
+sequence-3 financial operations and reconciliation execution remain deferred. No verified executions, screening readiness or actionable signals
+are granted by these user declarations.
+
+## Sequence-2 capital application
+
+ADR 0028 adds the separate declared-successor-capital-net-third-paise-half-up-v1
+policy and explicit dry-run-first storage v11. Reuse the unchanged capital-outcome
+POST/GET request, authorization, revisions, UUID/201 replay and exact common arithmetic.
+Validate the entire bounded predecessor/outcome/advancement and successor execution/
+closure/charge chain in one owned snapshot. Previous target is the verified carried-
+forward target, never the initial allocation or a caller amount. Round only the
+successor positive net/3 increment once HALF_UP to paise; zero growth still records
+one outcome. Retain immutable closure/assessment/receipt evidence and historic target
+controls. Applied successor history remains readable; new fee changes need reconciliation
+while original fee receipts replay. Current ACTIVE approved identity is required for
+new capital commands; unchanged frozen snapshots are usable, mismatches need review.
+Capital application keeps sequence 2/current-position pointer and accepted triggers;
+ADR 0029 separately governs pointer clearing and advancement to sequence 3. Sequence-3
+financial operations, reconciliation execution, UI and production screening remain deferred. No automatic DDL, Atlas operation,
+pruning, new dependency, cash-solvency requirement, verified fill or larger budget.
+Use disposable synthetic fixtures and run full tests/build/browser checks sequentially.
+
+## Declared successor advancement from sequence 2 to 3
+
+ADR 0029 adds the separate declared-successor-sequence-advancement-v1 policy and
+explicit dry-run-first v12 Event/Receipt variants. The existing POST accepts an
+additive expectedSequenceNo 2 branch; preserve the literal-1 legacy contracts and
+exact original 200/201 receipts. Derive the policy from complete validated server
+history and current controls, never client authority. Require applied sequence-2
+capital including zero growth, all six revisions, exact accounting revision, current
+ACTIVE approved identity, live ownership and no reconciliation. Preserve unchanged
+frozen snapshots; changed fingerprints need review.
+
+Clear the pointer, set sequence 3/NEXT_SEQUENCE_AVAILABLE and increment only stock
+stream/financial/allocation and parent technical fences. Keep target amounts,
+accepted trigger and closed sequence-2 position/target/accounting revisions. Never
+create a position/trade/capital outcome, recalculate profit or round again. The
+immutable successor proof and live-control checks are separate and acyclic; every
+second advancement requires its retained event/receipt/source/outcome proof. Historical
+sequence-1/2 reads and original receipts remain usable after clearing the pointer.
+No cross-request trust cache, ignored orphan operations or partial-history shortcuts.
+Read batches may retain at most four complete immutable predecessor/successor proofs
+within the same owner/family and MongoDB session; attach live controls separately.
+Eviction requires reconstruction. Never reuse these proofs across requests or writes.
+
+Existing indexes cover the new operation variant. Preparation recognizes exact v11
+metadata only through reviewed dry-run/apply tooling, with no record rewriting or
+startup/HTTP DDL. Keep both 256+1 execution/1024 fee/4194304 replay bounds and existing
+transaction/commit/input limits. No Atlas preparation in automated work. New fee changes
+remain frozen after application; original receipts replay. Sequence-3 purchases,
+sales/accounting/capital, later advancement, reconciliation execution, UI and production
+screening stay unsupported. Use disposable synthetic fixtures and sequential full checks.
+
+## Declared third-sequence purchases
+
+ADR 0030 records the approved literal sequence-3 purchase policy. Purchase posting
+and private reads are implemented and have passed the complete synthetic capacity,
+Vitest and compiled browser suites on 7 December 2026; see project status for final
+verification gates. Real storage preparation still needs separate approval.
+It uses declared-third-sequence-purchases-v1 and
+explicit dry-run-first private-portfolio-declared-third-sequence-v13 storage. Reuse
+the unchanged buys request and exact purchase kernel; retain separate policies and
+an additive 201 response. Derive the complete two-predecessor origin server-side in
+one owned snapshot. First execution is strictly after the second sale; it may predate
+bookkeeping advancement but recording cannot. Require fresh compatible units and
+current ACTIVE approved identity matching the retained frozen fingerprint for every
+new execution. UNKNOWN units and changed identity fail closed; historical reads and
+original receipts preserve their retained evidence.
+
+Only third buys determine its average and exact 6% target. Keep carried targets and
+accepted triggers unchanged; retain USER_DECLARED/UNVERIFIED/UNASSESSED and false
+screening/actionability. Preserve six revisions, durable UUID replay, ownership even
+for Admins, rollback and unknown-commit recovery. Immutable proof reconstruction is
+acyclic; live controls/authorization remain separate. Bounded four-entry reuse is
+strictly within the same owner/session snapshot, never across requests or writes.
+
+v13 adds OPEN-only third record/receipt variants and a separate partial unique origin
+index, with exact v12 recognition through explicit preparation only. No automatic
+DDL, record rewrite or Atlas preparation. Retain all three complete histories under
+unchanged per-position/input/transaction/commit limits. Capacity failure requires
+design review, not pruning, evidence shortcuts or raised budgets. Third sales,
+charge changes, dedicated accounting, capital, advancement to 4, reconciliation,
+UI and screening remain separately unapproved. Verification results belong in
+docs/project_status.md.
+
+Capacity verification must run the complete stateful
+`tests/integration/declared-successor-capital-capacity.test.ts` file. Its later
+checks depend on earlier explicit transitions; selecting only a third-sequence
+case does not construct that history. Retain both original advancement UUIDs,
+requests and results, and verify exact replay after the third history reaches
+capacity without additional event/receipt/outcome writes. Report synthetic database
+startup, planning and native fixture filling separately from each repository call
+and the 257th-purchase rejection. Setup totals include setup-contained commands and
+must not be added again to their individual timings. Keep all history, input,
+transaction, commit, case and hook limits unchanged. A failed setup or filtered
+case is not a passing test. Capture the underlying classified exception and timing
+when capacity fails; production optimizations require separate review. Milestone
+closure requires all requested complete verification gates, not a selected rerun.
+
+## Declared third-sequence closure
+
+ADR 0031 approves declared-third-sequence-closure-v1 and explicit dry-run-first
+private-portfolio-declared-third-sequence-closure-v14. Implementation and complete synthetic verification
+are locally complete; actual results are recorded in docs/project_status.md.
+Real storage activation remains separately approved.
+Reuse the unchanged sells request and add only a matched 201/private read variant.
+Use the separate third closure wrapper and unchanged exact full-sale validator.
+Strict verified-sale reducers retain their independent target-touch evidence gates.
+
+Every new sale requires exact full quantity, at/above the exact current target,
+strict execution/recording chronology, fresh declared unit compatibility and ACTIVE
+server-approved stock identity matching retained evidence. Keep USER_DECLARED,
+UNVERIFIED, UNASSESSED and false screeningReady/actionable. No rounding tolerance,
+broker verification, market evidence, fee estimate, cash constraint or stop-loss.
+
+Independently reconstruct OPEN/CLOSED third evidence and all retained predecessors
+in one authorized snapshot. CLOSED requires one fully bound sale/event/creation audit/
+receipt; OPEN must reject orphan closure evidence. Preserve origin, original purchase
+prefix receipt projections and exact older sale/charge/capital/advancement responses.
+Attach live closed controls after immutable proof, including predecessor read paths;
+do not introduce recursion, partial histories or cross-request caches.
+
+Closure retains target revision, allocation values, sequence 3/current pointer and
+accepted trigger. It advances position, stock controls and parent mutation once.
+Initial accounting only reports charge-completeness counts with capitalApplied false
+and netGainAvailability NOT_CALCULATED, even if every execution charge is FINAL.
+Third charge amendments, dedicated net accounting, capital and advancement to 4
+remain unsupported. No new accounting route, UI or production screening is enabled.
+
+v14 preserves legacy validators/indexes and adds concrete third closure variants and
+a policy-specific unique SELL index; reuse the global single-closure event constraint.
+Only exact recognized metadata upgrades through explicit dry-run/apply tooling.
+No record rewriting, request/startup DDL or real database preparation in automated work.
+Preserve 256+1 per-position executions, both predecessor amendment/replay limits and
+all input/transaction/commit/case/hook budgets. Complete capacity verification must
+retain 771 executions, two predecessor outcomes, both original advancement receipts,
+and exact third purchase/sale receipt replay after closure. Separate setup, operation
+and rejection timings; capture a capacity failure and stop for review without raising
+limits or pruning history.
+
+## Declared third-sequence charge accounting
+
+Implementation closeout is blocked on capacity verification/design review; see
+docs/project_status.md. Do not mark complete, broaden budgets or optimize production
+without separate owner review. Real storage activation remains unapproved.
+
+ADR 0032 approves declared-third-sequence-charge-accounting-v1 and explicit dry-run-first
+private-portfolio-declared-third-sequence-accounting-v15. Implementation verification
+is recorded in project_status.md; real preparation remains separately controlled.
+Reuse charges-only PATCH and both current/history accounting GETs, unchanged requests,
+same-owner authorization and existing exact net-only replay kernel. Retain literal
+third policy/lineage; never relabel a third position as a predecessor.
+
+Use third executions and actual fees only. Any INCOMPLETE charge withdraws both fee
+totals, net and classification. All-FINAL revision zero is read-only. Keep original
+executions, closure snapshot and responses immutable. Current charge views and versioned
+assessments are separate from at-closure accounting. Reasoned reaffirmations consume one
+slot under a fresh UUID; original same-intent UUID replay consumes none. Retained fully
+validated identity permits historical fees after current identity changes/inactivation;
+new executions and supported capital keep their ACTIVE approved-reference checks.
+
+Reconstruct both complete predecessors/advancements and third closure, then all third
+charges, audits, receipts and recomputed assessments in one owned snapshot. Separate
+historical closure controls from current accounting controls. No recursion, cross-request
+trust cache, history truncation or evidence-by-label. OPEN third rejects charge evidence;
+third capital/advancement records remain unsupported. Explicit capital sequence guard is
+required regardless of complete fees or available net. Third capital, fourth advancement,
+reconciliation execution, UI and production screening remain separately unapproved.
+
+v15 adds guarded TradeAudit/Event/Receipt variants and preserves all indexes/legacy
+profiles. Only exact recognized v14 metadata may upgrade through explicit dry-run/apply
+preparation, never requests/startup/reads. Do not restore incompatible old validators or
+rewrite financial evidence. Keep 256+1 executions, 1,024 amendments and 4,194,304 replay
+code units independently per position, all transaction/input/case budgets and no pruning.
+Complete capacity verification retains 771 executions, 3,072 amendments, two outcomes,
+both advancement receipts and original responses. Report setup, operations and rejections
+separately. Capture capacity errors/timing and stop for design review without optimization.

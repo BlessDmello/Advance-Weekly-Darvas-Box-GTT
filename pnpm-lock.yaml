@@ -388,6 +388,9 @@ importers:
       '@darvas/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@darvas/strategy-core':
+        specifier: workspace:*
+        version: link:../strategy-core
       mongoose:
         specifier: 9.13.0
         version: 9.13.0(socks@2.8.11)

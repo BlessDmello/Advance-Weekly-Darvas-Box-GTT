@@ -1,13 +1,164 @@
 # Advanced Darvas Box — Project Status
 
 - **Last updated:** 9 December 2026 (Asia/Kolkata)
-- **Current milestone:** Sequence-3 declared charge accounting implementation present under ADR 0032/v15; closeout BLOCKED by two full-suite capacity TRANSACTION_BUDGET failures. Await owner design review; no real storage activation.
+- **Current milestone:** ADR 0032/v15 accounting closeout remains BLOCKED for owner review. Bounded profiling is complete: all three capacity contexts passed and full Vitest passed 3,414/3,414. Original deadline failures were not reproduced or explained; no production optimization or real storage activation.
 - **Overall state:** Frontend and owner-private declared portfolio APIs implemented; real screening, remaining financial workflows and deployment pending
 
 This is the living implementation-status record. Requirements remain in the four
 approved specifications; working conventions remain in [AGENTS.md](../AGENTS.md).
 Update this file with each project change. Describe completed work, pending work,
 and verification accurately rather than treating planned features as implemented.
+
+## Profiling checkpoint Git delivery - 9 December 2026
+
+The owner authorized committing and pushing the five profiling/guidance/status files
+to `dev`. The fetched `origin/dev` matched the starting HEAD `ca3a3c8` with no
+divergence. Only test instrumentation and documentation are included; ignored local
+reports, credentials, generated outputs and approved specifications remain excluded.
+Historical status punctuation was restored from HEAD after the delivery review caught
+an encoding regression. Profiling results remain dated evidence: 3,414 Vitest tests
+passed; no runtime tests or profiling were rerun solely for Git delivery.
+Accounting closeout remains BLOCKED; the original deadline failures are unexplained.
+Push outcome will be recorded after remote verification. No deployment or real database.
+
+## Bounded accounting capacity profiling - 9 December 2026
+
+**Profiling completed only; accounting closeout remains BLOCKED for owner review.**
+Started on clean `dev` at `ca3a3c8dbf05668e898bf29aa09eb70920de6f37` and retained
+that branch/HEAD. No production optimization, contract/schema/index/dependency change,
+budget increase, real database operation, email, commit, push or deployment.
+
+### Completed execution budget and checks
+
+| Execution                                     | Actual outcome                                                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| One uninstrumented isolated capacity baseline | 57 passed; zero failed/skipped/todo; 340.62s command                                                   |
+| Focused instrumentation delegation tests      | 7 passed; zero failed/skipped/todo; 1.74s command                                                      |
+| One instrumented isolated capacity run        | 57 passed; zero failed/skipped/todo; 461.69s command                                                   |
+| One instrumented complete Vitest attempt      | 3,414 passed across 169 files; zero failures/skips/todos; 5,185.36s command, including package build   |
+| Capacity within that full attempt             | All original 57 cases passed; no stop gate or retry was needed                                         |
+| Final test-tooling TypeScript                 | `tsc -p tsconfig.tools.json --noEmit` passed, 21.25s; not a rerun of application-wide `pnpm typecheck` |
+| Corrected targeted ESLint                     | Three test files passed with zero warnings, 7.11s; not application-wide lint                           |
+
+All three capacity contexts retained 771 executions, 3,072 charge amendments, two
+predecessor outcomes and both advancement histories. Both original advancement
+receipts and the original purchase/sale/charge/capital receipts remained covered.
+A TypeScript-token comparison confirmed all 57 original case bodies/arguments and
+the original `setup` function are unchanged. All execution, amendment, independent
+4,194,304-code-unit, input/BSON, cache, three-attempt, ten-second transaction,
+five-second commit and case/hook limits are unchanged. No extra capacity run remains
+authorized. Production build, compiled Playwright, application-wide typecheck/lint
+and any remediation acceptance remain separate future gates.
+
+Actual commands used the pinned launcher: isolated `pnpm exec vitest run
+--project=database-integration tests/integration/declared-successor-capital-capacity.test.ts
+--maxWorkers=1 --reporter=verbose --reporter=json`; focused delegation substituted
+`tests/integration/portfolio-capacity-profile.test.ts`; full used `pnpm test
+--maxWorkers=1 --reporter=verbose --reporter=json`. Each JSON output had a distinct
+path under ignored `.tools/accounting-profile-20261209/`.
+
+### Both original failure locations: no reproduction
+
+| Target / pre-operation fixture                                                                      | Baseline repository ms | Isolated repository / callback ms | Full-context repository / callback ms |
+| --------------------------------------------------------------------------------------------------- | ---------------------: | --------------------------------: | ------------------------------------: |
+| Original sequence-2 sale replay after third closure: 771 executions, 2,048 amendments, two outcomes |                  3,049 |               4,900.20 / 4,334.54 |                   4,890.64 / 4,368.63 |
+| Third historical accounting audit: 771 executions, 3,072 amendments, two outcomes                   |                  3,747 |               6,334.63 / 5,462.65 |                   5,798.80 / 5,261.13 |
+
+Each instrumented target used one callback attempt. Full-context storage verification
+outside financial transactions took 513.85ms / 528.95ms; document-query/cursor client
+elapsed totaled 436.16ms / 610.47ms across 50 calls each, excluding metadata commands.
+Commit took 7.32ms / 8.16ms; session cleanup 0.02ms / 0.08ms. Neither successful
+target aborted, so original failure abort/cleanup costs cannot be reconstructed.
+Original TRANSACTION_BUDGET / PORTFOLIO_STORAGE_UNAVAILABLE evidence remains preserved
+in the earlier section and artifacts. Transaction-wrapper duration includes cleanup
+and is not isolated callback or MongoDB server-execution time.
+
+At full amendment capacity, runtime observed two first-policy accounting folds, two
+second-policy folds and one third-policy fold: five replays, 5,120 amendment iterations,
+three unique histories and 3,072 physical amendments. Earlier sale replay instead
+processed 4,096 iterations over two complete histories plus third revision zero.
+Both target paths executed nine purchase folds (four first, three second, two third).
+No N+1 amendment queries or cache-eviction cause was demonstrated. Full-context
+inclusive proof-reader times were 4,351.98ms for sale-replay successor-ledger validation
+and 5,254.04ms for the historical third-ledger read; these include nested work.
+
+For the full-context third audit, exported schema parsing measured 1,538.46ms exclusive
+(26,705 calls); hashing/canonicalization 1,215.40ms exclusive / 1,858.30ms inclusive
+(5,031 calls); BSON normalization 883.11ms; JSON serialization 690.85ms (629,043 calls).
+Accounting kernel replay was 746.89ms inclusive / 421.54ms exclusive; recursive freezing
+44.09ms across 32 exported calls. These are observer-affected operation-level totals,
+including storage verification where applicable, not additive callback-only phases.
+Internal/private checks and server-side execution were not separately attributable.
+Query plans were not collected; these results do not establish index adequacy or drift.
+
+### Fixture, environment and instrumentation limitations
+
+Node v26.13.1, pnpm 12.23.0, actual MongoDB 8.2.6, Vitest 5.1.1, Windows 11 build
+10.0.26300, eight logical CPUs. Existing maxWorkers=1, database fileParallelism=false,
+30s cases/600s hooks and verbose/JSON reporters were retained. Isolated commands did
+not rebuild packages; the full command did. Test children removed inherited
+MONGODB_URI/RESEND_API_KEY and used the same dedicated D-drive temporary directory.
+No local credential file was read or edited. No Atlas or external financial database.
+
+Replica-set creation was independently timed at 1,689.31ms isolated / 1,543.02ms full;
+database/auth/reference startup totals were 4,671ms / 4,223ms. Inclusive initial fixture
+construction was 60,538ms baseline / 100,380ms isolated / 87,823ms full; it already
+includes setup-contained operations. Later third purchase seeding was 5,665 / 17,173 /
+17,233ms and third charge seeding 8,615 / 9,324 / 7,973ms respectively. Do not add
+contained setup timings twice. Full rejection benchmarks: purchase 257, 4,473ms;
+amendment 1,025, 5,606ms, separate from successful replay and construction.
+
+The excluded collector delegates original arguments, sessions, resolved results and
+original exceptions. It retains at most 256 operations, 160 label buckets per operation
+and 2,048 reversible patches; actual profiles retained 91 operations with zero drops.
+Schema/collection/session patches were restored after the capacity file. Extra fixture
+count reads occurred outside repository transactions; no additional operations inside
+financial callbacks. Reports omit raw records, query values, tokens and credentials.
+Process CPU/heap deltas are retained, not host-load, GC-pause or scheduling diagnoses.
+
+Observer bookkeeping totaled 33,089.23ms isolated and 29,088.25ms in full capacity,
+excluding AsyncLocalStorage, wrapper dispatch and promise-continuation overhead.
+The JSON hook was high frequency and cannot be treated as a clean low-overhead probe.
+The isolated command was 121.07s / 35.54% longer than baseline, but that difference is
+not a pure overhead estimate. Fixture containers overlap nested operation records;
+nested inclusive spans are not independent costs. No speedup or causal host/OS/MongoDB
+claim is justified. Native promise observation adds continuations while preserving
+resolved value and original error identities.
+
+Initial targeted lint had three style errors. Type-only imports and a justified
+receiver-alias comment corrected them without changing runtime instrumentation logic.
+Its launcher overlapped isolated startup by 11.07s; this does not establish competing
+CPU work, and target operations had no concurrent lint/typecheck. Baseline ran before
+new instrumentation. Initial baseline/delegation launchers saved successful child
+results but failed printing Unicode summaries on Windows; UTF-8 printing was corrected
+without rerunning either test. The launcher now refuses reused output labels.
+
+### Findings, next review and retained evidence
+
+No original capacity failure reproduced, and the historical root cause remains
+unresolved. No production fix was implemented or selected as a demonstrated remedy.
+The unused initial CLOSED legacy purchase fold in `portfolio-declared-context.ts`
+is a narrow cleanup candidate, but the entire four-call legacy-fold aggregate was
+only about 143ms in the isolated target audit; removing one cannot be presented as
+resolution of the earlier multi-second overruns. Substantive validated-result reuse
+needs an independently reviewed trust design. No index, freeze, timeout, cache or
+history change is justified from these measurements. Owner review must precede
+further profiling, any production remedy and complete remediation verification.
+Third capital, fourth advancement, reconciliation, UI and production screening remain
+outside scope. Profiling success explicitly does not close ADR 0032/v15.
+
+Reports: baseline/instrumented/full `.log`, `.json`, `.result.json`; parsed
+`*-metrics.json`, `*-profile.json`; `target-comparison.json`, `environment.json` and
+`assertion-preservation.json` under `.tools/accounting-profile-20261209/`. Previous
+84 artifacts under `.tools/third-accounting-20261209/` are retained unchanged.
+Final five-file formatting passed (3.67s), as did Git diff checks, zero credential-pattern
+matches, ignored backend environment and preservation checks. All 84 previous artifacts
+and production sources were preserved. The final documentation-only result entry is
+checked separately; complete reports remain in the ignored profiling directory.
+A documentation-only check subsequently detected line-ending drift from the status
+writer. Prettier restores canonical line endings without source/test logic changes;
+final outcomes are retained in `final-documentation-format-check.result.json` and
+`preservation-verified.json`. Earlier failing check reports are preserved.
 
 ## GitHub checkpoint delivery - 9 December 2026
 

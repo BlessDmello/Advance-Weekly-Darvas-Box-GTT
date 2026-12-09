@@ -1,3 +1,4 @@
+import { capacityProfile } from '../support/portfolio-capacity-profile.js';
 import { seedThirdSequenceChargeHistory } from '../support/declared-third-sequence-accounting-fixtures.js';
 import { declaredThirdSequenceAccounting } from '@darvas/strategy-core';
 import {
@@ -17,6 +18,8 @@ import { declaredSuccessorClosureResultSchema } from '@darvas/contracts';
 import { seedSuccessorChargeHistory } from '../support/declared-successor-accounting-fixtures.js';
 import { successorSaleInput } from '../support/declared-successor-closure-fixtures.js';
 import { randomUUID } from 'node:crypto';
+import type * as CapacityContracts from '@darvas/contracts';
+import type * as CapacityMongo from 'mongodb-memory-server-core';
 import type * as CapacityTransactionModule from '../../packages/database/src/market-transaction.js';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { declaredSuccessorResultSchema } from '@darvas/contracts';
@@ -32,16 +35,21 @@ import {
   seedSuccessorPurchases,
   successorAdditionalInput,
 } from '../support/declared-successor-fixtures.js';
-// Observe safe underlying failures before repository sanitization. Delegate unchanged:
-// no retry, timeout, validation or transaction semantics are replaced by this test hook.
+// Excluded file-local instrumentation. Disabled for the baseline; no production switches.
 vi.mock('../../packages/database/dist/market-transaction.js', async (original) => {
   const actual = await original<typeof CapacityTransactionModule>();
+  const { capacityProfile: profile } = await import('../support/portfolio-capacity-profile.js');
   return {
     ...actual,
     marketTransaction: async <T>(...args: Parameters<typeof actual.marketTransaction<T>>) => {
       const start = performance.now();
       try {
-        return await actual.marketTransaction<T>(...args);
+        if (!profile.enabled) return await actual.marketTransaction<T>(...args);
+        return await profile.measure('transaction.wrapper', () =>
+          actual.marketTransaction<T>(args[0], (session) =>
+            profile.transactionCallback(start, () => args[1](session)),
+          ),
+        );
       } catch (error) {
         const record = error && typeof error === 'object' ? error : {};
         const code = 'code' in record ? record.code : undefined;
@@ -62,6 +70,161 @@ vi.mock('../../packages/database/dist/market-transaction.js', async (original) =
     },
   };
 });
+vi.mock('../../packages/database/dist/portfolio-storage.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'storage');
+});
+vi.mock('../../packages/database/dist/market-content.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'hash');
+});
+vi.mock('../../packages/database/dist/models/market-options.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'bson');
+});
+vi.mock('../../packages/database/dist/portfolio-successor-proof.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'proof.second');
+});
+vi.mock('../../packages/database/dist/portfolio-third-sequence-proof.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'proof.third');
+});
+vi.mock('../../packages/database/dist/portfolio-charge-history.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'history');
+});
+vi.mock('../../packages/database/dist/portfolio-capital.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'proof.firstCapital');
+});
+vi.mock('../../packages/database/dist/portfolio-successor-capital.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'proof.secondCapital');
+});
+vi.mock('../../packages/database/dist/portfolio-successor-sequences.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'proof.advance');
+});
+vi.mock('../../packages/strategy-core/dist/declared-purchases/index.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'purchase.first');
+});
+vi.mock(
+  '../../packages/strategy-core/dist/declared-successor-purchases/index.js',
+  async (original) => {
+    const actual = await original<Record<string, unknown>>();
+    const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+    return profileModule(actual, 'purchase.second');
+  },
+);
+vi.mock(
+  '../../packages/strategy-core/dist/declared-third-sequence-purchases/index.js',
+  async (original) => {
+    const actual = await original<Record<string, unknown>>();
+    const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+    return profileModule(actual, 'purchase.third');
+  },
+);
+vi.mock('../../packages/strategy-core/dist/declared-purchases/fold.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'purchase.kernel');
+});
+vi.mock('../../packages/strategy-core/dist/declared-closures/index.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'closure.first');
+});
+vi.mock(
+  '../../packages/strategy-core/dist/declared-successor-closures/index.js',
+  async (original) => {
+    const actual = await original<Record<string, unknown>>();
+    const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+    return profileModule(actual, 'closure.second');
+  },
+);
+vi.mock(
+  '../../packages/strategy-core/dist/declared-third-sequence-closures/index.js',
+  async (original) => {
+    const actual = await original<Record<string, unknown>>();
+    const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+    return profileModule(actual, 'closure.third');
+  },
+);
+vi.mock('../../packages/strategy-core/dist/declared-accounting/index.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'accounting.first');
+});
+vi.mock(
+  '../../packages/strategy-core/dist/declared-successor-accounting/index.js',
+  async (original) => {
+    const actual = await original<Record<string, unknown>>();
+    const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+    return profileModule(actual, 'accounting.second');
+  },
+);
+vi.mock(
+  '../../packages/strategy-core/dist/declared-third-sequence-accounting/index.js',
+  async (original) => {
+    const actual = await original<Record<string, unknown>>();
+    const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+    return profileModule(actual, 'accounting.third');
+  },
+);
+vi.mock('../../packages/strategy-core/dist/declared-accounting/kernel.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'accounting.kernel');
+});
+vi.mock('../../packages/strategy-core/dist/declared-capital/index.js', async (original) => {
+  const actual = await original<Record<string, unknown>>();
+  const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+  return profileModule(actual, 'capital.first');
+});
+vi.mock(
+  '../../packages/strategy-core/dist/declared-successor-capital/index.js',
+  async (original) => {
+    const actual = await original<Record<string, unknown>>();
+    const { profileModule } = await import('../support/portfolio-capacity-profile.js');
+    return profileModule(actual, 'capital.second');
+  },
+);
+vi.mock('@darvas/contracts', async (original) => {
+  const actual = await original<typeof CapacityContracts>();
+  const { capacityProfile: profile } = await import('../support/portfolio-capacity-profile.js');
+  if (!profile.enabled) return actual;
+  for (const [name, schema] of Object.entries(actual)) {
+    if (
+      /^(declared|manualRecording)/.test(name) &&
+      name.endsWith('Schema') &&
+      schema &&
+      typeof schema === 'object' &&
+      'parse' in schema
+    )
+      profile.patch(schema, 'parse', 'schema.parse');
+  }
+  return { ...actual, freezeAnalysis: profile.wrap('freeze.dto', actual.freezeAnalysis) };
+});
+
+vi.mock('mongodb-memory-server-core', async (original) => {
+  const actual = await original<typeof CapacityMongo>();
+  const { capacityProfile: profile } = await import('../support/portfolio-capacity-profile.js');
+  if (profile.enabled) profile.patch(actual.MongoMemoryReplSet, 'create', 'fixture.mongoStartup');
+  return actual;
+});
+let observedMongoVersion: string | null = null;
 let f: Awaited<ReturnType<typeof startPortfolioFixture>>;
 let state: Awaited<ReturnType<typeof setup>>;
 type Phase = 'SETUP' | 'VERIFICATION' | 'REJECTION';
@@ -90,7 +253,12 @@ function measuredRepository(repository: typeof f.repository): typeof f.repositor
         let outcome: OperationMeasurement['outcome'] = 'REJECTED';
         let surfaceErrorCode: string | undefined;
         try {
-          const result: unknown = await Reflect.apply(method, target, args);
+          if (capacityProfile.enabled) await captureProfileFixture();
+          const result: unknown = await capacityProfile.operation(
+            `${testCase} / ${key}`,
+            capturedPhase,
+            () => Reflect.apply(method, target, args) as Promise<unknown>,
+          );
           outcome = 'FULFILLED';
           return result;
         } catch (error) {
@@ -121,10 +289,67 @@ function measuredRepository(repository: typeof f.repository): typeof f.repositor
     },
   });
 }
+// Extra count reads occur only outside repository transactions and are not timed as operations.
+// They establish actual fixture cardinalities rather than inferring them from receipt replays.
+async function captureProfileFixture() {
+  f.assertOwned();
+  capacityProfile.setFixture({
+    executions: await f.privateModels.Trade.countDocuments(),
+    amendments: await f.privateModels.Event.countDocuments({ operation: 'AMEND_DECLARED_CHARGES' }),
+    outcomes: await f.privateModels.CapitalLedger.countDocuments(),
+  });
+}
+function instrumentOwnedFixture() {
+  if (!capacityProfile.enabled) return;
+  const profile = capacityProfile;
+  const startSession = f.connection.startSession;
+  profile.replace(
+    f.connection,
+    'startSession',
+    function (this: typeof f.connection, ...args: Parameters<typeof startSession>) {
+      return profile
+        .measure('session.start', () => Reflect.apply(startSession, this, args))
+        .then((session) => {
+          for (const key of [
+            'startTransaction',
+            'commitTransaction',
+            'abortTransaction',
+            'endSession',
+          ])
+            profile.patch(session, key, `session.${key}`);
+          return session;
+        });
+    },
+  );
+  for (const [name, model] of Object.entries({ ...f.models, ...f.privateModels })) {
+    const collection = model.collection;
+    for (const key of [
+      'findOne',
+      'insertOne',
+      'insertMany',
+      'updateOne',
+      'replaceOne',
+      'deleteOne',
+    ])
+      profile.patch(collection, key, `query.${name}.${key}`);
+    const find = collection.find;
+    profile.replace(
+      collection,
+      'find',
+      function (this: typeof collection, ...args: Parameters<typeof find>) {
+        const cursor = Reflect.apply(find, this, args);
+        const toArray = cursor.toArray;
+        cursor.toArray = profile.wrap(`cursor.${name}.toArray`, toArray);
+        return cursor;
+      },
+    );
+  }
+  profile.patch(JSON, 'stringify', 'serialize.json');
+}
 async function measureFixture<T>(name: string, work: () => Promise<T>): Promise<T> {
   const start = performance.now();
   try {
-    return await work();
+    return await capacityProfile.operation(name, 'SETUP', work);
   } finally {
     fixtureTimings[name] = Math.round(performance.now() - start);
   }
@@ -297,6 +522,12 @@ async function setup() {
 beforeAll(async () => {
   await measureFixture('initialFixtureTotalMs', async () => {
     f = await measureFixture('databaseAndReferenceStartupMs', () => startPortfolioFixture());
+    if (capacityProfile.enabled) {
+      f.assertOwned();
+      const info = await f.connection.db!.admin().command({ buildInfo: 1 });
+      observedMongoVersion = typeof info.version === 'string' ? info.version : null;
+    }
+    instrumentOwnedFixture();
     f.repository = measuredRepository(f.repository);
     state = await setup();
   });
@@ -327,6 +558,12 @@ afterAll(async () => {
       retained,
     }),
   );
+  capacityProfile.restore();
+  if (capacityProfile.enabled)
+    console.info(
+      'Synthetic capacity profile',
+      JSON.stringify({ ...capacityProfile.report(), mongoVersion: observedMongoVersion }),
+    );
   await f?.close();
 });
 

@@ -1236,3 +1236,17 @@ code units independently per position, all transaction/input/case budgets and no
 Complete capacity verification retains 771 executions, 3,072 amendments, two outcomes,
 both advancement receipts and original responses. Report setup, operations and rejections
 separately. Capture capacity errors/timing and stop for design review without optimization.
+
+## Accounting capacity profiling
+
+The excluded `tests/support/portfolio-capacity-profile.ts` collector is test-only.
+`PORTFOLIO_CAPACITY_PROFILE` is read only by test support; it must never become an
+application setting or authority switch. Delegate original functions, sessions,
+results and errors; preserve all transaction, history, cache and test limits.
+Keep bounded timing/cardinality reports in ignored `.tools/`, without raw payloads
+or credentials. Client query time is not server execution time; nested inclusive
+spans and fixture containers must not be added as independent costs. Disclose
+observer overhead and unavailable attribution. Read fixture counts only outside
+financial transactions. Capacity failures require capture and the approved stop
+gate, never automatic retries. Further profiling runs and production optimizations
+need separate owner approval. Profiling success does not close ADR 0032/v15.
